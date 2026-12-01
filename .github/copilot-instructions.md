@@ -38,5 +38,5 @@ One shared C# source tree, `src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity
 
 - Keep the `.0` revision in Windows target frameworks. `.1` makes the SDK use CsWinRT 3 projections (`Microsoft.Windows.SDK.NET.Ref.CsWinRT3.Xaml`), which conflict with the pinned `Microsoft.Windows.CsWinRT` 2.2.0 and `WindowsSdkPackageVersion`.
 - WinUI targets platform 17763 on purpose (lowered in #234) while Uwp targets a newer SDK. Don't align them.
-- Don't bump the .NET TFM, `WindowsSdkPackageVersion`, CsWinRT or the Windows App SDK to get past an unrelated error. For real bumps see the `bump-target-frameworks` skill.
+- Don't bump the .NET TFM, `WindowsSdkPackageVersion`, CsWinRT or the Windows App SDK to get past an unrelated error.
 - Keep `WebView2EnableCsWinRTProjectionExcludeCoreRef` and `WebView2LoaderPreference` in the WinUI csproj. WebView2 still flows in through `Microsoft.WindowsAppSDK.WinUI`, and they were added to fix the packed `.pri` (`b99a769`). Removing them builds cleanly, so a regression would not show up in the build.
