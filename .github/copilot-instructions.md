@@ -14,6 +14,7 @@ One shared C# source tree, `src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity
 - Branch with `WinUI` (Windows App SDK vs UWP namespaces), `NET8_0_OR_GREATER` (modern projects vs legacy) and `MODERN_WINDOWS_UWP` (Uwp project only). All three projects define `WINDOWS_UWP` and `NETFX_CORE`, so never use those to tell UWP from WinUI.
 - The legacy target compiles against the old UWP API surface. Newer BCL APIs (`ArgumentNullException.ThrowIfNull`) and C# features that need runtime types (`init`, `required`) break only that build, which `dotnet build` never compiles.
 - The modern projects are `IsAotCompatible` and compile warning-free. Don't silence new trim/AOT diagnostics (`NoWarn`, `SuppressMessage`). Follow the existing guarded annotations (`DataBindingHelper`), and mark a type `[RequiresUnreferencedCode]` only when it really is trim-unsafe. Those attributes live under `#if NET8_0_OR_GREATER` because the legacy target lacks them.
+- `CsWinRTAotWarningLevel` is 3, so casts to projected WinRT runtime classes (`as FrameworkElement`) raise CsWinRT1034. Add `[DynamicWindowsRuntimeCast(typeof(T))]` (namespace `WinRT`, once per cast type) on the containing method or accessor, and guard both the attribute and `using WinRT;` with `#if NET8_0_OR_GREATER`. `dotnet format analyzers --diagnostics CsWinRT1034` applies the fix, but its output is unguarded.
 - Strings: edit only `Microsoft.Xaml.Interactivity\Resources\en-us\Strings.resw`. The other locale `.resw` files and `MultilingualResources\*.xlf` belong to the Multilingual App Toolkit flow, don't hand-edit them. All three runtime csprojs list `.resw` files explicitly (`PRIResource`), and the legacy one also lists `.xlf` files (`XliffResource`), so a new locale needs entries there.
 
 ## Building
@@ -36,7 +37,7 @@ One shared C# source tree, `src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity
 
 ## Version pins (don't "tidy")
 
-- Keep the `.0` revision in Windows target frameworks. `.1` makes the SDK use CsWinRT 3 projections (`Microsoft.Windows.SDK.NET.Ref.CsWinRT3.Xaml`), which conflict with the pinned `Microsoft.Windows.CsWinRT` 2.2.0 and `WindowsSdkPackageVersion`.
+- Keep the `.0` revision in Windows target frameworks. `.1` makes the SDK reference the CsWinRT 3.0 preview (`Microsoft.Windows.SDK.NET.Ref.CsWinRT3.Xaml`, NETSDK1229), which conflicts with the pinned `Microsoft.Windows.CsWinRT` 2.3.1 and `WindowsSdkPackageVersion`.
 - WinUI targets platform 17763 on purpose (lowered in #234) while Uwp targets a newer SDK. Don't align them.
 - Don't bump the .NET TFM, `WindowsSdkPackageVersion`, CsWinRT or the Windows App SDK to get past an unrelated error.
 - Keep `WebView2EnableCsWinRTProjectionExcludeCoreRef` and `WebView2LoaderPreference` in the WinUI csproj. WebView2 still flows in through `Microsoft.WindowsAppSDK.WinUI`, and they were added to fix the packed `.pri` (`b99a769`). Removing them builds cleanly, so a regression would not show up in the build.
