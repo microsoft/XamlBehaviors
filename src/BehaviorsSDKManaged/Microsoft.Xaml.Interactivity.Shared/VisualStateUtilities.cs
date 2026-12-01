@@ -3,7 +3,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 #if NET8_0_OR_GREATER
 using WinRT;
 #endif
@@ -89,7 +88,6 @@ public static class VisualStateUtilities
     /// <param name="element">The <see cref="FrameworkElement"/> from which to find the nearest stateful control.</param>
     /// <returns>The nearest <see cref="Control"/> that contains visual states; else null.</returns>
     /// <exception cref="global::System.ArgumentNullException"><paramref name="element"/> is null.</exception>
-    [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Stateful")]
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     [DynamicWindowsRuntimeCast(typeof(Control))]
