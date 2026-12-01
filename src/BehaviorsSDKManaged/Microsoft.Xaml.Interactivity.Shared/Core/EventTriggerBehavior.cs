@@ -4,6 +4,9 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
+#if NET8_0_OR_GREATER
+using WinRT;
+#endif
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -145,6 +148,9 @@ public sealed class EventTriggerBehavior : Trigger
         return this.AssociatedObject;
     }
 
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+#endif
     private void RegisterEvent(string eventName)
     {
         if (string.IsNullOrEmpty(eventName))
@@ -192,6 +198,9 @@ public sealed class EventTriggerBehavior : Trigger
         }
     }
 
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+#endif
     private void UnregisterEvent(string eventName)
     {
         if (string.IsNullOrEmpty(eventName))

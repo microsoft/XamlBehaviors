@@ -11,7 +11,7 @@
     <IsAotCompatible>true</IsAotCompatible>
     <DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>
     <CsWinRTGenerateProjection>false</CsWinRTGenerateProjection>
-    <CsWinRTAotWarningLevel>2</CsWinRTAotWarningLevel>
+    <CsWinRTAotWarningLevel>3</CsWinRTAotWarningLevel>
 
     <!-- Temporary workaround for a WebView2 bugs -->
     <WebView2EnableCsWinRTProjectionExcludeCoreRef>true</WebView2EnableCsWinRTProjectionExcludeCoreRef>

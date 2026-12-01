@@ -4,6 +4,9 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+#if NET8_0_OR_GREATER
+using WinRT;
+#endif
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -40,6 +43,9 @@ public sealed class Interaction
     /// </summary>
     /// <param name="obj">The <see cref="DependencyObject"/> from which to retrieve the <see cref="BehaviorCollection"/>.</param>
     /// <returns>A <see cref="BehaviorCollection"/> containing the behaviors associated with the specified object.</returns>
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+#endif
     public static BehaviorCollection GetBehaviors(DependencyObject obj)
     {
         if (obj == null)
@@ -126,6 +132,9 @@ public sealed class Interaction
         }
     }
 
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
+#endif
     private static void FrameworkElement_Loaded(object sender, RoutedEventArgs e)
     {
         var d = sender as DependencyObject;
@@ -136,6 +145,9 @@ public sealed class Interaction
         }
     }
 
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
+#endif
     private static void FrameworkElement_Unloaded(object sender, RoutedEventArgs e)
     {
         var d = sender as DependencyObject;

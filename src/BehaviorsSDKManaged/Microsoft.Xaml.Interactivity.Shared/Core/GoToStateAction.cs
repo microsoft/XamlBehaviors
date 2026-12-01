@@ -4,6 +4,9 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+#if NET8_0_OR_GREATER
+using WinRT;
+#endif
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -90,6 +93,9 @@ public sealed class GoToStateAction : DependencyObject, IAction
     /// </summary>
     public FrameworkElement TargetObject
     {
+#if NET8_0_OR_GREATER
+        [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+#endif
         get
         {
             return (FrameworkElement)this.GetValue(GoToStateAction.TargetObjectProperty);
@@ -106,6 +112,10 @@ public sealed class GoToStateAction : DependencyObject, IAction
     /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object.</param>
     /// <param name="parameter">The value of this parameter is determined by the caller.</param>
     /// <returns>True if the transition to the specified state succeeds; else false.</returns>
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(Control))]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+#endif
     public object Execute(object sender, object parameter)
     {
         if (string.IsNullOrEmpty(this.StateName))

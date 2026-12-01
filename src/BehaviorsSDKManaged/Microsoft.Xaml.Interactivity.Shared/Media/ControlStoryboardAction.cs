@@ -2,6 +2,9 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Diagnostics.CodeAnalysis;
+#if NET8_0_OR_GREATER
+using WinRT;
+#endif
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -78,6 +81,9 @@ public sealed class ControlStoryboardAction : DependencyObject, IAction
 #endif
     public Storyboard Storyboard
     {
+#if NET8_0_OR_GREATER
+        [DynamicWindowsRuntimeCast(typeof(Storyboard))]
+#endif
         get
         {
             return (Storyboard)this.GetValue(ControlStoryboardAction.StoryboardProperty);

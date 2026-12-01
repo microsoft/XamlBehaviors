@@ -6,6 +6,9 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Windows.Media.Playback;
 using Windows.Media.Core;
+#if NET8_0_OR_GREATER
+using WinRT;
+#endif
 
 #if WinUI
 using Microsoft.UI.Dispatching;
@@ -101,6 +104,9 @@ public sealed class PlaySoundAction : DependencyObject, IAction
     /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="IBehavior.AssociatedObject"/> or a target object.</param>
     /// <param name="parameter">The value of this parameter is determined by the caller.</param>
     /// <returns>True if <see cref="MediaPlayerElement.Source"/> is set successfully; else false.</returns>
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
+#endif
     public object Execute(object sender, object parameter)
     {
         if (string.IsNullOrEmpty(this.Source))

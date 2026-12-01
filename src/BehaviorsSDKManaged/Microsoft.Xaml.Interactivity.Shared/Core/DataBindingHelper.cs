@@ -7,6 +7,9 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 #endif
 using System.Reflection;
+#if NET8_0_OR_GREATER
+using WinRT;
+#endif
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -44,6 +47,9 @@ internal static class DataBindingHelper
         }
     }
 
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(DependencyProperty))]
+#endif
     private static IEnumerable<DependencyProperty> GetDependencyProperties(
 #if NET8_0_OR_GREATER
         [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)]
@@ -79,6 +85,9 @@ internal static class DataBindingHelper
         return propertyList;
     }
 
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(BindingExpression))]
+#endif
     private static void RefreshBinding(DependencyObject target, DependencyProperty property)
     {
         BindingExpression binding = target.ReadLocalValue(property) as BindingExpression;

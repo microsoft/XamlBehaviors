@@ -4,6 +4,9 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+#if NET8_0_OR_GREATER
+using WinRT;
+#endif
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -112,6 +115,9 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
         this._updater = null;
     }
 
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
+#endif
     private IncrementalUpdater FindUpdater()
     {
         if (this._updater != null)
@@ -243,6 +249,9 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
             }
         }
 
+#if NET8_0_OR_GREATER
+        [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+#endif
         private void OnContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs e)
         {
             UIElement contentTemplateRoot = e.ItemContainer.ContentTemplateRoot;
@@ -316,6 +325,9 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
             }
         }
 
+#if NET8_0_OR_GREATER
+        [DynamicWindowsRuntimeCast(typeof(SelectorItem))]
+#endif
         private static UIElement FindContentTemplateRoot(FrameworkElement phaseElement)
         {
             DependencyObject ancestor = phaseElement;
@@ -426,6 +438,9 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
             }
         }
 
+#if NET8_0_OR_GREATER
+        [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
+#endif
         public void Attach(DependencyObject dependencyObject)
         {
             this._associatedListViewBase = dependencyObject as ListViewBase;

@@ -15,7 +15,7 @@
     <IsAotCompatible>true</IsAotCompatible>
     <DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>
     <CsWinRTGenerateProjection>false</CsWinRTGenerateProjection>
-    <CsWinRTAotWarningLevel>2</CsWinRTAotWarningLevel>
+    <CsWinRTAotWarningLevel>3</CsWinRTAotWarningLevel>
     <EnableXamlCompilerTargetsForUwpApps>false</EnableXamlCompilerTargetsForUwpApps>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
   </PropertyGroup>
