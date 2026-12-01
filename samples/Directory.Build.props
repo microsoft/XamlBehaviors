@@ -1,0 +1,6 @@
+<Project>
+
+  <PropertyGroup Condition="$(MSBuildProjectFile.EndsWith('.csproj'))">
+    <LangVersion>14.0</LangVersion>
+  </PropertyGroup>
+</Project>
