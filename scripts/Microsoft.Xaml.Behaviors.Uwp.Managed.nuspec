@@ -20,11 +20,9 @@
             <group targetFramework="uap10.0" />
         </dependencies>
         <frameworkReferences>
-            <!-- CsWinRT 2.x (Windows TFM revision .0) -->
             <group targetFramework="net10.0-windows10.0.26100">
                 <frameworkReference name="Microsoft.Windows.SDK.NET.Ref.Xaml" />
             </group>
-            <!-- CsWinRT 3.0 (Windows TFM revision .1) -->
             <group targetFramework="net10.0-windows10.0.26100.1">
                 <frameworkReference name="Microsoft.Windows.SDK.NET.Ref.CsWinRT3.Xaml" />
             </group>
