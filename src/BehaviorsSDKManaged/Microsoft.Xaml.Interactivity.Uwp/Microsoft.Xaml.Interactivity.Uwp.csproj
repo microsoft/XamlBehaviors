@@ -17,10 +17,6 @@
     <EnableXamlCompilerTargetsForUwpApps>false</EnableXamlCompilerTargetsForUwpApps>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
   </PropertyGroup>
-  <Import Project="..\CsWinRT.props" />
-  <PropertyGroup>
-    <WindowsSdkPackageVersion>10.0.26100.$(CsWinRTWindowsSdkRevision)</WindowsSdkPackageVersion>
-  </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugSymbols>true</DebugSymbols>

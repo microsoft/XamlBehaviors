@@ -1,7 +1,7 @@
 <Project>
 
   <!--
-    CsWinRT variant selection, imported by the SDK-style projects (Uwp, WinUI) right after they declare their TFMs.
+    CsWinRT variant selection for the SDK-style projects (Uwp, WinUI), picked up automatically.
 
     CsWinRT 2.x and 3.0 projections are binary incompatible, so a project builds one assembly per variant. The revision of the
     Windows version in the TFM selects the variant: '.0' is CsWinRT 2.x and '.1' is CsWinRT 3.0, and the .NET SDK reacts to it
@@ -11,13 +11,13 @@
     matching 'lib\<tfm>' entries in its nuspec. The matrix of what exists today (and how to extend it) is in
     .github\copilot-instructions.md.
   -->
-  <PropertyGroup>
+  <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
     <UseCsWinRT3 Condition="'$(TargetFramework)' != '' and $(TargetFramework.EndsWith('.1'))">true</UseCsWinRT3>
     <UseCsWinRT3 Condition="'$(UseCsWinRT3)' == ''">false</UseCsWinRT3>
   </PropertyGroup>
 
   <!-- CsWinRT 2.x (revision '.0') -->
-  <PropertyGroup Condition="'$(UseCsWinRT3)' != 'true'">
+  <PropertyGroup Condition="'$(UseCsWinRT3)' == 'false'">
     <CsWinRTPackageVersion>2.3.1</CsWinRTPackageVersion>
     <CsWinRTWindowsSdkRevision>87</CsWinRTWindowsSdkRevision>
   </PropertyGroup>
@@ -32,6 +32,11 @@
 
     <!-- CsWinRT 3.0 has no '[DynamicWindowsRuntimeCast]' (such casts need no annotation), this keeps the shared CsWinRT 2.x annotations compiling -->
     <CsWinRTGenerateVersion2PolyfillAttributes>true</CsWinRTGenerateVersion2PolyfillAttributes>
+  </PropertyGroup>
+
+  <!-- The Windows SDK projections package matching the TFM, e.g. 10.0.26100.87 for net10.0-windows10.0.26100.0 -->
+  <PropertyGroup Condition="'$(UseCsWinRT3)' != '' and '$(TargetFramework)' != ''">
+    <WindowsSdkPackageVersion>$([System.Text.RegularExpressions.Regex]::Match('$(TargetFramework)', 'windows(\d+\.\d+\.\d+)').Groups[1].Value).$(CsWinRTWindowsSdkRevision)</WindowsSdkPackageVersion>
   </PropertyGroup>
 
 </Project>
