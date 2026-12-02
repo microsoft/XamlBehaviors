@@ -36,7 +36,8 @@
 
   <!-- The Windows SDK projections package matching the TFM, e.g. 10.0.26100.87 for net10.0-windows10.0.26100.0 -->
   <PropertyGroup Condition="'$(UseCsWinRT3)' != '' and '$(TargetFramework)' != ''">
-    <WindowsSdkPackageVersion>$([System.Text.RegularExpressions.Regex]::Match('$(TargetFramework)', 'windows(\d+\.\d+\.\d+)').Groups[1].Value).$(CsWinRTWindowsSdkRevision)</WindowsSdkPackageVersion>
+    <_CsWinRTTargetPlatformVersion>$([MSBuild]::GetTargetPlatformVersion('$(TargetFramework)', 4))</_CsWinRTTargetPlatformVersion>
+    <WindowsSdkPackageVersion>$([System.Version]::Parse('$(_CsWinRTTargetPlatformVersion)').Major).$([System.Version]::Parse('$(_CsWinRTTargetPlatformVersion)').Minor).$([System.Version]::Parse('$(_CsWinRTTargetPlatformVersion)').Build).$(CsWinRTWindowsSdkRevision)</WindowsSdkPackageVersion>
   </PropertyGroup>
 
 </Project>
