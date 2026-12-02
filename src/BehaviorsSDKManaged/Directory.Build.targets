@@ -12,8 +12,7 @@
     .github\copilot-instructions.md.
   -->
   <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
-    <_XamlBehaviorsUsingCsWinRT3 Condition="'$(TargetFramework)' != '' and $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0-windows10.0.10240.1'))">true</_XamlBehaviorsUsingCsWinRT3>
-    <_XamlBehaviorsUsingCsWinRT3 Condition="'$(_XamlBehaviorsUsingCsWinRT3)' == ''">false</_XamlBehaviorsUsingCsWinRT3>
+    <_XamlBehaviorsUsingCsWinRT3>$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0-windows10.0.10240.1'))</_XamlBehaviorsUsingCsWinRT3>
   </PropertyGroup>
 
   <!-- CsWinRT 2.x (revision '.0') -->
@@ -35,7 +34,7 @@
   </PropertyGroup>
 
   <!-- The Windows SDK projections package matching the TFM, e.g. 10.0.26100.87 for net10.0-windows10.0.26100.0 -->
-  <PropertyGroup Condition="'$(_XamlBehaviorsUsingCsWinRT3)' != '' and '$(TargetFramework)' != ''">
+  <PropertyGroup Condition="'$(_XamlBehaviorsUsingCsWinRT3)' != ''">
     <_CsWinRTTargetPlatformVersion>$([MSBuild]::GetTargetPlatformVersion('$(TargetFramework)', 4))</_CsWinRTTargetPlatformVersion>
     <WindowsSdkPackageVersion>$([System.Version]::Parse('$(_CsWinRTTargetPlatformVersion)').ToString(3)).$(CsWinRTWindowsSdkRevision)</WindowsSdkPackageVersion>
   </PropertyGroup>
