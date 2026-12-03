@@ -1,14 +1,14 @@
 ﻿<UserControl
+    x:Class="XAMLBehaviorsSample.InvokeCommandControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:XAMLBehaviorsSample"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:Interactivity="using:Microsoft.Xaml.Interactivity"
-    x:Class="XAMLBehaviorsSample.InvokeCommandControl"
-    mc:Ignorable="d"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XAMLBehaviorsSample"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     d:DesignHeight="600"
-    d:DesignWidth="800">
+    d:DesignWidth="800"
+    mc:Ignorable="d">
 
     <Grid x:Name="Test">
         <Grid.RowDefinitions>
@@ -16,8 +16,15 @@
             <RowDefinition Height="7*" />
         </Grid.RowDefinitions>
 
-        <Viewbox VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,0,0,10">
-            <TextBlock Text="InvokeCommandAction" FontSize="40" VerticalAlignment="Stretch" Foreground="{StaticResource DarkGreyBrush}" />
+        <Viewbox
+            Margin="0,0,0,10"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top">
+            <TextBlock
+                VerticalAlignment="Stretch"
+                FontSize="40"
+                Foreground="{StaticResource DarkGreyBrush}"
+                Text="InvokeCommandAction" />
         </Viewbox>
 
         <Grid Grid.Row="1">
@@ -26,16 +33,26 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <ScrollViewer Grid.Column="1" ScrollViewer.VerticalScrollBarVisibility="Auto" >
+            <ScrollViewer Grid.Column="1" ScrollViewer.VerticalScrollBarVisibility="Auto">
                 <StackPanel Grid.Column="1">
-                    <TextBlock TextWrapping="WrapWholeWords" Margin="0,0,10,0" FontSize="20" Foreground="{StaticResource DarkGreyBrush}">
+                    <TextBlock
+                        Margin="0,0,10,0"
+                        FontSize="20"
+                        Foreground="{StaticResource DarkGreyBrush}"
+                        TextWrapping="WrapWholeWords">
                         <TextBlock.Text>
                             The InvokeCommandAction action executes a specified ICommand on a specified target object when invoked.
-                        In this example there are several buttons set up with InvokeCommandAction attached to them.
-                        When clicked, the action triggers an ICommand to increment the count or change the background color.
+                            In this example there are several buttons set up with InvokeCommandAction attached to them.
+                            When clicked, the action triggers an ICommand to increment the count or change the background color.
                         </TextBlock.Text>
                     </TextBlock>
-                    <RichTextBlock TextWrapping="WrapWholeWords" Margin="0,20,0,0" FontSize="15" Foreground="{StaticResource PinkBrush}" xml:space="preserve" IsTextSelectionEnabled="True">
+                    <RichTextBlock
+                        Margin="0,20,0,0"
+                        xml:space="preserve"
+                        FontSize="15"
+                        Foreground="{StaticResource PinkBrush}"
+                        IsTextSelectionEnabled="True"
+                        TextWrapping="WrapWholeWords">
 					<Paragraph>&lt;Button x:Name="button1">
     &lt;Interactivity:Interaction.Behaviors>
         &lt;Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button1}">
@@ -49,41 +66,80 @@
 
             <Grid Grid.Column="0" Margin="0,0,10,0">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="5*"/>
-                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="5*" />
+                    <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                
-                <Border x:Name="border" BorderThickness="5" Background="{StaticResource PinkBrush}" BorderBrush="{StaticResource HighlightBrush}">
-                    <TextBlock Text="{Binding Count}" FontSize="200" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{StaticResource PaleYellowBrush}"/>
+
+                <Border
+                    x:Name="border"
+                    Background="{StaticResource PinkBrush}"
+                    BorderBrush="{StaticResource HighlightBrush}"
+                    BorderThickness="5">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="200"
+                        Foreground="{StaticResource PaleYellowBrush}"
+                        Text="{Binding Count}" />
                 </Border>
 
                 <Grid Grid.Row="1" Margin="0,10,0,10">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <Button x:Name="button1" Content="Increment" Grid.Column="0" Margin="0,0,5,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource ActionsButton}"  d:LayoutOverrides="Width, Height" Background="{StaticResource DarkGreyBrush}" BorderBrush="{StaticResource HighlightBrush}">
+                    <Button
+                        x:Name="button1"
+                        Grid.Column="0"
+                        Margin="0,0,5,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Background="{StaticResource DarkGreyBrush}"
+                        BorderBrush="{StaticResource HighlightBrush}"
+                        Content="Increment"
+                        Style="{StaticResource ActionsButton}"
+                        d:LayoutOverrides="Width, Height">
                         <Interactivity:Interaction.Behaviors>
                             <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button1}">
-                                <Interactivity:InvokeCommandAction Command="{Binding UpdateCountCommand}"/>
+                                <Interactivity:InvokeCommandAction Command="{Binding UpdateCountCommand}" />
                             </Interactivity:EventTriggerBehavior>
                         </Interactivity:Interaction.Behaviors>
                     </Button>
 
-                    <Button x:Name="button2" Content="Grey" Grid.Column="1" Margin="5,0,5,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource ActionsButton}"  d:LayoutOverrides="Width, Height" Background="{StaticResource DarkGreyBrush}" BorderBrush="{StaticResource HighlightBrush}">
+                    <Button
+                        x:Name="button2"
+                        Grid.Column="1"
+                        Margin="5,0,5,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Background="{StaticResource DarkGreyBrush}"
+                        BorderBrush="{StaticResource HighlightBrush}"
+                        Content="Grey"
+                        Style="{StaticResource ActionsButton}"
+                        d:LayoutOverrides="Width, Height">
                         <Interactivity:Interaction.Behaviors>
                             <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button2}">
-                                <Interactivity:InvokeCommandAction Command="{Binding UpdateGreyCommand}"/>
+                                <Interactivity:InvokeCommandAction Command="{Binding UpdateGreyCommand}" />
                             </Interactivity:EventTriggerBehavior>
                         </Interactivity:Interaction.Behaviors>
                     </Button>
 
-                    <Button x:Name="button3" Content="Pink" Grid.Column="2" Margin="5,0,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource ActionsButton}"  d:LayoutOverrides="Width, Height" Background="{StaticResource DarkGreyBrush}" BorderBrush="{StaticResource HighlightBrush}">
+                    <Button
+                        x:Name="button3"
+                        Grid.Column="2"
+                        Margin="5,0,0,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Background="{StaticResource DarkGreyBrush}"
+                        BorderBrush="{StaticResource HighlightBrush}"
+                        Content="Pink"
+                        Style="{StaticResource ActionsButton}"
+                        d:LayoutOverrides="Width, Height">
                         <Interactivity:Interaction.Behaviors>
                             <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button3}">
-                                <Interactivity:InvokeCommandAction Command="{Binding UpdatePinkCommand}"/>
+                                <Interactivity:InvokeCommandAction Command="{Binding UpdatePinkCommand}" />
                             </Interactivity:EventTriggerBehavior>
                         </Interactivity:Interaction.Behaviors>
                     </Button>

@@ -2,107 +2,244 @@
     x:Class="XAMLBehaviorsSample.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:XAMLBehaviorsSample"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XAMLBehaviorsSample"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
     <Grid Background="{StaticResource PaleGreyBrush}">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Behaviors Sample" FontSize="30" Margin="12,8,0,0" Foreground="{StaticResource DarkGreyBrush}"/>
+        <TextBlock
+            Margin="12,8,0,0"
+            FontSize="30"
+            Foreground="{StaticResource DarkGreyBrush}"
+            Text="Behaviors Sample" />
 
-        <TabView x:Name="tabView" Grid.Row="1" IsAddTabButtonVisible="False" CanDragTabs="False" CanReorderTabs="False" TabWidthMode="Equal">
-        <TabViewItem IsClosable="False" AutomationProperties.Name="Behaviors">
-            <TabViewItem.Header>
-                <TextBlock Text="Behaviors" FontSize="30"/>
-            </TabViewItem.Header>
-            <Grid Margin="0,10,0,10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="3*"/>
-                </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <Button x:Name="DataTriggerButton" Content="Data Trigger" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource BehaviorButton}" Background="{StaticResource RoyalBlueBrush}" Click="DataTriggerButton_Click"/>
-                    <Button x:Name="EventTriggerButton" Content="Event Trigger" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource BehaviorButton}" Background="{StaticResource RoyalBlueBrush}" Click="EventTriggerButton_Click"/>
-                    <Button x:Name="IncrementalUpdateButton" Content="Incremental Update" Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource BehaviorButton}" Background="{StaticResource RoyalBlueBrush}" Click="IncrementalUpdateButton_Click"/>
-                </Grid>
-                <Grid x:Name="BehaviorsContent" Grid.Column="1" Margin="20,0,0,10">
-                    <Viewbox VerticalAlignment="Top" HorizontalAlignment="Left">
-                        <TextBlock Text="Select a Behavior for a Sample" FontSize="40" TextWrapping="WrapWholeWords" VerticalAlignment="Stretch" Foreground="{StaticResource DarkGreyBrush}" />
-                    </Viewbox>
-                </Grid>
-            </Grid>
-        </TabViewItem>
-        <TabViewItem IsClosable="False" AutomationProperties.Name="Actions">
-            <TabViewItem.Header>
-                <TextBlock Text="Actions" FontSize="30"/>
-            </TabViewItem.Header>
-            <Grid Margin="0,10,0,10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="3*"/>
-                </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0">
+        <TabView
+            x:Name="tabView"
+            Grid.Row="1"
+            CanDragTabs="False"
+            CanReorderTabs="False"
+            IsAddTabButtonVisible="False"
+            TabWidthMode="Equal">
+            <TabViewItem AutomationProperties.Name="Behaviors" IsClosable="False">
+                <TabViewItem.Header>
+                    <TextBlock FontSize="30" Text="Behaviors" />
+                </TabViewItem.Header>
+                <Grid Margin="0,10,0,10">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="10"/>
-                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="3*" />
                     </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <Button x:Name="CallMethodButton" Content="Call Method" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource ActionsButton}" Background="{StaticResource PinkBrush}" Click="CallMethodButton_Click"/>
-                    <Button x:Name="ChangePropertyButton" Content="Change Property" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource ActionsButton}" Background="{StaticResource PinkBrush}" Click="ChangePropertyButton_Click"/>
-                    <Button x:Name="ControlStoryboardButton" Content="Control Storyboard" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource ActionsButton}" Background="{StaticResource PinkBrush}" Click="ControlStoryboardButton_Click"/>
-                    <Button x:Name="PlaySoundButton" Content="Play Sound" Grid.Row="3" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource ActionsButton}" Background="{StaticResource PinkBrush}" Click="PlaySoundButton_Click"/>
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Button
+                            x:Name="DataTriggerButton"
+                            Grid.Row="0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{StaticResource RoyalBlueBrush}"
+                            Click="DataTriggerButton_Click"
+                            Content="Data Trigger"
+                            Style="{StaticResource BehaviorButton}" />
+                        <Button
+                            x:Name="EventTriggerButton"
+                            Grid.Row="1"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{StaticResource RoyalBlueBrush}"
+                            Click="EventTriggerButton_Click"
+                            Content="Event Trigger"
+                            Style="{StaticResource BehaviorButton}" />
+                        <Button
+                            x:Name="IncrementalUpdateButton"
+                            Grid.Row="2"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{StaticResource RoyalBlueBrush}"
+                            Click="IncrementalUpdateButton_Click"
+                            Content="Incremental Update"
+                            Style="{StaticResource BehaviorButton}" />
+                    </Grid>
+                    <Grid
+                        x:Name="BehaviorsContent"
+                        Grid.Column="1"
+                        Margin="20,0,0,10">
+                        <Viewbox HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <TextBlock
+                                VerticalAlignment="Stretch"
+                                FontSize="40"
+                                Foreground="{StaticResource DarkGreyBrush}"
+                                Text="Select a Behavior for a Sample"
+                                TextWrapping="WrapWholeWords" />
+                        </Viewbox>
+                    </Grid>
+                </Grid>
+            </TabViewItem>
+            <TabViewItem AutomationProperties.Name="Actions" IsClosable="False">
+                <TabViewItem.Header>
+                    <TextBlock FontSize="30" Text="Actions" />
+                </TabViewItem.Header>
+                <Grid Margin="0,10,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Button
+                            x:Name="CallMethodButton"
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{StaticResource PinkBrush}"
+                            Click="CallMethodButton_Click"
+                            Content="Call Method"
+                            Style="{StaticResource ActionsButton}" />
+                        <Button
+                            x:Name="ChangePropertyButton"
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{StaticResource PinkBrush}"
+                            Click="ChangePropertyButton_Click"
+                            Content="Change Property"
+                            Style="{StaticResource ActionsButton}" />
+                        <Button
+                            x:Name="ControlStoryboardButton"
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{StaticResource PinkBrush}"
+                            Click="ControlStoryboardButton_Click"
+                            Content="Control Storyboard"
+                            Style="{StaticResource ActionsButton}" />
+                        <Button
+                            x:Name="PlaySoundButton"
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{StaticResource PinkBrush}"
+                            Click="PlaySoundButton_Click"
+                            Content="Play Sound"
+                            Style="{StaticResource ActionsButton}" />
 
-                    <Button x:Name="GoToStateButton" Content="Go To State" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource ActionsButton}" Background="{StaticResource PinkBrush}" Click="GoToStateButton_Click"/>
-                    <Button x:Name="InvokeCommandButton" Content="Invoke Command" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource ActionsButton}" Background="{StaticResource PinkBrush}" Click="InvokeCommandButton_Click"/>
-                    <Button x:Name="NavigateToPageButton" Content="Navigate To Page" Grid.Row="2" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource ActionsButton}" Background="{StaticResource PinkBrush}" Click="NavigateToPageButton_Click"/>
+                        <Button
+                            x:Name="GoToStateButton"
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{StaticResource PinkBrush}"
+                            Click="GoToStateButton_Click"
+                            Content="Go To State"
+                            Style="{StaticResource ActionsButton}" />
+                        <Button
+                            x:Name="InvokeCommandButton"
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{StaticResource PinkBrush}"
+                            Click="InvokeCommandButton_Click"
+                            Content="Invoke Command"
+                            Style="{StaticResource ActionsButton}" />
+                        <Button
+                            x:Name="NavigateToPageButton"
+                            Grid.Row="2"
+                            Grid.Column="2"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{StaticResource PinkBrush}"
+                            Click="NavigateToPageButton_Click"
+                            Content="Navigate To Page"
+                            Style="{StaticResource ActionsButton}" />
+                    </Grid>
+                    <Grid
+                        x:Name="ActionsContent"
+                        Grid.Column="1"
+                        Margin="20,0,0,10">
+                        <Viewbox HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <TextBlock
+                                VerticalAlignment="Stretch"
+                                FontSize="40"
+                                Foreground="{StaticResource DarkGreyBrush}"
+                                Text="Select an Action for a Sample"
+                                TextWrapping="WrapWholeWords" />
+                        </Viewbox>
+                    </Grid>
                 </Grid>
-                <Grid x:Name="ActionsContent" Grid.Column="1" Margin="20,0,0,10">
-                    <Viewbox VerticalAlignment="Top" HorizontalAlignment="Left">
-                        <TextBlock Text="Select an Action for a Sample" FontSize="40" TextWrapping="WrapWholeWords"  VerticalAlignment="Stretch" Foreground="{StaticResource DarkGreyBrush}" />
-                    </Viewbox>
+            </TabViewItem>
+            <TabViewItem AutomationProperties.Name="Custom" IsClosable="False">
+                <TabViewItem.Header>
+                    <TextBlock FontSize="30" Text="Custom" />
+                </TabViewItem.Header>
+                <Grid Margin="0,10,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Button
+                            x:Name="CustomBehavior"
+                            Grid.Row="0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{StaticResource PaleYellowBrush}"
+                            Click="CustomBehavior_Click"
+                            Content="Custom Behavior"
+                            Style="{StaticResource CustomButton}" />
+                        <Button
+                            x:Name="CustomAction"
+                            Grid.Row="1"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{StaticResource PaleYellowBrush}"
+                            Click="CustomAction_Click"
+                            Content="Custom Action"
+                            Style="{StaticResource CustomButton}" />
+                    </Grid>
+                    <Grid
+                        x:Name="CustomContent"
+                        Grid.Column="1"
+                        Margin="20,0,0,10">
+                        <Viewbox HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <TextBlock
+                                VerticalAlignment="Stretch"
+                                FontSize="40"
+                                Foreground="{StaticResource DarkGreyBrush}"
+                                Text="Select a Custom Behavior/Action for a Sample"
+                                TextWrapping="WrapWholeWords" />
+                        </Viewbox>
+                    </Grid>
                 </Grid>
-            </Grid>
-        </TabViewItem>
-        <TabViewItem IsClosable="False" AutomationProperties.Name="Custom">
-            <TabViewItem.Header>
-                <TextBlock Text="Custom" FontSize="30"/>
-            </TabViewItem.Header>
-            <Grid Margin="0,10,0,10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="3*"/>
-                </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <Button x:Name="CustomBehavior" Content="Custom Behavior" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource CustomButton}" Background="{StaticResource PaleYellowBrush}" Click="CustomBehavior_Click"/>
-                    <Button x:Name="CustomAction" Content="Custom Action" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Style="{StaticResource CustomButton}" Background="{StaticResource PaleYellowBrush}" Click="CustomAction_Click"/>
-                </Grid>
-                <Grid x:Name="CustomContent" Grid.Column="1" Margin="20,0,0,10">
-                    <Viewbox VerticalAlignment="Top" HorizontalAlignment="Left">
-                        <TextBlock Text="Select a Custom Behavior/Action for a Sample" FontSize="40" TextWrapping="WrapWholeWords"  VerticalAlignment="Stretch" Foreground="{StaticResource DarkGreyBrush}" />
-                    </Viewbox>
-                </Grid>
-            </Grid>
-        </TabViewItem>
+            </TabViewItem>
         </TabView>
     </Grid>
 
