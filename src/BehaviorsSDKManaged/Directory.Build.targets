@@ -1,0 +1,42 @@
+<Project>
+
+  <!--
+    CsWinRT variant selection for the SDK-style projects (Uwp, WinUI), picked up automatically.
+
+    CsWinRT 2.x and 3.0 projections are binary incompatible, so a project builds one assembly per variant. The revision of the
+    Windows version in the TFM selects the variant: '.0' is CsWinRT 2.x and '.1' is CsWinRT 3.0, and the .NET SDK reacts to it
+    on its own (ref pack, 'CSWINRT3_0' constant). See https://github.com/microsoft/CsWinRT/blob/staging/3.0/docs/usage.md.
+    NuGet then picks the nearest 'lib\<tfm>' asset for each consumer. This file centralizes the other settings that depend on
+    the variant, so a new variant of a project only needs the extra TFM, its variant specific package references, and the
+    matching 'lib\<tfm>' entries in its nuspec. The matrix of what exists today (and how to extend it) is in
+    .github\copilot-instructions.md.
+  -->
+  <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
+    <_XamlBehaviorsUsingCsWinRT3>$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0-windows10.0.10240.1'))</_XamlBehaviorsUsingCsWinRT3>
+  </PropertyGroup>
+
+  <!-- CsWinRT 2.x (revision '.0') -->
+  <PropertyGroup Condition="'$(_XamlBehaviorsUsingCsWinRT3)' == 'false'">
+    <CsWinRTPackageVersion>2.3.1</CsWinRTPackageVersion>
+    <CsWinRTWindowsSdkRevision>87</CsWinRTWindowsSdkRevision>
+  </PropertyGroup>
+
+  <!-- CsWinRT 3.0 (revision '.1') -->
+  <PropertyGroup Condition="'$(_XamlBehaviorsUsingCsWinRT3)' == 'true'">
+    <CsWinRTPackageVersion>3.0.0-preview.261104.1</CsWinRTPackageVersion>
+    <CsWinRTWindowsSdkRevision>88-preview</CsWinRTWindowsSdkRevision>
+
+    <!-- NETSDK1229 only states that the CsWinRT 3.0 preview is in use, which is the point of this variant -->
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);NETSDK1229</MSBuildWarningsAsMessages>
+
+    <!-- CsWinRT 3.0 has no '[DynamicWindowsRuntimeCast]' (such casts need no annotation), this keeps the shared CsWinRT 2.x annotations compiling -->
+    <CsWinRTGenerateVersion2PolyfillAttributes>true</CsWinRTGenerateVersion2PolyfillAttributes>
+  </PropertyGroup>
+
+  <!-- The Windows SDK projections package matching the TFM, e.g. 10.0.26100.87 for net10.0-windows10.0.26100.0 -->
+  <PropertyGroup Condition="'$(_XamlBehaviorsUsingCsWinRT3)' != ''">
+    <_CsWinRTTargetPlatformVersion>$([MSBuild]::GetTargetPlatformVersion('$(TargetFramework)', 4))</_CsWinRTTargetPlatformVersion>
+    <WindowsSdkPackageVersion>$([System.Version]::Parse('$(_CsWinRTTargetPlatformVersion)').ToString(3)).$(CsWinRTWindowsSdkRevision)</WindowsSdkPackageVersion>
+  </PropertyGroup>
+
+</Project>

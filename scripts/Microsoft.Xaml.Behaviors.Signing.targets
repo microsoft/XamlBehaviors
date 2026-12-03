@@ -11,11 +11,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <FilesToSign Include="$(OutputPath)$(AssemblyName).dll">
+    <FilesToSign Include="$(OutputPath)$(AssemblyName).dll" Condition="'$(TargetFramework)' != '' or '$(TargetFrameworks)' == ''">
       <Authenticode>Microsoft400</Authenticode>
       <StrongName>StrongName</StrongName>
     </FilesToSign>
-    <FilesToSign Include="$(OutputPath)$(AssemblyName).winmd" Condition="Exists('$(OutputPath)$(AssemblyName).winmd')">
+    <FilesToSign Include="$(OutputPath)$(AssemblyName).winmd" Condition="('$(TargetFramework)' != '' or '$(TargetFrameworks)' == '') and Exists('$(OutputPath)$(AssemblyName).winmd')">
       <Authenticode>Microsoft400</Authenticode>
       <StrongName>StrongName</StrongName>
     </FilesToSign>
