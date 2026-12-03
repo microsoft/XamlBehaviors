@@ -4,6 +4,6 @@
     Reuse the CsWinRT and Windows SDK projection versions pinned for the libraries, so the sample is built with
     the same ones the referenced assembly was compiled against (the projections of different versions conflict).
   -->
-  <Import Project="..\..\src\BehaviorsSDKManaged\Directory.Build.targets" />
+  <Import Project="..\src\BehaviorsSDKManaged\Directory.Build.targets" />
 
 </Project>

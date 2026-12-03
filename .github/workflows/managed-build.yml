@@ -72,10 +72,10 @@ jobs:
         nuget-version: '6.11.0'
 
     - name: NuGet Restore XAMLBehaviorsSample.sln
-      run: nuget restore samples\CS\XAMLBehaviorsSample.sln
+      run: nuget restore samples\XAMLBehaviorsSample.sln
       
     - name: Build XAMLBehaviorsSample.sln
-      run: msbuild samples\CS\XAMLBehaviorsSample.sln /p:Configuration=Release -v:diag /bl
+      run: msbuild samples\XAMLBehaviorsSample.sln /p:Configuration=Release -v:diag /bl
     
     - name: Upload MSBuild binary log
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
