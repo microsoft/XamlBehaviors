@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xaml.Interactivity;
 using System;
-using Windows.UI.Xaml;
+using Microsoft.UI.Xaml;
 
 namespace XAMLBehaviorsSample;
 
@@ -10,7 +10,8 @@ class ContentDialogPopUp : DependencyObject, IAction
 
     public object Execute(object sender, object parameter)
     {
-        samplecd = new ContentDialogSample();
+        // Content dialogs in WinUI 3 must be explicitly associated to a XamlRoot
+        samplecd = new ContentDialogSample { XamlRoot = (sender as UIElement)?.XamlRoot };
         ShowCD();
         return null;
     }

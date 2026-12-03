@@ -9,24 +9,17 @@
     mc:Ignorable="d">
 
 
-    <Pivot Title="Behaviors Sample" Background="{StaticResource PaleGreyBrush}">
-        <Pivot.TitleTemplate>
-            <DataTemplate>
-                <Grid Background="Transparent">
-                    <TextBlock Text="{Binding}" FontSize="30" Foreground="{StaticResource DarkGreyBrush}"/>
-                </Grid>
-            </DataTemplate>
-        </Pivot.TitleTemplate>
-        <Pivot.HeaderTemplate>
-            <DataTemplate>
-                <Grid Background="Transparent">
-                    <TextBlock Text="{Binding}" FontSize="35" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                </Grid>
-            </DataTemplate>
-        </Pivot.HeaderTemplate>
-        
-        <PivotItem Header="NavigateToPageAction Sample">
-            <Grid Margin="0,10,0,10">
+    <Grid Background="{StaticResource PaleGreyBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Behaviors Sample" FontSize="30" Margin="12,8,0,0" Foreground="{StaticResource DarkGreyBrush}"/>
+        <TextBlock Grid.Row="1" Text="NavigateToPageAction Sample" FontSize="35" Margin="12,12,0,0" />
+
+        <Grid Grid.Row="2" Margin="0,10,0,10">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
@@ -45,9 +38,8 @@
                         </Interactivity:EventTriggerBehavior>
                     </Interactivity:Interaction.Behaviors>
                 </Button>
-            </Grid>
-        </PivotItem>
-    </Pivot>
+        </Grid>
+    </Grid>
 
     
 </Page>

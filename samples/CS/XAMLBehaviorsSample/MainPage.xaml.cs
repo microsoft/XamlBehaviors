@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Linq;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Navigation;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Navigation;
 
 namespace XAMLBehaviorsSample;
 
@@ -58,7 +58,7 @@ public sealed partial class MainPage : Page
 
         if(CheckLastPage(typeof (NavigatePageSample)))
         {
-            pivot.SelectedIndex = 1;
+            tabView.SelectedIndex = 1;
             ActionsContent.Children.Clear();
             ActionsContent.Children.Add(_navigatetopageaction);
         }

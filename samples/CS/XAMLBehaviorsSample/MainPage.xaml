@@ -7,23 +7,19 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Pivot x:Name="pivot" Title="Behaviors Sample" Background="{StaticResource PaleGreyBrush}">
-        <Pivot.TitleTemplate>
-            <DataTemplate>
-                <Grid Background="Transparent">
-                    <TextBlock Text="{Binding}" FontSize="30" Foreground="{StaticResource DarkGreyBrush}"/>
-                </Grid>
-            </DataTemplate>
-        </Pivot.TitleTemplate>
-        <Pivot.HeaderTemplate>
-            <DataTemplate>
-                <Grid Background="Transparent">
-                    <TextBlock Text="{Binding}" FontSize="35" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                </Grid>
-            </DataTemplate>
-        </Pivot.HeaderTemplate>
-        
-        <PivotItem Header="Behaviors">
+    <Grid Background="{StaticResource PaleGreyBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Behaviors Sample" FontSize="30" Margin="12,8,0,0" Foreground="{StaticResource DarkGreyBrush}"/>
+
+        <TabView x:Name="tabView" Grid.Row="1" IsAddTabButtonVisible="False" CanDragTabs="False" CanReorderTabs="False" TabWidthMode="Equal">
+        <TabViewItem IsClosable="False" AutomationProperties.Name="Behaviors">
+            <TabViewItem.Header>
+                <TextBlock Text="Behaviors" FontSize="30"/>
+            </TabViewItem.Header>
             <Grid Margin="0,10,0,10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -45,8 +41,11 @@
                     </Viewbox>
                 </Grid>
             </Grid>
-        </PivotItem>
-        <PivotItem Header="Actions">
+        </TabViewItem>
+        <TabViewItem IsClosable="False" AutomationProperties.Name="Actions">
+            <TabViewItem.Header>
+                <TextBlock Text="Actions" FontSize="30"/>
+            </TabViewItem.Header>
             <Grid Margin="0,10,0,10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -79,8 +78,11 @@
                     </Viewbox>
                 </Grid>
             </Grid>
-        </PivotItem>
-        <PivotItem Header="Custom">
+        </TabViewItem>
+        <TabViewItem IsClosable="False" AutomationProperties.Name="Custom">
+            <TabViewItem.Header>
+                <TextBlock Text="Custom" FontSize="30"/>
+            </TabViewItem.Header>
             <Grid Margin="0,10,0,10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -100,8 +102,9 @@
                     </Viewbox>
                 </Grid>
             </Grid>
-        </PivotItem>
-    </Pivot>
+        </TabViewItem>
+        </TabView>
+    </Grid>
 
 
 </Page>
