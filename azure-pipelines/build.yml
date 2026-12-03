@@ -106,9 +106,9 @@ extends:
         - task: NuGetAuthenticate@1
           displayName: NuGet Authenticate
         - task: NuGetCommand@2
-          displayName: Restore BehaviorsSDKManaged.sln
+          displayName: Restore XamlBehaviors.sln
           inputs:
-            solution: BehaviorsSDKManaged.sln
+            solution: XamlBehaviors.sln
             selectOrConfig: config
             nugetConfigPath: azure-pipelines/nuget.config
         - task: MicroBuildSigningPlugin@4
@@ -118,9 +118,9 @@ extends:
           env:
             TeamName: '$(TeamName)'
         - task: VSBuild@1
-          displayName: Build BehaviorsSDKManaged.sln
+          displayName: Build XamlBehaviors.sln
           inputs:
-            solution: BehaviorsSDKManaged.sln
+            solution: XamlBehaviors.sln
             msbuildArgs: /p:ContinuousIntegrationBuild=true /bl:$(Build.ArtifactStagingDirectory)\Logs\behaviors_sdk_managed.binlog
             platform: Any CPU
             configuration: Release

@@ -66,12 +66,12 @@ The [documentation](https://github.com/Microsoft/XamlBehaviors/wiki) explains ho
 
 - Ensure that [nuget.exe](https://learn.microsoft.com/en-us/nuget/install-nuget-client-tools?tabs=windows) is available in PATH
 - If you're using Visual Studio
-  - Open the "BehaviorsSDKManaged.sln" solution in Visual Studio
+  - Open the "XamlBehaviors.sln" solution in Visual Studio
   - Change Build Configuration to Release
   - Build solution with right click > Build, or by clicking F6
 - If you're building from CLI (Visual Studio Developer Command prompt):
-  - Run `nuget restore BehaviorsSDKManaged.sln`
-  - Run `msbuild -t:build BehaviorsSDKManaged.sln /p:Configuration=Release`
+  - Run `nuget restore XamlBehaviors.sln`
+  - Run `msbuild -t:build XamlBehaviors.sln /p:Configuration=Release`
 
 For UWP:
 - Run `msbuild /t:pack src\Microsoft.Xaml.Interactivity.Uwp\Microsoft.Xaml.Interactivity.Uwp.csproj  /p:Configuration=Release`

@@ -51,7 +51,7 @@ The [documentation](https://github.com/Microsoft/XamlBehaviors/wiki) explains ho
 
 **Build and Create Managed XAML Behaviors NuGet**
  
- - Open the "BehaviorsSDKManaged.sln" solution in Visual Studio
+ - Open the "XamlBehaviors.sln" solution in Visual Studio
  - Change Build Configuration to Release
  - Build [Ctrl + B]
  - Install the latest NuGet command-line tool by running **scripts/download-nuget.cmd**
