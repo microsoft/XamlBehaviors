@@ -14,7 +14,7 @@
 
   <!-- Set the C# version and other common properties -->
   <PropertyGroup Condition="$(MSBuildProjectFile.EndsWith('.csproj'))">
-    <LangVersion>12.0</LangVersion>
+    <LangVersion>14.0</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
     <!--
