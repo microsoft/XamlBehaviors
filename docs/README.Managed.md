@@ -41,7 +41,7 @@ The [documentation](https://github.com/Microsoft/XamlBehaviors/wiki) explains ho
 
 **What You Need**
 
- - [Visual Studio 2015 Update 1 w/ Universal Windows Tools](https://www.visualstudio.com/features/windows-apps-games-vs)
+ - [Visual Studio 2022 17.14+ w/ Universal Windows Tools](https://visualstudio.microsoft.com/vs/features/universal-windows-platform/)
  - [Multilingual App Toolkit](https://developer.microsoft.com/en-us/windows/develop/multilingual-app-toolkit)
 
 **Clone the Repository**
@@ -54,6 +54,4 @@ The [documentation](https://github.com/Microsoft/XamlBehaviors/wiki) explains ho
  - Open the "XamlBehaviors.slnx" solution in Visual Studio
  - Change Build Configuration to Release
  - Build [Ctrl + B]
- - Install the latest NuGet command-line tool by running **scripts/download-nuget.cmd**
- - Run **scripts/CreateManagedNuGet.cmd** 
-   - *(Optional)* Provide a version number to the command line to override the default version 	
+ - Build the packages as described in the [README](../README.md#build-and-create-managed-xaml-behaviors-nuget) (`msbuild -restore XamlBehaviors.slnx /p:Configuration=Release`, then `msbuild /t:pack` on `src\Microsoft.Xaml.Interactivity.Uwp` and `src\Microsoft.Xaml.Interactivity.WinUI`)
