@@ -21,16 +21,11 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
 
-    - name: Setup/Install NuGet 6.11.0
-      uses: nuget/setup-nuget@fd55a6f3b34392fa83fde1454582407d8c714123 # v4.0
-      with:
-        nuget-version: '6.11.0'
+    - name: Restore XamlBehaviors.slnx
+      run: msbuild XamlBehaviors.slnx /t:Restore /p:Configuration=Release
 
-    - name: NuGet Restore XamlBehaviors.sln
-      run: nuget restore XamlBehaviors.sln
-
-    - name: Build XamlBehaviors.sln
-      run: msbuild XamlBehaviors.sln /p:Configuration=Release -v:diag /bl
+    - name: Build XamlBehaviors.slnx
+      run: msbuild XamlBehaviors.slnx /p:Configuration=Release -v:diag /bl
     
     - name: Upload MSBuild binary log
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

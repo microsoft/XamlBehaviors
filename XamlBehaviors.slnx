@@ -1,0 +1,55 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/samples/">
+    <Project Path="samples/XAMLBehaviorsSample/XAMLBehaviorsSample.csproj">
+      <Platform Solution="*|Any CPU" Project="x64" />
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x86" />
+      <Deploy />
+    </Project>
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="global.json" />
+    <File Path="scripts/download-nuget.cmd" />
+    <File Path="scripts/Microsoft.Xaml.Behaviors.Signing.targets" />
+    <File Path="scripts/Microsoft.Xaml.Behaviors.Uwp.Managed.nuspec" />
+    <File Path="scripts/Microsoft.Xaml.Behaviors.WinUI.Managed.nuspec" />
+    <File Path="src/Version/NuGetPackageVersion.props" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ManagedUnitTests/ManagedUnitTests.csproj">
+      <Platform Solution="*|Any CPU" Project="x86" />
+      <Platform Solution="*|ARM64" Project="x86" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x86" />
+      <Build Solution="*|ARM64" Project="false" />
+      <Deploy Solution="*|x64" />
+      <Deploy Solution="*|x86" />
+      <Deploy Solution="Debug|Any CPU" />
+    </Project>
+  </Folder>
+  <Project Path="src/Microsoft.Xaml.Interactivity.DesignTools/Microsoft.Xaml.Interactivity.DesignTools.csproj" />
+  <Project Path="src/Microsoft.Xaml.Interactivity.Shared/Microsoft.Xaml.Interactivity.Shared.shproj" />
+  <Project Path="src/Microsoft.Xaml.Interactivity.Uwp/Microsoft.Xaml.Interactivity.Uwp.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="*|x86" Project="x86" />
+  </Project>
+  <Project Path="src/Microsoft.Xaml.Interactivity.WinUI/Microsoft.Xaml.Interactivity.WinUI.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="*|x86" Project="x86" />
+  </Project>
+  <Project Path="src/Microsoft.Xaml.Interactivity/Microsoft.Xaml.Interactivity.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="*|x86" Project="x86" />
+  </Project>
+</Solution>

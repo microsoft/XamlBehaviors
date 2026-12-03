@@ -105,12 +105,13 @@ extends:
             versionSpec: 7.x
         - task: NuGetAuthenticate@1
           displayName: NuGet Authenticate
-        - task: NuGetCommand@2
-          displayName: Restore XamlBehaviors.sln
+        - task: VSBuild@1
+          displayName: Restore XamlBehaviors.slnx
           inputs:
-            solution: XamlBehaviors.sln
-            selectOrConfig: config
-            nugetConfigPath: azure-pipelines/nuget.config
+            solution: XamlBehaviors.slnx
+            msbuildArgs: /t:Restore /p:RestoreConfigFile="$(Build.SourcesDirectory)\azure-pipelines\nuget.config"
+            platform: Any CPU
+            configuration: Release
         - task: MicroBuildSigningPlugin@4
           inputs:
             signType: '$(SignType)'
@@ -118,9 +119,9 @@ extends:
           env:
             TeamName: '$(TeamName)'
         - task: VSBuild@1
-          displayName: Build XamlBehaviors.sln
+          displayName: Build XamlBehaviors.slnx
           inputs:
-            solution: XamlBehaviors.sln
+            solution: XamlBehaviors.slnx
             msbuildArgs: /p:ContinuousIntegrationBuild=true /bl:$(Build.ArtifactStagingDirectory)\Logs\behaviors_sdk_managed.binlog
             platform: Any CPU
             configuration: Release

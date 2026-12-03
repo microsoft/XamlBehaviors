@@ -54,7 +54,7 @@ The [documentation](https://github.com/Microsoft/XamlBehaviors/wiki) explains ho
 
 #### What You Need
 
-- [Visual Studio 2022 17.12+ w/ Universal Windows Tools](https://visualstudio.microsoft.com/vs/features/universal-windows-platform/)
+- [Visual Studio 2022 17.14+ w/ Universal Windows Tools](https://visualstudio.microsoft.com/vs/features/universal-windows-platform/)
 - [Multilingual App Toolkit](https://developer.microsoft.com/en-us/windows/develop/multilingual-app-toolkit)
 
 #### Clone the Repository
@@ -64,14 +64,12 @@ The [documentation](https://github.com/Microsoft/XamlBehaviors/wiki) explains ho
 
 #### Build and Create Managed XAML Behaviors NuGet
 
-- Ensure that [nuget.exe](https://learn.microsoft.com/en-us/nuget/install-nuget-client-tools?tabs=windows) is available in PATH
 - If you're using Visual Studio
-  - Open the "XamlBehaviors.sln" solution in Visual Studio
+  - Open the "XamlBehaviors.slnx" solution in Visual Studio
   - Change Build Configuration to Release
   - Build solution with right click > Build, or by clicking F6
 - If you're building from CLI (Visual Studio Developer Command prompt):
-  - Run `nuget restore XamlBehaviors.sln`
-  - Run `msbuild -t:build XamlBehaviors.sln /p:Configuration=Release`
+  - Run `msbuild -restore XamlBehaviors.slnx /p:Configuration=Release`
 
 For UWP:
 - Run `msbuild /t:pack src\Microsoft.Xaml.Interactivity.Uwp\Microsoft.Xaml.Interactivity.Uwp.csproj  /p:Configuration=Release`
