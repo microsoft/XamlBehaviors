@@ -1,6 +1,6 @@
 # XAML Behaviors
 
-XAML Behaviors is an easy-to-use means of adding common and reusable interactivity to your Windows UWP applications with minimal code. It is available for managed applications only. Use of XAML Behaviors is governed by the MIT License
+XAML Behaviors is an easy-to-use means of adding common and reusable interactivity to your Windows UWP applications with minimal code. Use of XAML Behaviors is governed by the MIT License
 
 ## Build Status
 
