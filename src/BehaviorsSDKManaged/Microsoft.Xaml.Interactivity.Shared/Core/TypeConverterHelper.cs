@@ -3,6 +3,9 @@
 
 using System;
 using System.Globalization;
+#if NET8_0_OR_GREATER
+using WinRT;
+#endif
 
 #if WinUI
 using Microsoft.UI.Xaml.Controls;
@@ -28,6 +31,9 @@ internal static class TypeConverterHelper
     /// <param name="destinationTypeFullName">The full name of the destination type.</param>
     /// <returns>Object representation of the string value.</returns>
     /// <exception cref="ArgumentNullException">destinationTypeFullName cannot be null.</exception>
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(ContentControl))]
+#endif
     public static Object Convert(string value, string destinationTypeFullName)
     {
         if (string.IsNullOrEmpty(destinationTypeFullName))

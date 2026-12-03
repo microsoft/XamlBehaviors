@@ -43,7 +43,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 ---------------------------------------------------------
 
-Microsoft.Windows.CsWinRT 2.1.6 - MIT
+Microsoft.Windows.CsWinRT 2.3.1 - MIT
 
 
 (c) Microsoft 2024

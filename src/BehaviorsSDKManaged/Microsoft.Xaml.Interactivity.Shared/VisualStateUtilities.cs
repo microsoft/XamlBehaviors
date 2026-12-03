@@ -3,7 +3,9 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
+#if NET8_0_OR_GREATER
+using WinRT;
+#endif
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -52,6 +54,9 @@ public static class VisualStateUtilities
     /// <param name="element">The <see cref="FrameworkElement"/> from which to get the VisualStateManager.VisualStateGroups.</param>
     /// <returns>The list of VisualStateGroups in the given element.</returns>
     /// <exception cref="global::System.ArgumentNullException"><paramref name="element"/> is null.</exception>
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+#endif
     public static IList<VisualStateGroup> GetVisualStateGroups(FrameworkElement element)
     {
         if (element == null)
@@ -83,7 +88,10 @@ public static class VisualStateUtilities
     /// <param name="element">The <see cref="FrameworkElement"/> from which to find the nearest stateful control.</param>
     /// <returns>The nearest <see cref="Control"/> that contains visual states; else null.</returns>
     /// <exception cref="global::System.ArgumentNullException"><paramref name="element"/> is null.</exception>
-    [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Stateful")]
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(Control))]
+#endif
     public static Control FindNearestStatefulControl(FrameworkElement element)
     {
         if (element == null)
@@ -125,6 +133,12 @@ public static class VisualStateUtilities
         return element != null && VisualStateManager.GetVisualStateGroups(element).Count != 0;
     }
 
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(UserControl))]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(Control))]
+    [DynamicWindowsRuntimeCast(typeof(ContentPresenter))]
+#endif
     private static bool ShouldContinueTreeWalk(FrameworkElement element)
     {
         if (element == null)

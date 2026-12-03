@@ -5,6 +5,9 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Reflection;
+#if NET8_0_OR_GREATER
+using WinRT;
+#endif
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -57,6 +60,9 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     /// </summary>
     public PropertyPath PropertyName
     {
+#if NET8_0_OR_GREATER
+        [DynamicWindowsRuntimeCast(typeof(PropertyPath))]
+#endif
         get
         {
             return (PropertyPath)this.GetValue(ChangePropertyAction.PropertyNameProperty);

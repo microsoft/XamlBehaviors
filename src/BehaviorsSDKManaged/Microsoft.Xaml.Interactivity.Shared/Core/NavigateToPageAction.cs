@@ -4,6 +4,9 @@
 using System.Diagnostics.CodeAnalysis;
 
 using Microsoft.Xaml.Interactivity.Utility;
+#if NET8_0_OR_GREATER
+using WinRT;
+#endif
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -100,6 +103,11 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object.</param>
     /// <param name="parameter">The value of this parameter is determined by the caller.</param>
     /// <returns>True if the navigation to the specified page is successful; else false.</returns>
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
+    [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
+    [DynamicWindowsRuntimeCast(typeof(Frame))]
+#endif
     public object Execute(object sender, object parameter)
     {
         if (string.IsNullOrEmpty(this.TargetPage))
