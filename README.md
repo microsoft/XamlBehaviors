@@ -70,8 +70,8 @@ The [documentation](https://github.com/Microsoft/XamlBehaviors/wiki) explains ho
   - Change Build Configuration to Release
   - Build solution with right click > Build, or by clicking F6
 - If you're building from CLI (Visual Studio Developer Command prompt):
-  - Run `nuget restore src\BehaviorsSDKManaged.sln`
-  - Run `msbuild -t:build src\BehaviorsSDKManaged.sln /p:Configuration=Release`
+  - Run `nuget restore BehaviorsSDKManaged.sln`
+  - Run `msbuild -t:build BehaviorsSDKManaged.sln /p:Configuration=Release`
 
 For UWP:
 - Run `msbuild /t:pack src\Microsoft.Xaml.Interactivity.Uwp\Microsoft.Xaml.Interactivity.Uwp.csproj  /p:Configuration=Release`

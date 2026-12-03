@@ -108,7 +108,7 @@ extends:
         - task: NuGetCommand@2
           displayName: Restore BehaviorsSDKManaged.sln
           inputs:
-            solution: src\BehaviorsSDKManaged.sln
+            solution: BehaviorsSDKManaged.sln
             selectOrConfig: config
             nugetConfigPath: azure-pipelines/nuget.config
         - task: MicroBuildSigningPlugin@4
@@ -120,7 +120,7 @@ extends:
         - task: VSBuild@1
           displayName: Build BehaviorsSDKManaged.sln
           inputs:
-            solution: src\BehaviorsSDKManaged.sln
+            solution: BehaviorsSDKManaged.sln
             msbuildArgs: /p:ContinuousIntegrationBuild=true /bl:$(Build.ArtifactStagingDirectory)\Logs\behaviors_sdk_managed.binlog
             platform: Any CPU
             configuration: Release
