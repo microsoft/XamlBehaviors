@@ -108,7 +108,7 @@ extends:
         - task: NuGetCommand@2
           displayName: Restore BehaviorsSDKManaged.sln
           inputs:
-            solution: src\BehaviorsSDKManaged\BehaviorsSDKManaged.sln
+            solution: src\BehaviorsSDKManaged.sln
             selectOrConfig: config
             nugetConfigPath: azure-pipelines/nuget.config
         - task: MicroBuildSigningPlugin@4
@@ -120,7 +120,7 @@ extends:
         - task: VSBuild@1
           displayName: Build BehaviorsSDKManaged.sln
           inputs:
-            solution: src\BehaviorsSDKManaged\BehaviorsSDKManaged.sln
+            solution: src\BehaviorsSDKManaged.sln
             msbuildArgs: /p:ContinuousIntegrationBuild=true /bl:$(Build.ArtifactStagingDirectory)\Logs\behaviors_sdk_managed.binlog
             platform: Any CPU
             configuration: Release
@@ -128,13 +128,13 @@ extends:
         - task: VSBuild@1
           displayName: Build UWP Managed NuGet package
           inputs:
-            solution: src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.Uwp\Microsoft.Xaml.Interactivity.Uwp.csproj
+            solution: src\Microsoft.Xaml.Interactivity.Uwp\Microsoft.Xaml.Interactivity.Uwp.csproj
             msbuildArgs: /t:Pack /p:NoBuild=true /p:SignType=$(SignType) /p:TimestampPackage=$(TimestampPackage) /p:PackageOutputPath="$(Build.SourcesDirectory)\out"
             configuration: Release
         - task: VSBuild@1
           displayName: Build WinUI Managed NuGet package
           inputs:
-            solution: src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.WinUI\Microsoft.Xaml.Interactivity.WinUI.csproj
+            solution: src\Microsoft.Xaml.Interactivity.WinUI\Microsoft.Xaml.Interactivity.WinUI.csproj
             msbuildArgs: /t:Pack /p:NoBuild=true /p:SignType=$(SignType) /p:TimestampPackage=$(TimestampPackage) /p:PackageOutputPath="$(Build.SourcesDirectory)\out"
             configuration: Release
         - task: CopyFiles@2
@@ -143,7 +143,7 @@ extends:
             SourceFolder: $(Build.SourcesDirectory)
             Contents: |
               out\**\bin\**\*.pdb
-              src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.*\bin\Release\**\*.pdb
+              src\Microsoft.Xaml.Interactivity.*\bin\Release\**\*.pdb
             TargetFolder: $(Pipeline.Workspace)\Symbols
         - task: MicroBuildArchiveSymbols@6
           displayName: Archive Symbols

@@ -10,11 +10,11 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{2B3854DD-E11F-4758-A892-E27E9AAD92C6}"
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
-		..\..\.gitignore = ..\..\.gitignore
-		..\..\scripts\download-nuget.cmd = ..\..\scripts\download-nuget.cmd
-		..\..\scripts\Microsoft.Xaml.Behaviors.Signing.targets = ..\..\scripts\Microsoft.Xaml.Behaviors.Signing.targets
-		..\..\scripts\Microsoft.Xaml.Behaviors.Uwp.Managed.nuspec = ..\..\scripts\Microsoft.Xaml.Behaviors.Uwp.Managed.nuspec
-		..\..\scripts\Microsoft.Xaml.Behaviors.WinUI.Managed.nuspec = ..\..\scripts\Microsoft.Xaml.Behaviors.WinUI.Managed.nuspec
+		..\.gitignore = ..\.gitignore
+		..\scripts\download-nuget.cmd = ..\scripts\download-nuget.cmd
+		..\scripts\Microsoft.Xaml.Behaviors.Signing.targets = ..\scripts\Microsoft.Xaml.Behaviors.Signing.targets
+		..\scripts\Microsoft.Xaml.Behaviors.Uwp.Managed.nuspec = ..\scripts\Microsoft.Xaml.Behaviors.Uwp.Managed.nuspec
+		..\scripts\Microsoft.Xaml.Behaviors.WinUI.Managed.nuspec = ..\scripts\Microsoft.Xaml.Behaviors.WinUI.Managed.nuspec
 		Version\NuGetPackageVersion.props = Version\NuGetPackageVersion.props
 	EndProjectSection
 EndProject
