@@ -14,7 +14,7 @@
       <Deploy />
     </Project>
   </Folder>
-  <Folder Name="/Solution Items/">
+  <Folder Name="/build/">
     <File Path=".editorconfig" />
     <File Path=".gitignore" />
     <File Path="Directory.Build.props" />
