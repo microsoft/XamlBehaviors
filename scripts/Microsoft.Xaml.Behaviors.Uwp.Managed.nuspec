@@ -30,23 +30,23 @@
     </metadata>
 
     <files>
-        <file target="lib\uap10.0\Microsoft.Xaml.Interactivity.dll"                     src="..\out\BehaviorsSDKManaged\bin\AnyCPU\Release\Microsoft.Xaml.Interactivity.dll" />
-        <file target="lib\uap10.0\Microsoft.Xaml.Interactivity.pdb"                     src="..\out\BehaviorsSDKManaged\bin\AnyCPU\Release\Microsoft.Xaml.Interactivity.pdb" />
-        <file target="lib\uap10.0\Microsoft.Xaml.Interactivity.xml"                     src="..\out\BehaviorsSDKManaged\bin\AnyCPU\Release\Microsoft.Xaml.Interactivity.xml" />
-        <file target="lib\uap10.0\Microsoft.Xaml.Interactivity.pri"                     src="..\out\BehaviorsSDKManaged\bin\AnyCPU\Release\Microsoft.Xaml.Interactivity.pri" />
+        <file target="lib\uap10.0\Microsoft.Xaml.Interactivity.dll"                     src="..\out\XamlBehaviors\bin\AnyCPU\Release\Microsoft.Xaml.Interactivity.dll" />
+        <file target="lib\uap10.0\Microsoft.Xaml.Interactivity.pdb"                     src="..\out\XamlBehaviors\bin\AnyCPU\Release\Microsoft.Xaml.Interactivity.pdb" />
+        <file target="lib\uap10.0\Microsoft.Xaml.Interactivity.xml"                     src="..\out\XamlBehaviors\bin\AnyCPU\Release\Microsoft.Xaml.Interactivity.xml" />
+        <file target="lib\uap10.0\Microsoft.Xaml.Interactivity.pri"                     src="..\out\XamlBehaviors\bin\AnyCPU\Release\Microsoft.Xaml.Interactivity.pri" />
 
-        <file target="lib\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.dll"  src="..\src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.dll" />
-        <file target="lib\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.pdb"  src="..\src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.pdb" />
-        <file target="lib\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.xml"  src="..\src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.xml" />
-        <file target="lib\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.pri"  src="..\src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.pri" />
+        <file target="lib\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.dll"  src="..\src\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.dll" />
+        <file target="lib\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.pdb"  src="..\src\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.pdb" />
+        <file target="lib\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.xml"  src="..\src\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.xml" />
+        <file target="lib\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.pri"  src="..\src\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.0\Microsoft.Xaml.Interactivity.pri" />
 
-        <file target="lib\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.dll"  src="..\src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.dll" />
-        <file target="lib\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.pdb"  src="..\src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.pdb" />
-        <file target="lib\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.xml"  src="..\src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.xml" />
-        <file target="lib\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.pri"  src="..\src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.pri" />
+        <file target="lib\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.dll"  src="..\src\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.dll" />
+        <file target="lib\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.pdb"  src="..\src\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.pdb" />
+        <file target="lib\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.xml"  src="..\src\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.xml" />
+        <file target="lib\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.pri"  src="..\src\Microsoft.Xaml.Interactivity.Uwp\bin\Release\net10.0-windows10.0.26100.1\Microsoft.Xaml.Interactivity.pri" />
 
-        <file target="lib\uap10.0\Design\Microsoft.Xaml.Interactivity.DesignTools.dll"   src="..\out\BehaviorsSDKManaged\bin\AnyCPU\Release\Microsoft.Xaml.Interactivity.DesignTools.dll" />
-        <file target="lib\uap10.0\Design\Microsoft.Xaml.Interactivity.DesignTools.pdb"   src="..\out\BehaviorsSDKManaged\bin\AnyCPU\Release\Microsoft.Xaml.Interactivity.DesignTools.pdb" />
+        <file target="lib\uap10.0\Design\Microsoft.Xaml.Interactivity.DesignTools.dll"   src="..\out\XamlBehaviors\bin\AnyCPU\Release\Microsoft.Xaml.Interactivity.DesignTools.dll" />
+        <file target="lib\uap10.0\Design\Microsoft.Xaml.Interactivity.DesignTools.pdb"   src="..\out\XamlBehaviors\bin\AnyCPU\Release\Microsoft.Xaml.Interactivity.DesignTools.pdb" />
     </files>
 
 </package>

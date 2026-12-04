@@ -19,8 +19,6 @@ variables:
   value: ${{ parameters.OfficialRelease }}
 - name: Codeql.Enabled
   value: true
-- name: Codeql.ExcludePathPatterns
-  value: 'src/BehaviorsSDKNative'
 - name: SignType
   ${{ if eq(variables['Build.OfficialRelease'], 'true') }}:
     value: real
@@ -107,12 +105,13 @@ extends:
             versionSpec: 7.x
         - task: NuGetAuthenticate@1
           displayName: NuGet Authenticate
-        - task: NuGetCommand@2
-          displayName: Restore BehaviorsSDKManaged.sln
+        - task: VSBuild@1
+          displayName: Restore XamlBehaviors.slnx
           inputs:
-            solution: src\BehaviorsSDKManaged\BehaviorsSDKManaged.sln
-            selectOrConfig: config
-            nugetConfigPath: azure-pipelines/nuget.config
+            solution: XamlBehaviors.slnx
+            msbuildArgs: /t:Restore /p:RestoreConfigFile="$(Build.SourcesDirectory)\azure-pipelines\nuget.config"
+            platform: Any CPU
+            configuration: Release
         - task: MicroBuildSigningPlugin@4
           inputs:
             signType: '$(SignType)'
@@ -120,9 +119,9 @@ extends:
           env:
             TeamName: '$(TeamName)'
         - task: VSBuild@1
-          displayName: Build BehaviorsSDKManaged.sln
+          displayName: Build XamlBehaviors.slnx
           inputs:
-            solution: src\BehaviorsSDKManaged\BehaviorsSDKManaged.sln
+            solution: XamlBehaviors.slnx
             msbuildArgs: /p:ContinuousIntegrationBuild=true /bl:$(Build.ArtifactStagingDirectory)\Logs\behaviors_sdk_managed.binlog
             platform: Any CPU
             configuration: Release
@@ -130,13 +129,13 @@ extends:
         - task: VSBuild@1
           displayName: Build UWP Managed NuGet package
           inputs:
-            solution: src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.Uwp\Microsoft.Xaml.Interactivity.Uwp.csproj
+            solution: src\Microsoft.Xaml.Interactivity.Uwp\Microsoft.Xaml.Interactivity.Uwp.csproj
             msbuildArgs: /t:Pack /p:NoBuild=true /p:SignType=$(SignType) /p:TimestampPackage=$(TimestampPackage) /p:PackageOutputPath="$(Build.SourcesDirectory)\out"
             configuration: Release
         - task: VSBuild@1
           displayName: Build WinUI Managed NuGet package
           inputs:
-            solution: src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.WinUI\Microsoft.Xaml.Interactivity.WinUI.csproj
+            solution: src\Microsoft.Xaml.Interactivity.WinUI\Microsoft.Xaml.Interactivity.WinUI.csproj
             msbuildArgs: /t:Pack /p:NoBuild=true /p:SignType=$(SignType) /p:TimestampPackage=$(TimestampPackage) /p:PackageOutputPath="$(Build.SourcesDirectory)\out"
             configuration: Release
         - task: CopyFiles@2
@@ -145,7 +144,7 @@ extends:
             SourceFolder: $(Build.SourcesDirectory)
             Contents: |
               out\**\bin\**\*.pdb
-              src\BehaviorsSDKManaged\Microsoft.Xaml.Interactivity.*\bin\Release\**\*.pdb
+              src\Microsoft.Xaml.Interactivity.*\bin\Release\**\*.pdb
             TargetFolder: $(Pipeline.Workspace)\Symbols
         - task: MicroBuildArchiveSymbols@6
           displayName: Archive Symbols
