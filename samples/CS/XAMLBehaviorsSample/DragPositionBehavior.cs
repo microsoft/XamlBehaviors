@@ -1,8 +1,8 @@
 ﻿using Microsoft.Xaml.Interactivity;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using Windows.Foundation;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Input;
-using Windows.UI.Xaml.Media;
 
 namespace XAMLBehaviorsSample;
 
@@ -16,7 +16,7 @@ public class DragPositionBehavior : DependencyObject, IBehavior
 
     public void Attach(DependencyObject associatedObject)
     {
-        if ((associatedObject != AssociatedObject) && !Windows.ApplicationModel.DesignMode.DesignModeEnabled)
+        if (associatedObject != AssociatedObject)
         {
             AssociatedObject = associatedObject;
             var fe = AssociatedObject as FrameworkElement;
