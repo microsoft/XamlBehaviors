@@ -19,10 +19,7 @@ sealed partial class App : Application
     {
         // The window content must not implement INavigate (like a Frame does). NavigateToPageAction navigates the
         // content of the window when it is one, and its tests rely on the sender (and its ancestors) being used instead.
-        if (Window.Current.Content == null)
-        {
-            Window.Current.Content = new Grid();
-        }
+        Window.Current.Content ??= new Grid();
 
         Window.Current.Activate();
 
