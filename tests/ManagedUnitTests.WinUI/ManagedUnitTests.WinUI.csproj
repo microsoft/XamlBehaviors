@@ -1,0 +1,58 @@
+﻿<Project Sdk="MSTest.Sdk">
+
+  <!--
+    Unpackaged WinUI 3 test app for Microsoft.Xaml.Interactivity.WinUI (the CsWinRT 2.x variant). It hosts Microsoft.Testing.Platform
+    in its own process, and has no package identity, so it runs like a regular executable (without registering any package). The
+    tests are the ones in ManagedUnitTests.Shared. Run them with dotnet test, passing this project, with -c Release -p:Platform=x64
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace>ManagedUnitTests</RootNamespace>
+    <Platforms>x64;x86</Platforms>
+    <RuntimeIdentifiers>win-x86;win-x64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>
+    <CsWinRTAotWarningLevel>3</CsWinRTAotWarningLevel>
+    <DefineConstants>$(DefineConstants);WinUI;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Page Remove="UnitTestApp.xaml" />
+    <ApplicationDefinition Include="UnitTestApp.xaml" />
+    <ProjectCapability Include="TestContainer" />
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="$(CsWinRTPackageVersion)" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.250907003" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Microsoft.Xaml.Interactivity.WinUI\Microsoft.Xaml.Interactivity.WinUI.csproj" />
+  </ItemGroup>
+
+  <Import Project="..\ManagedUnitTests.Shared\ManagedUnitTests.Shared.projitems" Label="Shared" />
+
+  <!--
+    Native AOT: publish with /p:PublishAot=true (MSTest.Sdk then enables the MSTest source generator) and run the published
+    ManagedUnitTests.exe from its own folder. The MSTest adapter for WinUI checks that the test assembly file exists, and
+    unpackaged WinUI apps look for the app .pri next to the executable, but a publish includes neither of them.
+  -->
+  <PropertyGroup Condition="'$(PublishAot)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'x64'">win-x64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'x86'">win-x86</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <Target Name="CopyAotTestHostFilesToPublishDir" AfterTargets="Publish" Condition="'$(PublishAot)' == 'true'">
+    <Copy SourceFiles="$(ProjectDir)$(IntermediateOutputPath)$(TargetFileName);$(OutDir)$(TargetName).pri" DestinationFolder="$(PublishDir)" />
+  </Target>
+
+</Project>

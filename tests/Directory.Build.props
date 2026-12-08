@@ -1,0 +1,23 @@
+﻿<Project>
+
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)..\'))" />
+
+  <!--
+    Settings shared by all test projects. They all compile the same sources (ManagedUnitTests.Shared) against the different
+    variants of the library, and all emit the same assembly name, which is the one the library grants InternalsVisibleTo to.
+    That grant is only valid for an assembly signed with the same key, so the test assemblies are signed with it too.
+  -->
+  <PropertyGroup>
+    <AssemblyName>ManagedUnitTests</AssemblyName>
+    <SignAssembly>true</SignAssembly>
+    <DelaySign>false</DelaySign>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)..\key\Behaviors.snk</AssemblyOriginatorKeyFile>
+
+    <!-- The library is not signed in local builds, which the signed test assemblies warn about -->
+    <NoWarn>$(NoWarn);CS8002</NoWarn>
+
+    <!-- The tests are not a library, so their public types don't need XML documentation -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+</Project>

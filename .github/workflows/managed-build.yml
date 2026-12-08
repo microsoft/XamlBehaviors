@@ -8,7 +8,8 @@ on:
 
 jobs:
   managed-build:
-    runs-on: windows-latest
+    # The modern UWP test app needs the XAML compiler of Visual Studio 2026 (windows-latest still has Visual Studio 2022)
+    runs-on: windows-2025-vs2026
     steps:
     - name: Checkout XamlBehaviors.git 
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,6 +26,7 @@ jobs:
       run: msbuild XamlBehaviors.slnx /t:Restore /p:Configuration=Release
 
     - name: Build XamlBehaviors.slnx
+      id: build
       run: msbuild XamlBehaviors.slnx /p:Configuration=Release -v:diag /bl
     
     - name: Upload MSBuild binary log
@@ -33,7 +35,7 @@ jobs:
         name: msbuild_binlog_Release_x64
         path: msbuild.binlog
         if-no-files-found: error
-    
+
     - name: Build UWP package
       run: msbuild /t:pack /p:NoBuild=true src\Microsoft.Xaml.Interactivity.Uwp\Microsoft.Xaml.Interactivity.Uwp.csproj /p:Configuration=Release /p:TimestampPackage=true
     
@@ -46,3 +48,71 @@ jobs:
         name: nuget_packages
         path: out\NuGetPackages\*.nupkg
         if-no-files-found: error
+
+    # The UWP test apps are packaged, and the unsigned packages that the build produces can only be registered in Developer Mode
+    - name: Enable Developer Mode
+      run: reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /t REG_DWORD /f /v AllowDevelopmentWithoutDevLicense /d 1
+
+    - name: Test Microsoft.Xaml.Interactivity (UWP, legacy uap10.0)
+      run: msbuild tests\ManagedUnitTests\ManagedUnitTests.csproj /t:InvokeTestingPlatform /p:Configuration=Release /p:Platform=x64 "/p:TestingPlatformCommandLineArguments=--report-trx --results-directory ${{ github.workspace }}\TestResults\uwp-legacy"
+
+    - name: Test Microsoft.Xaml.Interactivity.Uwp (UWP, .NET 10, CsWinRT 2.x)
+      if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      run: msbuild tests\ManagedUnitTests.Uwp\ManagedUnitTests.Uwp.csproj /t:InvokeTestingPlatform /p:Configuration=Release /p:Platform=x64 "/p:TestingPlatformCommandLineArguments=--report-trx --results-directory ${{ github.workspace }}\TestResults\uwp"
+
+    - name: Test Microsoft.Xaml.Interactivity.WinUI
+      if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      run: dotnet test --project tests\ManagedUnitTests.WinUI\ManagedUnitTests.WinUI.csproj -c Release --no-build -p:Platform=x64 --report-trx --results-directory ${{ github.workspace }}\TestResults\winui
+
+    - name: Upload test results
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: test_results_Release_x64
+        path: TestResults\**\*.trx
+        if-no-files-found: warn
+
+  # Publishes the tests as Native AOT executables and runs them. The UWP and WinUI projects support AOT, the legacy UWP one doesn't.
+  managed-aot-tests:
+    runs-on: windows-2025-vs2026
+    steps:
+    - name: Checkout XamlBehaviors.git 
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+    - name: Install the .NET 10.0.x SDK
+      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
+
+    - name: Enable Developer Mode
+      run: reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /t REG_DWORD /f /v AllowDevelopmentWithoutDevLicense /d 1
+
+    - name: Publish the WinUI tests (Native AOT)
+      id: publish_winui
+      run: dotnet publish tests\ManagedUnitTests.WinUI\ManagedUnitTests.WinUI.csproj -c Release -p:Platform=x64 -p:PublishAot=true
+
+    # The tests have to be run from the folder of the executable
+    - name: Test Microsoft.Xaml.Interactivity.WinUI (Native AOT)
+      if: ${{ steps.publish_winui.outcome == 'success' }}
+      working-directory: tests\ManagedUnitTests.WinUI\bin\x64\Release\net10.0-windows10.0.26100.0\win-x64\publish
+      run: .\ManagedUnitTests.exe --report-trx --results-directory ${{ github.workspace }}\TestResults\winui-aot
+
+    - name: Publish the UWP tests (Native AOT)
+      id: publish_uwp
+      if: ${{ !cancelled() }}
+      run: msbuild tests\ManagedUnitTests.Uwp\ManagedUnitTests.Uwp.csproj -restore /t:Publish /p:Configuration=Release /p:Platform=x64 /p:PublishAot=true
+
+    - name: Test Microsoft.Xaml.Interactivity.Uwp (Native AOT)
+      if: ${{ !cancelled() && steps.publish_uwp.outcome == 'success' }}
+      run: msbuild tests\ManagedUnitTests.Uwp\ManagedUnitTests.Uwp.csproj /t:InvokeTestingPlatform /p:Configuration=Release /p:Platform=x64 /p:PublishAot=true "/p:TestingPlatformPackagedAppTargetPath=${{ github.workspace }}\tests\ManagedUnitTests.Uwp\bin\x64\Release\net10.0-windows10.0.26100.0\win-x64\publish\ManagedUnitTests.exe" "/p:TestingPlatformCommandLineArguments=--report-trx --results-directory ${{ github.workspace }}\TestResults\uwp-aot"
+
+    - name: Upload test results
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: test_results_aot_Release_x64
+        path: TestResults\**\*.trx
+        if-no-files-found: warn

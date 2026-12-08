@@ -8,8 +8,13 @@ using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Microsoft.VisualStudio.TestTools.UnitTesting.AppContainer;
 using Microsoft.Xaml.Interactivity;
+#if WinUI
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
+#else
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Controls.Primitives;
+#endif
 
 namespace ManagedUnitTests;
 
@@ -171,7 +176,7 @@ public class InteractionTest
     [TestMethod]
     public Task SetBehaviors_CollectionReplacedOrCleared_OnlyCurrentCollectionFollowsLoadAndUnload()
     {
-        if (!Windows.Foundation.Metadata.ApiInformation.IsPropertyPresent("Windows.UI.Xaml.FrameworkElement", "IsLoaded"))
+        if (!TestUtilities.IsLoadedSupported)
         {
             Assert.Inconclusive("This test requires FrameworkElement.IsLoaded.");
         }
@@ -191,7 +196,7 @@ public class InteractionTest
             button.Loaded += (sender, args) => loadedCount++;
             button.Unloaded += (sender, args) => unloadedCount++;
 
-            Popup popup = new Popup { Child = button };
+            Popup popup = TestUtilities.CreatePopup(button);
 
             try
             {
@@ -239,7 +244,7 @@ public class InteractionTest
             bool loaded = false;
             button.Loaded += (sender, args) => loaded = true;
 
-            Popup popup = new Popup { Child = button };
+            Popup popup = TestUtilities.CreatePopup(button);
 
             try
             {
@@ -264,7 +269,7 @@ public class InteractionTest
     [TestMethod]
     public Task Unloaded_ElementAddedBackInTheSameTick_BehaviorsStayConsistentWithElement()
     {
-        if (!Windows.Foundation.Metadata.ApiInformation.IsPropertyPresent("Windows.UI.Xaml.FrameworkElement", "IsLoaded"))
+        if (!TestUtilities.IsLoadedSupported)
         {
             Assert.Inconclusive("This platform can't tell whether an element is still loaded when it receives an Unloaded event.");
         }
@@ -281,7 +286,7 @@ public class InteractionTest
             bool loaded = false;
             button.Loaded += (sender, args) => loaded = true;
 
-            Popup popup = new Popup { Child = button };
+            Popup popup = TestUtilities.CreatePopup(button);
 
             try
             {
@@ -307,7 +312,7 @@ public class InteractionTest
     [TestMethod]
     public Task Unloaded_ElementStillLoaded_BehaviorsStayAttached()
     {
-        if (!Windows.Foundation.Metadata.ApiInformation.IsPropertyPresent("Windows.UI.Xaml.FrameworkElement", "IsLoaded"))
+        if (!TestUtilities.IsLoadedSupported)
         {
             Assert.Inconclusive("This platform can't tell whether an element is still loaded when it receives an Unloaded event.");
         }
@@ -321,7 +326,7 @@ public class InteractionTest
             bool loaded = false;
             button.Loaded += (sender, args) => loaded = true;
 
-            Popup popup = new Popup { Child = button };
+            Popup popup = TestUtilities.CreatePopup(button);
 
             try
             {

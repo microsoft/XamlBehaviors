@@ -1,0 +1,62 @@
+﻿<Project Sdk="MSTest.Sdk">
+
+  <!--
+    Modern UWP (.NET 10) test app for Microsoft.Xaml.Interactivity.Uwp (the CsWinRT 2.x variant). It hosts Microsoft.Testing.Platform
+    in its own process. The tests are the ones in ManagedUnitTests.Shared. Run them from a shell with the Visual Studio MSBuild with:
+    msbuild tests\ManagedUnitTests.Uwp\ManagedUnitTests.Uwp.csproj /t:InvokeTestingPlatform /p:Configuration=Release /p:Platform=x64
+
+    The CsWinRT 3.0 variant of the library ('.1' TFM) is not tested here: the MSTest adapter for modern UWP is built against the
+    CsWinRT 2.x Windows projections, so the test host crashes on startup against the CsWinRT 3.0 ones (see the notes in
+    .github\copilot-instructions.md). Add the '.1' TFM here once MSTest ships an adapter for it.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.18362.0</TargetPlatformMinVersion>
+    <RootNamespace>ManagedUnitTests</RootNamespace>
+    <Platforms>x64;x86</Platforms>
+    <RuntimeIdentifiers>win-x86;win-x64</RuntimeIdentifiers>
+    <UseUwp>true</UseUwp>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <CsWinRTAotWarningLevel>3</CsWinRTAotWarningLevel>
+    <DefineConstants>$(DefineConstants);MODERN_WINDOWS_UWP;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="..\ManagedUnitTests.Shared\Assets\**\*" Link="Assets\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="$(CsWinRTPackageVersion)" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Microsoft.Xaml.Interactivity.Uwp\Microsoft.Xaml.Interactivity.Uwp.csproj" />
+  </ItemGroup>
+
+  <Import Project="..\ManagedUnitTests.Shared\ManagedUnitTests.Shared.projitems" Label="Shared" />
+
+  <!--
+    Native AOT: publish with /p:PublishAot=true (MSTest.Sdk then enables the MSTest source generator). A publish is not a package
+    layout, so the files that the sidecar needs to register it (manifest, XAML binaries, assets) are staged in the publish folder,
+    together with the test assembly, as the MSTest adapter for UWP checks that it exists. Then run the staged package with the
+    InvokeTestingPlatform target and /p:TestingPlatformPackagedAppTargetPath=<publish folder>\ManagedUnitTests.exe.
+  -->
+  <PropertyGroup Condition="'$(PublishAot)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'x64'">win-x64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'x86'">win-x86</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <Target Name="StageAotPackageLayout" AfterTargets="Publish" Condition="'$(PublishAot)' == 'true'">
+    <ItemGroup>
+      <_AotLayoutFile Include="$(OutDir)AppxManifest.xml;$(OutDir)*.xbf;$(ProjectDir)$(IntermediateOutputPath)$(TargetFileName)" />
+      <_AotLayoutAsset Include="..\ManagedUnitTests.Shared\Assets\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_AotLayoutFile)" DestinationFolder="$(PublishDir)" />
+    <Copy SourceFiles="@(_AotLayoutAsset)" DestinationFiles="@(_AotLayoutAsset->'$(PublishDir)Assets\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+</Project>

@@ -2,10 +2,17 @@
 using System.Collections.Generic;
 using System.Windows.Input;
 using Microsoft.Xaml.Interactivity;
+#if WinUI
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Data;
+using Microsoft.UI.Xaml.Navigation;
+#else
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Data;
 using Windows.UI.Xaml.Navigation;
+#endif
 
 namespace ManagedUnitTests;
 
@@ -196,7 +203,7 @@ public class ChangePropertyActionTargetStub
     }
 }
 
-public class NavigateToPageActionTargetStub : Frame
+public partial class NavigateToPageActionTargetStub : Frame
 {
     public bool HasNavigated
     {
@@ -304,7 +311,7 @@ public class StubEventArgs : EventArgs
 {
 }
 
-public class StubCommand : ICommand
+public partial class StubCommand : ICommand
 {
     public event EventHandler CanExecuteChanged;
 
@@ -338,7 +345,7 @@ public class StubCommand : ICommand
     }
 }
 
-public class BoolToTestParameterConverter : IValueConverter
+public partial class BoolToTestParameterConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
@@ -361,7 +368,7 @@ public class BoolToTestParameterConverter : IValueConverter
     }
 }
 
-public class StubFrame : Frame
+public partial class StubFrame : Frame
 {
     public bool NavigatedTo
     {
@@ -387,11 +394,11 @@ public class StubFrame : Frame
     }
 }
 
-public class StubPage : Page
+public partial class StubPage : Page
 {
 }
 
-public class NavigableStub : DependencyObject, INavigate
+public partial class NavigableStub : DependencyObject, INavigate
 {
     public string NavigatedTypeFullName
     {
