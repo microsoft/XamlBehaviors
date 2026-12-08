@@ -27,7 +27,6 @@ public sealed class CallMethodAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="MethodName"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty MethodNameProperty = DependencyProperty.Register(
         "MethodName",
         typeof(string),
@@ -37,7 +36,6 @@ public sealed class CallMethodAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="TargetObject"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty TargetObjectProperty = DependencyProperty.Register(
         "TargetObject",
         typeof(object),

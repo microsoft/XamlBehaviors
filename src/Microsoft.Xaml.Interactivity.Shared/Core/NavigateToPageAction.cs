@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
-
 using Microsoft.Xaml.Interactivity.Utility;
 #if NET8_0_OR_GREATER
 using WinRT;
@@ -30,7 +28,6 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="TargetPage"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty TargetPageProperty = DependencyProperty.Register(
         "TargetPage",
         typeof(string),
@@ -40,7 +37,6 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="Parameter"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty ParameterProperty = DependencyProperty.Register(
         "Parameter",
         typeof(object),

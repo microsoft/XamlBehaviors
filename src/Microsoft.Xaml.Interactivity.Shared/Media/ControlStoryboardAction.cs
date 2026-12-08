@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
 #if NET8_0_OR_GREATER
 using WinRT;
 #endif
@@ -30,7 +29,6 @@ public sealed class ControlStoryboardAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="ControlStoryboardOption"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty ControlStoryboardOptionProperty = DependencyProperty.Register(
         "ControlStoryboardOption",
         typeof(ControlStoryboardOption),
@@ -40,7 +38,6 @@ public sealed class ControlStoryboardAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="Storyboard"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty StoryboardProperty = DependencyProperty.Register(
         "Storyboard",
         typeof(Storyboard),

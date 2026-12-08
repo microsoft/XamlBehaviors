@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Windows.Media.Playback;
 using Windows.Media.Core;
@@ -42,7 +41,6 @@ public sealed class PlaySoundAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="Source"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty SourceProperty = DependencyProperty.Register(
         nameof(Source),
         typeof(string),
@@ -52,7 +50,6 @@ public sealed class PlaySoundAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="Volume"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty VolumeProperty = DependencyProperty.Register(
         nameof(Volume),
         typeof(double),

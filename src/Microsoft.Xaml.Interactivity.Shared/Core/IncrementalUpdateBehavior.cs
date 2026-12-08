@@ -3,7 +3,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 #if NET8_0_OR_GREATER
 using WinRT;
 #endif
@@ -31,7 +30,6 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
     /// <summary>
     /// Identifies the <seealso cref="Phase"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty PhaseProperty = DependencyProperty.Register(
         "Phase",
         typeof(int),

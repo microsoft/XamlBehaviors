@@ -32,7 +32,6 @@ public sealed class EventTriggerBehavior : Trigger
     /// <summary>
     /// Identifies the <seealso cref="EventName"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty EventNameProperty = DependencyProperty.Register(
         "EventName",
         typeof(string),
@@ -42,7 +41,6 @@ public sealed class EventTriggerBehavior : Trigger
     /// <summary>
     /// Identifies the <seealso cref="SourceObject"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty SourceObjectProperty = DependencyProperty.Register(
         "SourceObject",
         typeof(object),
