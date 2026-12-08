@@ -19,9 +19,20 @@ namespace Microsoft.Xaml.Interactivity;
 /// </summary>
 public sealed partial class BehaviorCollection : DependencyObjectCollection
 {
+    // A reusable list for the snapshots used to iterate over the behaviors while their hooks
+    // modify the collection, so that attaching and detaching doesn't allocate on every call.
+    // It is thread static as the behaviors are on the UI thread (there is one per window).
+    [ThreadStatic]
+    private static List<DependencyObject> s_snapshotCache;
+
     // After a VectorChanged event we need to compare the current state of the collection
-    // with the old collection so that we can call Detach on all removed items.
-    private readonly List<IBehavior> _oldCollection = new List<IBehavior>();
+    // with the old collection so that we can call Detach on all removed items. This mirror is
+    // always updated before any behavior hook runs, as a hook can modify the collection. An item
+    // that was rejected (and so is never attached) is a null entry, to keep the indices aligned.
+    private readonly List<DependencyObject> _oldCollection = new List<DependencyObject>();
+
+    // Set while detaching, so that a behavior added by a hook isn't attached to an object the collection is leaving
+    private bool _isDetaching;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="BehaviorCollection"/> class.
@@ -43,11 +54,15 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     /// Attaches the collection of behaviors to the specified <see cref="DependencyObject"/>.
     /// </summary>
     /// <param name="associatedObject">The <see cref="DependencyObject"/> to which to attach.</param>
+    /// <remarks>
+    /// If a behavior throws, the exception propagates and the remaining behaviors are not attached.
+    /// </remarks>
     /// <exception cref="InvalidOperationException">
     /// The <see cref="BehaviorCollection"/> is already attached to a different <see cref="DependencyObject"/>.
     /// </exception>
     public void Attach(DependencyObject associatedObject)
     {
+        // Already attached to this object, or nothing to do in the designer
         if (associatedObject == this.AssociatedObject)
         {
             return;
@@ -58,6 +73,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
             return;
         }
 
+        // Attached to a different object
         if (this.AssociatedObject != null)
         {
             throw new InvalidOperationException(ResourceHelper.GetString("CannotAttachBehaviorMultipleTimesExceptionMessage"));
@@ -66,135 +82,296 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
         Debug.Assert(associatedObject != null, "The previous checks should keep us from ever setting null here.");
         this.AssociatedObject = associatedObject;
 
-        foreach (DependencyObject item in this)
+        // With a single behavior there's nothing a hook could invalidate, so no snapshot is needed
+        if (this._oldCollection.Count == 1)
         {
-            IBehavior behavior = (IBehavior)item;
-            behavior.Attach(this.AssociatedObject);
+            if (this._oldCollection[0] != null)
+            {
+                this.AttachBehavior(this._oldCollection[0]);
+            }
+
+            return;
         }
+
+        // The behaviors can modify the collection from their hooks, so iterate over a snapshot
+        List<DependencyObject> snapshot = this.RentSnapshot();
+
+        for (int i = 0; i < snapshot.Count; i++)
+        {
+            DependencyObject item = snapshot[i];
+
+            // Skip the nulls of rejected items, and the behaviors a hook removed before they were attached
+            if (item != null && this._oldCollection.Contains(item))
+            {
+                this.AttachBehavior(item);
+            }
+        }
+
+        ReturnSnapshot(snapshot);
     }
 
     /// <summary>
     /// Detaches the collection of behaviors from the <see cref="Microsoft.Xaml.Interactivity.BehaviorCollection.AssociatedObject"/>.
     /// </summary>
+    /// <remarks>
+    /// If a behavior throws, the exception propagates, the remaining behaviors are not detached and the collection stays attached.
+    /// </remarks>
     public void Detach()
     {
-        foreach (DependencyObject item in this)
+        // Keep AssociatedObject set for the hooks, but stop behaviors added by a hook from being attached
+        bool wasDetaching = this._isDetaching;
+        this._isDetaching = true;
+
+        try
         {
-            IBehavior behaviorItem = (IBehavior)item;
-            if (behaviorItem.AssociatedObject != null)
+            // Same single behavior shortcut as in Attach
+            if (this._oldCollection.Count == 1)
             {
-                behaviorItem.Detach();
+                if (this._oldCollection[0] != null)
+                {
+                    DetachBehavior((IBehavior)this._oldCollection[0]);
+                }
             }
+            else
+            {
+                this.DetachSnapshot();
+            }
+        }
+        finally
+        {
+            this._isDetaching = wasDetaching;
         }
 
         this.AssociatedObject = null;
     }
 
+    /// <summary>
+    /// Detaches all the behaviors in the collection, iterating over a snapshot as the hooks can modify the collection.
+    /// </summary>
+    private void DetachSnapshot()
+    {
+        List<DependencyObject> snapshot = this.RentSnapshot();
+
+        for (int i = 0; i < snapshot.Count; i++)
+        {
+            // Skip the nulls of rejected items
+            if (snapshot[i] != null)
+            {
+                DetachBehavior((IBehavior)snapshot[i]);
+            }
+        }
+
+        ReturnSnapshot(snapshot);
+    }
+
+    /// <summary>
+    /// Keeps the mirror of the collection in sync with the changes, and attaches or detaches the behaviors accordingly.
+    /// </summary>
+    /// <param name="sender">The collection that changed.</param>
+    /// <param name="eventArgs">The description of the change.</param>
     private void BehaviorCollection_VectorChanged(IObservableVector<DependencyObject> sender, IVectorChangedEventArgs eventArgs)
     {
+        // The mirror has to be updated before any behavior hook runs, as the nested events of a hook are mapped through it
         if (eventArgs.CollectionChange == CollectionChange.Reset)
         {
-            foreach (IBehavior behavior in this._oldCollection)
-            {
-                if (behavior.AssociatedObject != null)
-                {
-                    behavior.Detach();
-                }
-            }
-
-            this._oldCollection.Clear();
-
-            foreach (DependencyObject newItem in this)
-            {
-                this._oldCollection.Add(this.VerifiedAttach(newItem));
-            }
-
-#if DEBUG
-            this.VerifyOldCollectionIntegrity();
-#endif
+            this.ResetItems();
             return;
         }
 
         int eventIndex = (int)eventArgs.Index;
-        DependencyObject changedItem = this[eventIndex];
 
         switch (eventArgs.CollectionChange)
         {
+            // A new item: validate it, add it to the mirror (or a null if rejected) and attach it
             case CollectionChange.ItemInserted:
-                this._oldCollection.Insert(eventIndex, this.VerifiedAttach(changedItem));
+                DependencyObject insertedItem = this[eventIndex];
+                InvalidOperationException insertError = GetValidationException(insertedItem, this._oldCollection);
 
+                // A null placeholder for a rejected item keeps the mirror indices aligned with the collection
+                this._oldCollection.Insert(eventIndex, insertError == null ? insertedItem : null);
+
+                if (insertError != null)
+                {
+                    throw insertError;
+                }
+
+                this.AttachBehavior(insertedItem);
                 break;
 
+            // A replaced item: validate the new one, swap it in the mirror, then detach the old one and attach the new one
             case CollectionChange.ItemChanged:
-                IBehavior oldItem = this._oldCollection[eventIndex];
-                if (oldItem.AssociatedObject != null)
+                DependencyObject newItem = this[eventIndex];
+                DependencyObject oldItem = this._oldCollection[eventIndex];
+                InvalidOperationException changeError = GetValidationException(newItem, this._oldCollection);
+
+                this._oldCollection[eventIndex] = changeError == null ? newItem : null;
+
+                // The old item is gone from the collection either way, so it is always detached
+                if (oldItem != null)
                 {
-                    oldItem.Detach();
+                    DetachBehavior((IBehavior)oldItem);
                 }
 
-                this._oldCollection[eventIndex] = this.VerifiedAttach(changedItem);
+                if (changeError != null)
+                {
+                    throw changeError;
+                }
+
+                // The hook of the old behavior might have removed the new one
+                if (this._oldCollection.Contains(newItem))
+                {
+                    this.AttachBehavior(newItem);
+                }
 
                 break;
 
+            // A removed item: look it up in the mirror (the collection no longer has it), drop it and detach it
             case CollectionChange.ItemRemoved:
-                oldItem = this._oldCollection[eventIndex];
-                if (oldItem.AssociatedObject != null)
+                DependencyObject removedItem = this._oldCollection[eventIndex];
+                this._oldCollection.RemoveAt(eventIndex);
+
+                if (removedItem != null)
                 {
-                    oldItem.Detach();
+                    DetachBehavior((IBehavior)removedItem);
                 }
 
-                this._oldCollection.RemoveAt(eventIndex);
                 break;
 
             default:
                 Debug.Assert(false, "Unsupported collection operation attempted.");
                 break;
         }
-
-#if DEBUG
-        this.VerifyOldCollectionIntegrity();
-#endif
     }
 
-    private IBehavior VerifiedAttach(DependencyObject item)
+    /// <summary>
+    /// Handles a reset of the collection (such as <c>Clear</c>): detaches the old behaviors and attaches the new ones.
+    /// </summary>
+    private void ResetItems()
     {
-        IBehavior behavior = item as IBehavior;
-        if (behavior == null)
+        // The old behaviors, to detach after the mirror has been rebuilt
+        List<DependencyObject> oldItems = this.RentSnapshot();
+        InvalidOperationException error = null;
+
+        // Rebuild the mirror from the collection first, validating each item and without running any hook
+        this._oldCollection.Clear();
+
+        for (int i = 0; i < this.Count; i++)
         {
-            throw new InvalidOperationException(ResourceHelper.GetString("NonBehaviorAddedToBehaviorCollectionExceptionMessage"));
+            DependencyObject item = this[i];
+            InvalidOperationException itemError = GetValidationException(item, this._oldCollection);
+
+            // Rejected items get a null placeholder, and the first error is thrown at the end
+            this._oldCollection.Add(itemError == null ? item : null);
+            error = error ?? itemError;
         }
 
-        if (this._oldCollection.Contains(behavior))
-        {
-            throw new InvalidOperationException(ResourceHelper.GetString("DuplicateBehaviorInCollectionExceptionMessage"));
-        }
+        // Taken before the hooks run, so that the behaviors they add are not attached twice.
+        // A Clear leaves nothing to attach, so it doesn't need it.
+        List<DependencyObject> newItems = this._oldCollection.Count > 0 ? this.RentSnapshot() : null;
 
-        if (this.AssociatedObject != null)
+        // Detach the old behaviors, skipping the nulls of rejected items
+        for (int i = 0; i < oldItems.Count; i++)
         {
-            behavior.Attach(this.AssociatedObject);
-        }
-
-        return behavior;
-    }
-
-#if DEBUG
-    [Conditional("DEBUG")]
-    private void VerifyOldCollectionIntegrity()
-    {
-        bool isValid = (this.Count == this._oldCollection.Count);
-        if (isValid)
-        {
-            for (int i = 0; i < this.Count; i++)
+            if (oldItems[i] != null)
             {
-                if (!ReferenceEquals(this[i], this._oldCollection[i]))
-                {
-                    isValid = false;
-                    break;
-                }
+                DetachBehavior((IBehavior)oldItems[i]);
             }
         }
 
-        Debug.Assert(isValid, "Referential integrity of the collection has been compromised.");
+        if (newItems != null)
+        {
+            // Attach the new behaviors, unless a detach hook removed them
+            for (int i = 0; i < newItems.Count; i++)
+            {
+                if (newItems[i] != null && this._oldCollection.Contains(newItems[i]))
+                {
+                    this.AttachBehavior(newItems[i]);
+                }
+            }
+
+            ReturnSnapshot(newItems);
+        }
+
+        ReturnSnapshot(oldItems);
+
+        if (error != null)
+        {
+            throw error;
+        }
     }
-#endif
+
+    /// <summary>
+    /// Gets a list with a copy of the mirror, to iterate over while the hooks of the behaviors modify the collection.
+    /// </summary>
+    /// <returns>The snapshot, which has to be given back with <see cref="ReturnSnapshot"/> when done.</returns>
+    /// <remarks>
+    /// The snapshots are reused to not allocate on every attach and detach. A thread static list is enough as
+    /// the behaviors are on the UI thread, and a nested call (or the second snapshot of a reset that keeps items) allocates its own list.
+    /// </remarks>
+    private List<DependencyObject> RentSnapshot()
+    {
+        List<DependencyObject> snapshot = s_snapshotCache ?? new List<DependencyObject>();
+
+        s_snapshotCache = null;
+        snapshot.AddRange(this._oldCollection);
+
+        return snapshot;
+    }
+
+    /// <summary>
+    /// Clears a snapshot and makes it available for reuse.
+    /// </summary>
+    /// <param name="snapshot">The snapshot to give back.</param>
+    private static void ReturnSnapshot(List<DependencyObject> snapshot)
+    {
+        snapshot.Clear();
+        s_snapshotCache = snapshot;
+    }
+
+    /// <summary>
+    /// Attaches a behavior to the <see cref="AssociatedObject"/>, if the collection is attached and not detaching.
+    /// </summary>
+    /// <param name="item">The behavior to attach.</param>
+    private void AttachBehavior(DependencyObject item)
+    {
+        // Nothing to attach to when the collection isn't attached, a hook detached it, or it is being detached
+        if (this.AssociatedObject != null && !this._isDetaching)
+        {
+            ((IBehavior)item).Attach(this.AssociatedObject);
+        }
+    }
+
+    /// <summary>
+    /// Detaches a behavior, if it is attached.
+    /// </summary>
+    /// <param name="behavior">The behavior to detach.</param>
+    private static void DetachBehavior(IBehavior behavior)
+    {
+        // A behavior can already be detached, for example if a hook of another behavior removed it
+        if (behavior.AssociatedObject != null)
+        {
+            behavior.Detach();
+        }
+    }
+
+    /// <summary>
+    /// Checks whether an item can be added to the collection.
+    /// </summary>
+    /// <param name="item">The item to validate.</param>
+    /// <param name="existingItems">The items already in the collection, to detect duplicates.</param>
+    /// <returns>The exception to throw if the item is not valid, or <see langword="null"/> otherwise.</returns>
+    private static InvalidOperationException GetValidationException(DependencyObject item, List<DependencyObject> existingItems)
+    {
+        if (!(item is IBehavior))
+        {
+            return new InvalidOperationException(ResourceHelper.GetString("NonBehaviorAddedToBehaviorCollectionExceptionMessage"));
+        }
+
+        if (existingItems.Contains(item))
+        {
+            return new InvalidOperationException(ResourceHelper.GetString("DuplicateBehaviorInCollectionExceptionMessage"));
+        }
+
+        return null;
+    }
 }
