@@ -36,37 +36,25 @@ public sealed class Interaction
         "Behaviors",
         typeof(BehaviorCollection),
         typeof(Interaction),
-        new PropertyMetadata(null, new PropertyChangedCallback(Interaction.OnBehaviorsChanged)));
+        new PropertyMetadata(null, new PropertyChangedCallback(OnBehaviorsChanged)));
 
     /// <summary>
     /// Gets the <see cref="BehaviorCollection"/> associated with a specified object.
     /// </summary>
     /// <param name="obj">The <see cref="DependencyObject"/> from which to retrieve the <see cref="BehaviorCollection"/>.</param>
     /// <returns>A <see cref="BehaviorCollection"/> containing the behaviors associated with the specified object.</returns>
-#if NET8_0_OR_GREATER
-    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
-#endif
     public static BehaviorCollection GetBehaviors(DependencyObject obj)
     {
         if (obj == null)
         {
             throw new ArgumentNullException(nameof(obj));
         }
-        BehaviorCollection behaviorCollection = (BehaviorCollection)obj.GetValue(Interaction.BehaviorsProperty);
+        BehaviorCollection behaviorCollection = (BehaviorCollection)obj.GetValue(BehaviorsProperty);
         if (behaviorCollection == null)
         {
+            // The Loaded and Unloaded handlers are registered when the property changes
             behaviorCollection = new BehaviorCollection();
-            obj.SetValue(Interaction.BehaviorsProperty, behaviorCollection);
-
-            var frameworkElement = obj as FrameworkElement;
-
-            if (frameworkElement != null)
-            {
-                frameworkElement.Loaded -= FrameworkElement_Loaded;
-                frameworkElement.Loaded += FrameworkElement_Loaded;
-                frameworkElement.Unloaded -= FrameworkElement_Unloaded;
-                frameworkElement.Unloaded += FrameworkElement_Unloaded;
-            }
+            obj.SetValue(BehaviorsProperty, behaviorCollection);
         }
 
         return behaviorCollection;
@@ -83,7 +71,7 @@ public sealed class Interaction
         {
             throw new ArgumentNullException(nameof(obj));
         }
-        obj.SetValue(Interaction.BehaviorsProperty, value);
+        obj.SetValue(BehaviorsProperty, value);
     }
 
     /// <summary>
@@ -111,6 +99,9 @@ public sealed class Interaction
         return results;
     }
 
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+#endif
     private static void OnBehaviorsChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         BehaviorCollection oldCollection = (BehaviorCollection)args.OldValue;
@@ -126,6 +117,26 @@ public sealed class Interaction
             oldCollection.Detach();
         }
 
+        // The handlers are registered for every collection (not only the ones created by GetBehaviors) and before attaching
+        // the behaviors, so that the handlers of the behaviors always run after the ones here when the element is loaded.
+        // They are only added or removed when the element gets or loses its first collection: removing the last handler
+        // and adding it back would unregister and register the event again, which queues a new Loaded event.
+        FrameworkElement frameworkElement = sender as FrameworkElement;
+
+        if (frameworkElement != null)
+        {
+            if (oldCollection == null)
+            {
+                frameworkElement.Loaded += FrameworkElement_Loaded;
+                frameworkElement.Unloaded += FrameworkElement_Unloaded;
+            }
+            else if (newCollection == null)
+            {
+                frameworkElement.Loaded -= FrameworkElement_Loaded;
+                frameworkElement.Unloaded -= FrameworkElement_Unloaded;
+            }
+        }
+
         if (newCollection != null && sender != null)
         {
             newCollection.Attach(sender);
@@ -133,28 +144,35 @@ public sealed class Interaction
     }
 
 #if NET8_0_OR_GREATER
-    [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 #endif
-    private static void FrameworkElement_Loaded(object sender, RoutedEventArgs e)
+    internal static void FrameworkElement_Loaded(object sender, RoutedEventArgs e)
     {
-        var d = sender as DependencyObject;
+        FrameworkElement frameworkElement = sender as FrameworkElement;
 
-        if (d != null)
+        if (frameworkElement != null &&
+            frameworkElement.GetValue(BehaviorsProperty) is BehaviorCollection behaviorCollection &&
+            behaviorCollection.AssociatedObject == null)
         {
-            GetBehaviors(d).Attach(d);
+            behaviorCollection.Attach(frameworkElement);
         }
     }
 
 #if NET8_0_OR_GREATER
-    [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 #endif
-    private static void FrameworkElement_Unloaded(object sender, RoutedEventArgs e)
+    internal static void FrameworkElement_Unloaded(object sender, RoutedEventArgs e)
     {
-        var d = sender as DependencyObject;
+        FrameworkElement frameworkElement = sender as FrameworkElement;
 
-        if (d != null)
+        // The Unloaded event is raised asynchronously, so it can be raised after the element has been added back to the tree.
+        // That is not an actual unload, and since Loaded wouldn't be raised again the behaviors would stay detached.
+        if (frameworkElement != null &&
+            !ElementLoadState.IsConfirmedLoaded(frameworkElement) &&
+            frameworkElement.GetValue(BehaviorsProperty) is BehaviorCollection behaviorCollection &&
+            behaviorCollection.AssociatedObject == frameworkElement)
         {
-            GetBehaviors(d).Detach();
+            behaviorCollection.Detach();
         }
     }
 }
