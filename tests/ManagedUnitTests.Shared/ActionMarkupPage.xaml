@@ -1,0 +1,36 @@
+﻿<Page
+    x:Class="ManagedUnitTests.ActionMarkupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="using:Microsoft.Xaml.Interactivity"
+    xmlns:local="using:ManagedUnitTests"
+    xmlns:ui="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+
+    <!--
+        The actions are declared as the children of a behavior that is never triggered, so the tests run them with Execute. They are in a page
+        because DependencyProperty can only be set in markup with x:Bind, and x:Bind needs a page.
+    -->
+    <StackPanel>
+        <Border x:Name="Target" />
+
+        <Border>
+            <i:Interaction.Behaviors>
+                <local:ManualTrigger>
+                    <i:ChangeDependencyPropertyAction x:Name="VisibilityAction" DependencyProperty="{x:Bind ui:UIElement.VisibilityProperty}">
+                        <Visibility>Collapsed</Visibility>
+                    </i:ChangeDependencyPropertyAction>
+                    <i:ChangeDependencyPropertyAction x:Name="OpacityAction" DependencyProperty="{x:Bind ui:UIElement.OpacityProperty}">
+                        <x:Double>0.25</x:Double>
+                    </i:ChangeDependencyPropertyAction>
+                    <i:ChangeDependencyPropertyAction x:Name="IsHitTestVisibleAction" DependencyProperty="{x:Bind ui:UIElement.IsHitTestVisibleProperty}">
+                        <x:Boolean>False</x:Boolean>
+                    </i:ChangeDependencyPropertyAction>
+                    <i:ChangeDependencyPropertyAction x:Name="PaddingAction" DependencyProperty="{x:Bind ui:Border.PaddingProperty}" TargetObject="{x:Bind Target}">
+                        <Thickness>1,2,3,4</Thickness>
+                    </i:ChangeDependencyPropertyAction>
+                    <i:ChangeDependencyPropertyAction x:Name="StringValueAction" DependencyProperty="{x:Bind ui:UIElement.VisibilityProperty}" Value="Collapsed" />
+                </local:ManualTrigger>
+            </i:Interaction.Behaviors>
+        </Border>
+    </StackPanel>
+</Page>

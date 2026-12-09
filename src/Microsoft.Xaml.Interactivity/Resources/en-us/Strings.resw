@@ -148,6 +148,10 @@
     <value>Cannot assign value of type {0} to property {1} of type {2}. The {1} property can be assigned only values of type {2}.</value>
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
+  <data name="ChangeDependencyPropertyActionCannotSetValueExceptionMessage" xml:space="preserve">
+    <value>Cannot assign value of type {0} to a dependency property of type {1}. The Value of the action is not converted, so it must be of the type of the property. In XAML, use the typed element syntax for the Value, for example &lt;Visibility&gt;Collapsed&lt;/Visibility&gt; and not the string Collapsed.</value>
+    <comment>{0} is the type name of the illegal value. {1} is the type of the property. The text in the angle brackets is XAML markup that must not be translated.</comment>
+  </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
     <value>Property {0} defined by type {1} does not expose a set method and therefore cannot be modified.</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>

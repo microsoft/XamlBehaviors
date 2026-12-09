@@ -142,6 +142,33 @@ namespace Microsoft.Xaml.Interactivity.Design.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to An action that will change a specified dependency property to a specified value when invoked..
+        /// </summary>
+        internal static string Description_ChangeDependencyPropertyAction {
+            get {
+                return ResourceManager.GetString("Description_ChangeDependencyPropertyAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gets or sets the object whose property will be changed..
+        /// </summary>
+        internal static string Description_ChangeDependencyPropertyAction_TargetObject {
+            get {
+                return ResourceManager.GetString("Description_ChangeDependencyPropertyAction_TargetObject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gets or sets the value to set. It is not converted, so it must have the type of the property..
+        /// </summary>
+        internal static string Description_ChangeDependencyPropertyAction_Value {
+            get {
+                return ResourceManager.GetString("Description_ChangeDependencyPropertyAction_Value", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to An action that will change the state of the specified Storyboard when executed..
         /// </summary>
         internal static string Description_ControlStoryboardAction {

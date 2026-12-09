@@ -27,6 +27,14 @@ internal static class ResourceHelper
         }
     }
 
+    public static string ChangeDependencyPropertyActionCannotSetValueExceptionMessage
+    {
+        get
+        {
+            return ResourceHelper.GetString("ChangeDependencyPropertyActionCannotSetValueExceptionMessage");
+        }
+    }
+
     public static string ChangePropertyActionCannotFindPropertyNameExceptionMessage
     {
         get

@@ -141,6 +141,15 @@
   <data name="Description_ChangePropertyAction_Value" xml:space="preserve">
     <value>Gets or sets the value to set.</value>
   </data>
+  <data name="Description_ChangeDependencyPropertyAction" xml:space="preserve">
+    <value>An action that will change a specified dependency property to a specified value when invoked.</value>
+  </data>
+  <data name="Description_ChangeDependencyPropertyAction_TargetObject" xml:space="preserve">
+    <value>Gets or sets the object whose property will be changed.</value>
+  </data>
+  <data name="Description_ChangeDependencyPropertyAction_Value" xml:space="preserve">
+    <value>Gets or sets the value to set. It is not converted, so it must have the type of the property.</value>
+  </data>
   <data name="Description_ControlStoryboardAction" xml:space="preserve">
     <value>An action that will change the state of the specified Storyboard when executed.</value>
   </data>

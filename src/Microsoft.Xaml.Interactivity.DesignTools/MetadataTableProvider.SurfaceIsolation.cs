@@ -24,17 +24,18 @@ partial class MetadataTableProvider
     {
         private const string rootNamespace = "Microsoft.Xaml.Interactivity.";
 
-        internal const string CallMethodAction          = rootNamespace + "CallMethodAction";
-        internal const string ChangePropertyAction      = rootNamespace + "ChangePropertyAction";
-        internal const string ControlStoryboardAction   = rootNamespace + "ControlStoryboardAction";
-        internal const string DataTriggerBehavior       = rootNamespace + "DataTriggerBehavior";
-        internal const string IncrementalUpdateBehavior = rootNamespace + "IncrementalUpdateBehavior";
-        internal const string EventTriggerBehavior      = rootNamespace + "EventTriggerBehavior";
-        internal const string GoToStateAction           = rootNamespace + "GoToStateAction";
-        internal const string InvokeCommandAction       = rootNamespace + "InvokeCommandAction";
-        internal const string NavigateToPageAction      = rootNamespace + "NavigateToPageAction";
-        internal const string PlaySoundAction           = rootNamespace + "PlaySoundAction";
-        internal const string ActionCollection          = rootNamespace + "ActionCollection";
-        internal const string BehaviorCollection        = rootNamespace + "BehaviorCollection";
+        internal const string CallMethodAction               = rootNamespace + "CallMethodAction";
+        internal const string ChangeDependencyPropertyAction = rootNamespace + "ChangeDependencyPropertyAction";
+        internal const string ChangePropertyAction           = rootNamespace + "ChangePropertyAction";
+        internal const string ControlStoryboardAction        = rootNamespace + "ControlStoryboardAction";
+        internal const string DataTriggerBehavior            = rootNamespace + "DataTriggerBehavior";
+        internal const string IncrementalUpdateBehavior      = rootNamespace + "IncrementalUpdateBehavior";
+        internal const string EventTriggerBehavior           = rootNamespace + "EventTriggerBehavior";
+        internal const string GoToStateAction                = rootNamespace + "GoToStateAction";
+        internal const string InvokeCommandAction            = rootNamespace + "InvokeCommandAction";
+        internal const string NavigateToPageAction           = rootNamespace + "NavigateToPageAction";
+        internal const string PlaySoundAction                = rootNamespace + "PlaySoundAction";
+        internal const string ActionCollection               = rootNamespace + "ActionCollection";
+        internal const string BehaviorCollection             = rootNamespace + "BehaviorCollection";
     }
 }

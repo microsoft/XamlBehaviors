@@ -91,6 +91,23 @@ partial class MetadataTableProvider : IProvideAttributeTable
 
             #endregion ChangePropertyAction
 
+            #region ChangeDependencyPropertyAction
+            AddAttributes(Targets.ChangeDependencyPropertyAction, new DescriptionAttribute(Resources.Description_ChangeDependencyPropertyAction));
+
+            AddAttributes(Targets.ChangeDependencyPropertyAction, "DependencyProperty",
+                new BrowsableAttribute(false));
+
+            AddAttributes(Targets.ChangeDependencyPropertyAction, "TargetObject",
+                new DescriptionAttribute(Resources.Description_ChangeDependencyPropertyAction_TargetObject),
+                CreateEditorAttribute<Editors.ElementBindingPickerPropertyValueEditor>(),
+                new CategoryAttribute(Resources.Category_Common_Properties));
+
+            AddAttributes(Targets.ChangeDependencyPropertyAction, "Value",
+                new DescriptionAttribute(Resources.Description_ChangeDependencyPropertyAction_Value),
+                new CategoryAttribute(Resources.Category_Common_Properties),
+                new BrowsableAttribute(false));
+            #endregion ChangeDependencyPropertyAction
+
             #region InvokeCommandAction
             AddAttributes(Targets.InvokeCommandAction,
                 new DescriptionAttribute(Resources.Description_InvokeCommandAction),
