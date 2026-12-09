@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 #if NET8_0_OR_GREATER
 using WinRT;
@@ -31,7 +30,6 @@ public sealed class GoToStateAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="UseTransitions"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty UseTransitionsProperty = DependencyProperty.Register(
         "UseTransitions",
         typeof(bool),
@@ -41,7 +39,6 @@ public sealed class GoToStateAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="StateName"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty StateNameProperty = DependencyProperty.Register(
         "StateName",
         typeof(string),
@@ -51,7 +48,6 @@ public sealed class GoToStateAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="TargetObject"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty TargetObjectProperty = DependencyProperty.Register(
         "TargetObject",
         typeof(FrameworkElement),

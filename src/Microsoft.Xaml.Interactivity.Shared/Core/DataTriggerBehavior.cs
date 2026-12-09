@@ -24,7 +24,6 @@ public sealed class DataTriggerBehavior : Trigger
     /// <summary>
     /// Identifies the <seealso cref="Binding"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty BindingProperty = DependencyProperty.Register(
         "Binding",
         typeof(object),
@@ -34,7 +33,6 @@ public sealed class DataTriggerBehavior : Trigger
     /// <summary>
     /// Identifies the <seealso cref="ComparisonCondition"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty ComparisonConditionProperty = DependencyProperty.Register(
         "ComparisonCondition",
         typeof(ComparisonConditionType),
@@ -45,7 +43,6 @@ public sealed class DataTriggerBehavior : Trigger
     /// <summary>
     /// Identifies the <seealso cref="Value"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty ValueProperty = DependencyProperty.Register(
         "Value",
         typeof(object),

@@ -3,7 +3,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 #if NET8_0_OR_GREATER
 using WinRT;
 #endif
@@ -31,7 +30,6 @@ public sealed class Interaction
     /// <summary>
     /// Gets or sets the <see cref="BehaviorCollection"/> associated with a specified object.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty BehaviorsProperty = DependencyProperty.RegisterAttached(
         "Behaviors",
         typeof(BehaviorCollection),

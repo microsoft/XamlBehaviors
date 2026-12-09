@@ -28,7 +28,6 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="PropertyName"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty PropertyNameProperty = DependencyProperty.Register(
         "PropertyName",
         typeof(PropertyPath),
@@ -38,7 +37,6 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="TargetObject"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty TargetObjectProperty = DependencyProperty.Register(
         "TargetObject",
         typeof(object),
@@ -48,7 +46,6 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="Value"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty ValueProperty = DependencyProperty.Register(
         "Value",
         typeof(object),

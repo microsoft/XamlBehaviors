@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
-
 using System.Windows.Input;
 
 #if WinUI
@@ -23,7 +21,6 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="Command"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty CommandProperty = DependencyProperty.Register(
         "Command",
         typeof(ICommand),
@@ -33,7 +30,6 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="CommandParameter"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty CommandParameterProperty = DependencyProperty.Register(
         "CommandParameter",
         typeof(object),
@@ -43,7 +39,6 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="InputConverter"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty InputConverterProperty = DependencyProperty.Register(
         "InputConverter",
         typeof(IValueConverter),
@@ -53,7 +48,6 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="InputConverterParameter"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty InputConverterParameterProperty = DependencyProperty.Register(
         "InputConverterParameter",
         typeof(object),
@@ -63,7 +57,6 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// <summary>
     /// Identifies the <seealso cref="InputConverterLanguage"/> dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Security", "CA2104:DoNotDeclareReadOnlyMutableReferenceTypes")]
     public static readonly DependencyProperty InputConverterLanguageProperty = DependencyProperty.Register(
         "InputConverterLanguage",
         typeof(string),
