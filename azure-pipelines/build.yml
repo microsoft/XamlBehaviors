@@ -105,6 +105,11 @@ extends:
             versionSpec: 7.x
         - task: NuGetAuthenticate@1
           displayName: NuGet Authenticate
+        # The MSBuild SDKs in global.json (MSTest.Sdk, MSBuild.Sdk.Extras) are resolved by the NuGet SDK resolver while the projects are
+        # evaluated. It reads the nuget.config files above the projects, and not the /p:RestoreConfigFile below, so this makes it use the
+        # internal feed too. The copy is temporary (the file is not committed), see azure-pipelines\nuget.config.
+        - powershell: Copy-Item azure-pipelines\nuget.config nuget.config
+          displayName: Use the internal NuGet feed to resolve the MSBuild SDKs
         - task: VSBuild@1
           displayName: Restore XamlBehaviors.slnx
           inputs:

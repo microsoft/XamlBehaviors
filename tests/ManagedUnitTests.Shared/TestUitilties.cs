@@ -3,15 +3,66 @@
 
 using System;
 using System.Threading.Tasks;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+#if WinUI
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.VisualStudio.TestTools.UnitTesting.AppContainer;
+#else
 using Windows.ApplicationModel.Core;
+using Windows.Foundation.Metadata;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Windows.UI.Xaml.Controls.Primitives;
+#endif
 
 namespace ManagedUnitTests;
 
 public static class TestUtilities
 {
+#if WinUI
+    /// <summary>
+    /// Gets or sets the test window, whose <see cref="XamlRoot"/> a <see cref="Popup"/> needs to be opened.
+    /// </summary>
+    public static Window Window { get; set; }
+#endif
+
+    /// <summary>
+    /// Gets whether <c>FrameworkElement.IsLoaded</c> is available (the legacy project can run on Windows versions without it).
+    /// </summary>
+    public static bool IsLoadedSupported { get; } =
+#if NET8_0_OR_GREATER
+        true;
+#else
+        ApiInformation.IsPropertyPresent("Windows.UI.Xaml.FrameworkElement", "IsLoaded");
+#endif
+
+    /// <summary>
+    /// Gets a sender to pass to actions that open a popup. A popup in WinUI can only be opened with a <see cref="XamlRoot"/>.
+    /// </summary>
+    public static object GetPopupSender()
+    {
+#if WinUI
+        return Window.Content;
+#else
+        return null;
+#endif
+    }
+
+    /// <summary>
+    /// Creates a <see cref="Popup"/> that can be opened to load an element, as the Loaded and Unloaded events need it to be in the tree.
+    /// </summary>
+    public static Popup CreatePopup(UIElement child)
+    {
+        Popup popup = new Popup { Child = child };
+
+#if WinUI
+        popup.XamlRoot = Window.Content.XamlRoot;
+#endif
+
+        return popup;
+    }
+
     /// <summary>
     /// Runs an async action on the UI thread, which is needed to create XAML objects and to receive their events.
     /// </summary>
@@ -19,7 +70,11 @@ public static class TestUtilities
     {
         TaskCompletionSource<object> completion = new TaskCompletionSource<object>(TaskCreationOptions.RunContinuationsAsynchronously);
 
+#if WinUI
+        bool enqueued = UITestMethodAttribute.DispatcherQueue.TryEnqueue(async () =>
+#else
         _ = CoreApplication.MainView.CoreWindow.Dispatcher.RunAsync(CoreDispatcherPriority.Normal, async () =>
+#endif
         {
             try
             {
@@ -32,6 +87,13 @@ public static class TestUtilities
                 completion.SetException(exception);
             }
         });
+
+#if WinUI
+        if (!enqueued)
+        {
+            completion.SetException(new InvalidOperationException("The UI thread dispatcher queue is not available."));
+        }
+#endif
 
         return completion.Task;
     }
@@ -54,12 +116,12 @@ public static class TestUtilities
     /// </summary>
     public static void AssertThrowsInvalidOperationException(Action action)
     {
-        Assert.ThrowsException<InvalidOperationException>(action);
+        Assert.ThrowsExactly<InvalidOperationException>(action);
     }
 
     public static void AssertThrowsArgumentException(Action action)
     {
-        Assert.ThrowsException<ArgumentException>(action);
+        Assert.ThrowsExactly<ArgumentException>(action);
     }
 
     public static void AssertDetached(StubBehavior behavior)

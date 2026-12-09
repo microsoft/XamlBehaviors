@@ -23,7 +23,7 @@ public class ActionCollectionTest
         PlaySoundAction playSoundAction = new PlaySoundAction();
 
         playSoundAction.Source = "foo.wav";
-        bool result = (bool)playSoundAction.Execute(null, null);
+        bool result = (bool)playSoundAction.Execute(TestUtilities.GetPopupSender(), null);
         Assert.IsTrue(result);
     }
 
@@ -33,7 +33,7 @@ public class ActionCollectionTest
         PlaySoundAction playSoundAction = new PlaySoundAction();
 
         playSoundAction.Source = "ms-appx:///foo.wav";
-        bool result = (bool)playSoundAction.Execute(null, null);
+        bool result = (bool)playSoundAction.Execute(TestUtilities.GetPopupSender(), null);
         Assert.IsTrue(result);
     }
 

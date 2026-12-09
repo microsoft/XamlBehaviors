@@ -27,15 +27,24 @@
     <File Path="src/Version/NuGetPackageVersion.props" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/ManagedUnitTests.Shared/ManagedUnitTests.Shared.shproj" />
     <Project Path="tests/ManagedUnitTests/ManagedUnitTests.csproj">
-      <Platform Solution="*|Any CPU" Project="x86" />
-      <Platform Solution="*|ARM64" Project="x86" />
+      <Platform Solution="*|Any CPU" Project="x64" />
       <Platform Solution="*|x64" Project="x64" />
       <Platform Solution="*|x86" Project="x86" />
       <Build Solution="*|ARM64" Project="false" />
-      <Deploy Solution="*|x64" />
-      <Deploy Solution="*|x86" />
-      <Deploy Solution="Debug|Any CPU" />
+    </Project>
+    <Project Path="tests/ManagedUnitTests.Uwp/ManagedUnitTests.Uwp.csproj">
+      <Platform Solution="*|Any CPU" Project="x64" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x86" />
+      <Build Solution="*|ARM64" Project="false" />
+    </Project>
+    <Project Path="tests/ManagedUnitTests.WinUI/ManagedUnitTests.WinUI.csproj">
+      <Platform Solution="*|Any CPU" Project="x64" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x86" />
+      <Build Solution="*|ARM64" Project="false" />
     </Project>
   </Folder>
   <Project Path="src/Microsoft.Xaml.Interactivity.DesignTools/Microsoft.Xaml.Interactivity.DesignTools.csproj" />

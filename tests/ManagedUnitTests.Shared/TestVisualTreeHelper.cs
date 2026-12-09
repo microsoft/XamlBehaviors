@@ -1,6 +1,10 @@
 ﻿using System.Collections.Generic;
 using Microsoft.Xaml.Interactivity.Utility;
+#if WinUI
+using Microsoft.UI.Xaml;
+#else
 using Windows.UI.Xaml;
+#endif
 
 namespace ManagedUnitTests;
 
