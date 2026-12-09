@@ -39,6 +39,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Trigger.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)TriggerOfT.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)TypeConstraintAttribute.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Utility\ElementLoadState.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Utility\IVisualTreeHelper.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Utility\UwpVisualTreeHelper.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)VisualStateUtilities.cs" />

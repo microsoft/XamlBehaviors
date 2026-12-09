@@ -88,7 +88,6 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
         }
 
         this.AssociatedObject = null;
-        this._oldCollection.Clear();
     }
 
     private void BehaviorCollection_VectorChanged(IObservableVector<DependencyObject> sender, IVectorChangedEventArgs eventArgs)
