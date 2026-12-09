@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   managed-build:
     # The modern UWP test app needs the XAML compiler of Visual Studio 2026 (windows-latest still has Visual Studio 2022)
