@@ -18,15 +18,8 @@ namespace Microsoft.Xaml.Interactivity;
 /// <summary>
 /// Defines a <see cref="BehaviorCollection"/> attached property and provides a method for executing an <seealso cref="ActionCollection"/>.
 /// </summary>
-public sealed class Interaction
+public static class Interaction
 {
-    /// <remarks>
-    /// CA1053: Static holder types should not have public constructors
-    /// </remarks>
-    private Interaction()
-    {
-    }
-
     /// <summary>
     /// Gets or sets the <see cref="BehaviorCollection"/> associated with a specified object.
     /// </summary>
