@@ -1,10 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-#if !NET8_0_OR_GREATER
-using System.Runtime.CompilerServices;
-#endif
-
 #if WinUI
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
@@ -98,18 +94,9 @@ internal static class ElementLoadState
 #if NET8_0_OR_GREATER
         rootContent = element.XamlRoot?.Content;
 #else
-        rootContent = IsXamlRootSupported ? GetXamlRootContent(element) : Window.Current?.Content;
+        rootContent = IsXamlRootSupported ? element.XamlRoot?.Content : Window.Current?.Content;
 #endif
 
         return rootContent != null && element == rootContent;
     }
-
-#if !NET8_0_OR_GREATER
-    // Kept out of line, so that the code that uses 'XamlRoot' is only reached after checking that it is supported
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static UIElement GetXamlRootContent(FrameworkElement element)
-    {
-        return element.XamlRoot?.Content;
-    }
-#endif
 }
