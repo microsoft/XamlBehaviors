@@ -553,6 +553,59 @@ public class BehaviorCollectionTest
     }
 
     [UITestMethod]
+    public void Detach_BehaviorDetachesCollectionAgain_IgnoredAndDetachedOnce()
+    {
+        HookBehavior detacher = new HookBehavior();
+        StubBehavior last = new StubBehavior();
+        BehaviorCollection behaviorCollection = new BehaviorCollection { detacher, last };
+        Button button = new Button();
+
+        // Guarded, so that the pre-fix code fails here instead of overflowing the stack
+        detacher.DetachingHook = behavior =>
+        {
+            if (detacher.OnDetachingCount == 1)
+            {
+                behaviorCollection.Detach();
+
+                Assert.AreSame(button, behaviorCollection.AssociatedObject, "The nested detach should not clear the AssociatedObject.");
+            }
+        };
+
+        behaviorCollection.Attach(button);
+        behaviorCollection.Detach();
+
+        Assert.AreEqual(1, detacher.OnDetachingCount, "OnDetaching should only be called once.");
+        Assert.IsNull(behaviorCollection.AssociatedObject);
+        TestUtilities.AssertDetached(last);
+    }
+
+    [UITestMethod]
+    public void Detach_BehaviorRemovesCollectionFromElement_DetachedOnce()
+    {
+        HookBehavior remover = new HookBehavior();
+        StubBehavior last = new StubBehavior();
+        BehaviorCollection behaviorCollection = new BehaviorCollection { remover, last };
+        Button button = new Button();
+        Interaction.SetBehaviors(button, behaviorCollection);
+
+        // Setting the property to null detaches the old collection, which is already being detached
+        remover.DetachingHook = behavior =>
+        {
+            if (remover.OnDetachingCount == 1)
+            {
+                Interaction.SetBehaviors(button, null);
+            }
+        };
+
+        behaviorCollection.Detach();
+
+        Assert.AreEqual(1, remover.OnDetachingCount, "OnDetaching should only be called once.");
+        Assert.IsNull(behaviorCollection.AssociatedObject);
+        Assert.IsNull(button.GetValue(Interaction.BehaviorsProperty));
+        TestUtilities.AssertDetached(last);
+    }
+
+    [UITestMethod]
     public void Detach_BehaviorThrows_ExceptionPropagatesAndCollectionUsable()
     {
         StubBehavior first = new StubBehavior();

@@ -31,7 +31,8 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     // that was rejected (and so is never attached) is a null entry, to keep the indices aligned.
     private readonly List<DependencyObject> _oldCollection = new List<DependencyObject>();
 
-    // Set while detaching, so that a behavior added by a hook isn't attached to an object the collection is leaving
+    // Set while detaching, so that a behavior added by a hook isn't attached to an object the collection is leaving,
+    // and so that a hook detaching the collection again is ignored
     private bool _isDetaching;
 
     /// <summary>
@@ -115,11 +116,18 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     /// </summary>
     /// <remarks>
     /// If a behavior throws, the exception propagates, the remaining behaviors are not detached and the collection stays attached.
+    /// Calling this method from a behavior while the collection is already being detached has no effect.
     /// </remarks>
     public void Detach()
     {
+        // A hook can end up detaching the collection again (for example by removing it from its element).
+        // That has to be ignored, as the outer call is detaching the behaviors and then clears AssociatedObject.
+        if (this._isDetaching)
+        {
+            return;
+        }
+
         // Keep AssociatedObject set for the hooks, but stop behaviors added by a hook from being attached
-        bool wasDetaching = this._isDetaching;
         this._isDetaching = true;
 
         try
@@ -139,7 +147,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
         }
         finally
         {
-            this._isDetaching = wasDetaching;
+            this._isDetaching = false;
         }
 
         this.AssociatedObject = null;
