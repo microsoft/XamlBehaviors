@@ -10,11 +10,16 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)ActionCollectionTest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ActionMarkupPage.xaml.cs">
+      <DependentUpon>ActionMarkupPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="$(MSBuildThisFileDirectory)BehaviorCollectionTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)BlankPage.xaml.cs">
       <DependentUpon>BlankPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)ChangeDependencyPropertyActionTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)InteractionTest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ManualTrigger.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)NavigateToPageActionTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkipOnNativeAotAttribute.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Stubs.cs" />
@@ -22,6 +27,10 @@
     <Compile Include="$(MSBuildThisFileDirectory)TestVisualTreeHelper.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="$(MSBuildThisFileDirectory)ActionMarkupPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="$(MSBuildThisFileDirectory)BlankPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
