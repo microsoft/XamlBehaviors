@@ -8,9 +8,11 @@ using Microsoft.Xaml.Interactivity;
 #if WinUI
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Media;
 #else
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Controls.Primitives;
+using Windows.UI.Xaml.Media;
 #endif
 
 namespace ManagedUnitTests;
@@ -143,6 +145,45 @@ public class ElementLoadStateTest
 
                 Assert.IsTrue(ElementLoadState.IsInLiveTree(button));
                 Assert.IsTrue(ElementLoadState.HasRaisedLoaded(button), "The element should have raised Loaded once the event has been raised.");
+            }
+            finally
+            {
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+    [TestMethod]
+    public Task Parent_IsOnlyReturnedForElementsInLiveTree()
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            // The panel is not in the live tree, so its children are not either
+            StackPanel panel = new StackPanel();
+            Button child = new Button();
+            panel.Children.Add(child);
+
+            Assert.IsNull(child.Parent, "The logical parent is not returned for an element that is not in the live tree.");
+            Assert.IsNull(VisualTreeHelper.GetParent(child));
+
+            bool unloaded = false;
+            child.Loaded += (sender, args) => { };
+            child.Unloaded += (sender, args) => unloaded = true;
+
+            Popup popup = TestUtilities.CreatePopup(panel);
+
+            try
+            {
+                popup.IsOpen = true;
+
+                Assert.AreSame(panel, child.Parent, "The logical parent is returned once the element is in the live tree.");
+                Assert.IsNotNull(VisualTreeHelper.GetParent(child));
+
+                popup.IsOpen = false;
+                await TestUtilities.WaitUntilAsync(() => unloaded, "The element should be unloaded.");
+
+                Assert.IsNull(child.Parent, "The logical parent is not returned after the element leaves the live tree.");
+                Assert.IsNull(VisualTreeHelper.GetParent(child));
             }
             finally
             {
