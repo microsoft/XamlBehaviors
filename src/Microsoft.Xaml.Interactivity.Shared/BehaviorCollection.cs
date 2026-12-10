@@ -83,7 +83,13 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
         Debug.Assert(associatedObject != null, "The previous checks should keep us from ever setting null here.");
         this.AssociatedObject = associatedObject;
 
-        // With a single behavior there's nothing a hook could invalidate, so no snapshot is needed
+        // Nothing to attach in an empty collection, and with a single behavior there's nothing a hook could
+        // invalidate, so no snapshot is needed in either case
+        if (this._oldCollection.Count == 0)
+        {
+            return;
+        }
+
         if (this._oldCollection.Count == 1)
         {
             if (this._oldCollection[0] != null)
@@ -132,7 +138,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
 
         try
         {
-            // Same single behavior shortcut as in Attach
+            // Same shortcuts as in Attach
             if (this._oldCollection.Count == 1)
             {
                 if (this._oldCollection[0] != null)
@@ -140,7 +146,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
                     DetachBehavior((IBehavior)this._oldCollection[0]);
                 }
             }
-            else
+            else if (this._oldCollection.Count > 1)
             {
                 this.DetachSnapshot();
             }
@@ -256,6 +262,12 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     /// </summary>
     private void ResetItems()
     {
+        // Nothing to do when clearing an empty collection, as the mirror already matches it
+        if (this._oldCollection.Count == 0 && this.Count == 0)
+        {
+            return;
+        }
+
         // The old behaviors, to detach after the mirror has been rebuilt
         List<DependencyObject> oldItems = this.RentSnapshot();
         InvalidOperationException error = null;
