@@ -18,6 +18,9 @@
       <DependentUpon>BlankPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="$(MSBuildThisFileDirectory)ChangeDependencyPropertyActionTest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ElementLoadStateTest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)EventTriggerBehaviorTest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GoToStateActionTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)InteractionTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ManualTrigger.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)NavigateToPageActionTest.cs" />
