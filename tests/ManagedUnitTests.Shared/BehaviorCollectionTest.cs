@@ -451,13 +451,15 @@ public class BehaviorCollectionTest
     {
         StubBehavior added = new StubBehavior();
         HookBehavior adder = new HookBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { adder };
+        StubBehavior other = new StubBehavior();
+        BehaviorCollection behaviorCollection = new BehaviorCollection { adder, other };
         adder.AttachedHook = behavior => behaviorCollection.Add(added);
 
         Button button = new Button();
         behaviorCollection.Attach(button);
 
-        Assert.AreEqual(2, behaviorCollection.Count);
+        Assert.AreEqual(3, behaviorCollection.Count);
+        TestUtilities.AssertAttached(other, button);
         TestUtilities.AssertAttached(added, button);
     }
 
@@ -707,6 +709,8 @@ public class BehaviorCollectionTest
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection.Add(thrower));
 
+        // The exception came from the hook, not from the validation of the item
+        Assert.AreEqual(1, thrower.OnAttachedCount);
         Assert.AreEqual(2, behaviorCollection.Count);
         Assert.AreSame(thrower, behaviorCollection[1]);
 
@@ -734,6 +738,8 @@ public class BehaviorCollectionTest
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection.Clear());
 
+        // The exception came from the hook, not from the validation of an item
+        Assert.AreEqual(1, thrower.OnDetachingCount);
         Assert.AreEqual(0, behaviorCollection.Count);
         TestUtilities.AssertDetached(first);
 
@@ -772,6 +778,8 @@ public class BehaviorCollectionTest
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection[0] = replacement);
 
+        // The replacement is valid, so the exception came from the hook
+        Assert.AreEqual(1, thrower.OnDetachingCount);
         Assert.AreEqual(1, behaviorCollection.Count);
         Assert.AreSame(replacement, behaviorCollection[0]);
 
