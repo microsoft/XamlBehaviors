@@ -63,12 +63,13 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     /// </exception>
     public void Attach(DependencyObject associatedObject)
     {
-        // Already attached to this object, or nothing to do in the designer
+        // Already attached to this object
         if (associatedObject == this.AssociatedObject)
         {
             return;
         }
 
+        // Behaviors are not attached in the designer
         if (global::Windows.ApplicationModel.DesignMode.DesignModeEnabled)
         {
             return;
@@ -83,13 +84,13 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
         Debug.Assert(associatedObject != null, "The previous checks should keep us from ever setting null here.");
         this.AssociatedObject = associatedObject;
 
-        // Nothing to attach in an empty collection, and with a single behavior there's nothing a hook could
-        // invalidate, so no snapshot is needed in either case
+        // Nothing to attach in an empty collection
         if (this._oldCollection.Count == 0)
         {
             return;
         }
 
+        // A single behavior is the common case, and a hook can't invalidate any other item, so skip the snapshot
         if (this._oldCollection.Count == 1)
         {
             if (this._oldCollection[0] != null)
@@ -285,8 +286,8 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
             error = error ?? itemError;
         }
 
-        // Taken before the hooks run, so that the behaviors they add are not attached twice.
-        // A Clear leaves nothing to attach, so it doesn't need it.
+        // Taken before the hooks run, so that the behaviors they add are not attached twice. A Clear has
+        // nothing to attach, unless a hook adds items, which are attached by the insert itself.
         List<DependencyObject> newItems = this._oldCollection.Count > 0 ? this.RentSnapshot() : null;
 
         // Detach the old behaviors, skipping the nulls of rejected items
