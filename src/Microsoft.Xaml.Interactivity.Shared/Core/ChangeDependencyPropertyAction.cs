@@ -29,6 +29,11 @@ namespace Microsoft.Xaml.Interactivity;
 /// <c>&lt;x:Double&gt;0.5&lt;/x:Double&gt;</c>, as <c>Value="Collapsed"</c> is a <see langword="string"/>.
 /// </para>
 /// <para>
+/// As the type of the property is not available, the type of its default value is used to validate the <see cref="Value"/>. A property of
+/// type <see cref="object"/> whose default value is a value type (for example <c>new PropertyMetadata(0)</c>) therefore only accepts values of
+/// that type or <see langword="null"/>. Register such a property with a <see langword="null"/> default to allow any value.
+/// </para>
+/// <para>
 /// In XAML, <c>DependencyProperty</c> can be set with <c>{x:Bind}</c> to the static field, for example
 /// <c>DependencyProperty="{x:Bind ui:UIElement.OpacityProperty}"</c>. <see cref="Execute"/> returns <see langword="false"/> until it is assigned.
 /// </para>
@@ -165,7 +170,8 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
     /// <remarks>
     /// The framework doesn't validate the value: depending on the property, it either ignores a value of another type (a string for a
     /// <see cref="Visibility"/> or an <see cref="int"/> for a <see cref="double"/>), or terminates the process (a string for a
-    /// <see cref="bool"/>). The type of the property is not available, but the one of its default value is. A <see langword="null"/>
+    /// <see cref="bool"/>). The type of the property is not available, but the one of its default value is, so a property of type
+    /// <see cref="object"/> with a default value of a value type is validated against that type too. A <see langword="null"/>
     /// value is not validated, as it can be valid for a nullable property that has a default value of a non-null type (like
     /// <c>CheckBox.IsChecked</c>).
     /// </remarks>

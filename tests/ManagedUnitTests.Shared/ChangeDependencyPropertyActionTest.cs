@@ -217,6 +217,42 @@ public class ChangeDependencyPropertyActionTest
     }
 
     [UITestMethod]
+    public void Execute_ObjectPropertyWithAValueTypeDefault_OnlyAcceptsThatTypeOrNull()
+    {
+        // Known limitation: the type of the property is not available, so the one of its default value is enforced
+        CustomDependencyObject target = new CustomDependencyObject();
+        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = CustomDependencyObject.ObjectProperty, Value = 42 };
+
+        Assert.IsTrue((bool)action.Execute(target, null));
+        Assert.AreEqual(42, target.GetValue(CustomDependencyObject.ObjectProperty));
+
+        action.Value = null;
+
+        Assert.IsTrue((bool)action.Execute(target, null));
+        Assert.IsNull(target.GetValue(CustomDependencyObject.ObjectProperty));
+
+        action.Value = "text";
+
+        TestUtilities.AssertThrowsArgumentException(() => action.Execute(target, null));
+        Assert.IsNull(target.GetValue(CustomDependencyObject.ObjectProperty));
+    }
+
+    [UITestMethod]
+    public void Execute_ObjectPropertyWithANullDefault_AcceptsAnyValue()
+    {
+        CustomDependencyObject target = new CustomDependencyObject();
+        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = CustomDependencyObject.AnyProperty, Value = "text" };
+
+        Assert.IsTrue((bool)action.Execute(target, null));
+        Assert.AreEqual("text", target.GetValue(CustomDependencyObject.AnyProperty));
+
+        action.Value = 42;
+
+        Assert.IsTrue((bool)action.Execute(target, null));
+        Assert.AreEqual(42, target.GetValue(CustomDependencyObject.AnyProperty));
+    }
+
+    [UITestMethod]
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(ChangeDependencyPropertyAction))]
     [DynamicWindowsRuntimeCast(typeof(Border))]
@@ -301,6 +337,17 @@ public class ChangeDependencyPropertyActionTest
             typeof(CustomDependencyObject),
             new PropertyMetadata(CustomMode.First));
 
+        public static readonly DependencyProperty ObjectProperty = DependencyProperty.Register(
+            "Object",
+            typeof(object),
+            typeof(CustomDependencyObject),
+            new PropertyMetadata(0));
+
+        public static readonly DependencyProperty AnyProperty = DependencyProperty.Register(
+            "Any",
+            typeof(object),
+            typeof(CustomDependencyObject),
+            new PropertyMetadata(null));
         public CustomMode Mode
         {
             get
