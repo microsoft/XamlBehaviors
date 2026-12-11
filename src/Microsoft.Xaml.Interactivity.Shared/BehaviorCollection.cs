@@ -104,18 +104,23 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
         // The behaviors can modify the collection from their hooks, so iterate over a snapshot
         List<DependencyObject> snapshot = this.RentSnapshot();
 
-        for (int i = 0; i < snapshot.Count; i++)
+        try
         {
-            DependencyObject item = snapshot[i];
-
-            // Skip the nulls of rejected items, and the behaviors a hook removed before they were attached
-            if (item != null && this._oldCollection.Contains(item))
+            for (int i = 0; i < snapshot.Count; i++)
             {
-                this.AttachBehavior(item);
+                DependencyObject item = snapshot[i];
+
+                // Skip the nulls of rejected items, and the behaviors a hook removed before they were attached
+                if (item != null && this._oldCollection.Contains(item))
+                {
+                    this.AttachBehavior(item);
+                }
             }
         }
-
-        ReturnSnapshot(snapshot);
+        finally
+        {
+            ReturnSnapshot(snapshot);
+        }
     }
 
     /// <summary>
@@ -167,16 +172,21 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     {
         List<DependencyObject> snapshot = this.RentSnapshot();
 
-        for (int i = 0; i < snapshot.Count; i++)
+        try
         {
-            // Skip the nulls of rejected items, and the behaviors a hook removed (which detached them)
-            if (snapshot[i] != null && this._oldCollection.Contains(snapshot[i]))
+            for (int i = 0; i < snapshot.Count; i++)
             {
-                DetachBehavior((IBehavior)snapshot[i]);
+                // Skip the nulls of rejected items, and the behaviors a hook removed (which detached them)
+                if (snapshot[i] != null && this._oldCollection.Contains(snapshot[i]))
+                {
+                    DetachBehavior((IBehavior)snapshot[i]);
+                }
             }
         }
-
-        ReturnSnapshot(snapshot);
+        finally
+        {
+            ReturnSnapshot(snapshot);
+        }
     }
 
     /// <summary>
@@ -271,50 +281,55 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
 
         // The old behaviors, to detach after the mirror has been rebuilt
         List<DependencyObject> oldItems = this.RentSnapshot();
+        List<DependencyObject> newItems = null;
         InvalidOperationException error = null;
 
-        // Rebuild the mirror from the collection first, validating each item and without running any hook
-        this._oldCollection.Clear();
-
-        for (int i = 0; i < this.Count; i++)
+        try
         {
-            DependencyObject item = this[i];
-            InvalidOperationException itemError = GetValidationException(item, this._oldCollection);
+            // Rebuild the mirror from the collection first, validating each item and without running any hook
+            this._oldCollection.Clear();
 
-            // Rejected items get a null placeholder, and the first error is thrown at the end
-            this._oldCollection.Add(itemError == null ? item : null);
-            error = error ?? itemError;
-        }
-
-        // Taken before the hooks run, so that the behaviors they add are not attached twice. A Clear has
-        // nothing to attach, unless a hook adds items, which are attached by the insert itself.
-        List<DependencyObject> newItems = this._oldCollection.Count > 0 ? this.RentSnapshot() : null;
-
-        // Detach the old behaviors, skipping the nulls of rejected items and the ones that are still in the
-        // collection (kept by the reset, or added again by a hook, so they are still attached)
-        for (int i = 0; i < oldItems.Count; i++)
-        {
-            if (oldItems[i] != null && !this._oldCollection.Contains(oldItems[i]))
+            for (int i = 0; i < this.Count; i++)
             {
-                DetachBehavior((IBehavior)oldItems[i]);
+                DependencyObject item = this[i];
+                InvalidOperationException itemError = GetValidationException(item, this._oldCollection);
+
+                // Rejected items get a null placeholder, and the first error is thrown at the end
+                this._oldCollection.Add(itemError == null ? item : null);
+                error = error ?? itemError;
             }
-        }
 
-        if (newItems != null)
-        {
-            // Attach the new behaviors, unless a detach hook removed them
-            for (int i = 0; i < newItems.Count; i++)
+            // Taken before the hooks run, so that the behaviors they add are not attached twice. A Clear has
+            // nothing to attach, unless a hook adds items, which are attached by the insert itself. This is a plain
+            // allocation, as a reset that keeps items is rare (only IVector.ReplaceAll can do it) and not worth a second cache.
+            newItems = this._oldCollection.Count > 0 ? new List<DependencyObject>(this._oldCollection) : null;
+
+            // Detach the old behaviors, skipping the nulls of rejected items and the ones that are still in the
+            // collection (kept by the reset, or added again by a hook, so they are still attached)
+            for (int i = 0; i < oldItems.Count; i++)
             {
-                if (newItems[i] != null && this._oldCollection.Contains(newItems[i]))
+                if (oldItems[i] != null && !this._oldCollection.Contains(oldItems[i]))
                 {
-                    this.AttachBehavior(newItems[i]);
+                    DetachBehavior((IBehavior)oldItems[i]);
                 }
             }
 
-            ReturnSnapshot(newItems);
+            if (newItems != null)
+            {
+                // Attach the new behaviors, unless a detach hook removed them
+                for (int i = 0; i < newItems.Count; i++)
+                {
+                    if (newItems[i] != null && this._oldCollection.Contains(newItems[i]))
+                    {
+                        this.AttachBehavior(newItems[i]);
+                    }
+                }
+            }
         }
-
-        ReturnSnapshot(oldItems);
+        finally
+        {
+            ReturnSnapshot(oldItems);
+        }
 
         if (error != null)
         {
@@ -328,7 +343,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     /// <returns>The snapshot, which has to be given back with <see cref="ReturnSnapshot"/> when done.</returns>
     /// <remarks>
     /// The snapshots are reused to not allocate on every attach and detach. A thread static list is enough as
-    /// the behaviors are on the UI thread, and a nested call (or the second snapshot of a reset that keeps items) allocates its own list.
+    /// the behaviors are on the UI thread, and a nested call allocates its own list.
     /// </remarks>
     private List<DependencyObject> RentSnapshot()
     {
