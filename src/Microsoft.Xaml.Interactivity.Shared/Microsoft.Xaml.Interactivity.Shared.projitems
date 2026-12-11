@@ -33,6 +33,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)IBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Interaction.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ITrigger.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)LoadedDependentBehaviorOfT.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Media\ControlStoryboardAction.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Media\ControlStoryboardOption.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Media\PlaySoundAction.cs" />

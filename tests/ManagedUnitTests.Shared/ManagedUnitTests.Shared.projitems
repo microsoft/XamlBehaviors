@@ -22,6 +22,10 @@
     <Compile Include="$(MSBuildThisFileDirectory)EventTriggerBehaviorTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)GoToStateActionTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)InteractionTest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)LoadedDependentBehaviorTest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)LoadedDependentMarkupPage.xaml.cs">
+      <DependentUpon>LoadedDependentMarkupPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="$(MSBuildThisFileDirectory)ManualTrigger.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)NavigateToPageActionTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkipOnNativeAotAttribute.cs" />
@@ -35,6 +39,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="$(MSBuildThisFileDirectory)BlankPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)LoadedDependentMarkupPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
