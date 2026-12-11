@@ -26,9 +26,10 @@ namespace Microsoft.Xaml.Interactivity;
 internal static class ElementLoadState
 {
 #if !NET8_0_OR_GREATER
-    // The legacy project targets Windows versions where these APIs don't exist ('IsLoaded' requires 10.0.17763, 'XamlRoot' 10.0.18362)
+    // 'FrameworkElement.IsLoaded' requires Windows 10.0.17763, which the legacy project can run on versions older than
     private static bool IsLoadedSupported { get; } = ApiInformation.IsPropertyPresent("Windows.UI.Xaml.FrameworkElement", "IsLoaded");
 
+    // 'UIElement.XamlRoot' requires Windows 10.0.18362, which the legacy project can run on versions older than
     private static bool IsXamlRootSupported { get; } = ApiInformation.IsPropertyPresent("Windows.UI.Xaml.UIElement", "XamlRoot");
 #endif
 
