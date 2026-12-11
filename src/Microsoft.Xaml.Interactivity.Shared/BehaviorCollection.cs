@@ -169,8 +169,8 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
 
         for (int i = 0; i < snapshot.Count; i++)
         {
-            // Skip the nulls of rejected items
-            if (snapshot[i] != null)
+            // Skip the nulls of rejected items, and the behaviors a hook removed (which detached them)
+            if (snapshot[i] != null && this._oldCollection.Contains(snapshot[i]))
             {
                 DetachBehavior((IBehavior)snapshot[i]);
             }
@@ -290,10 +290,11 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
         // nothing to attach, unless a hook adds items, which are attached by the insert itself.
         List<DependencyObject> newItems = this._oldCollection.Count > 0 ? this.RentSnapshot() : null;
 
-        // Detach the old behaviors, skipping the nulls of rejected items
+        // Detach the old behaviors, skipping the nulls of rejected items and the ones that are still in the
+        // collection (kept by the reset, or added again by a hook, so they are still attached)
         for (int i = 0; i < oldItems.Count; i++)
         {
-            if (oldItems[i] != null)
+            if (oldItems[i] != null && !this._oldCollection.Contains(oldItems[i]))
             {
                 DetachBehavior((IBehavior)oldItems[i]);
             }

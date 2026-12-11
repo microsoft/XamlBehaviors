@@ -654,6 +654,24 @@ public class BehaviorCollectionTest
     }
 
     [UITestMethod]
+    public void Clear_BehaviorAddsLaterBehaviorBack_StaysAttached()
+    {
+        HookBehavior first = new HookBehavior();
+        StubBehavior later = new StubBehavior();
+        BehaviorCollection behaviorCollection = new BehaviorCollection { first, later };
+        first.DetachingHook = behavior => behaviorCollection.Add(later);
+
+        Button button = new Button();
+        behaviorCollection.Attach(button);
+        behaviorCollection.Clear();
+
+        Assert.AreEqual(1, behaviorCollection.Count);
+        Assert.AreSame(later, behaviorCollection[0]);
+        TestUtilities.AssertAttached(later, button);
+        TestUtilities.AssertNotDetached(later);
+    }
+
+    [UITestMethod]
     public void Detach_BehaviorThrows_ExceptionPropagatesAndCollectionUsable()
     {
         StubBehavior first = new StubBehavior();
