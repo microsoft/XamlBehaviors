@@ -672,6 +672,32 @@ public class BehaviorCollectionTest
     }
 
     [UITestMethod]
+    public void Detach_BehaviorMovesAnotherToOtherCollection_StaysAttachedToNewOwner()
+    {
+        HookBehavior mover = new HookBehavior();
+        StubBehavior moved = new StubBehavior();
+        BehaviorCollection source = new BehaviorCollection { mover, moved };
+        BehaviorCollection destination = new BehaviorCollection();
+        Button sourceButton = new Button();
+        Button destinationButton = new Button();
+        destination.Attach(destinationButton);
+        mover.DetachingHook = behavior =>
+        {
+            source.Remove(moved);
+            destination.Add(moved);
+        };
+
+        source.Attach(sourceButton);
+        source.Detach();
+
+        Assert.AreEqual(1, source.Count);
+        Assert.AreSame(moved, destination[0]);
+        Assert.AreSame(destinationButton, moved.AssociatedObject);
+        Assert.AreEqual(2, moved.AttachCount);
+        Assert.AreEqual(1, moved.DetachCount);
+    }
+
+    [UITestMethod]
     public void Detach_BehaviorThrows_ExceptionPropagatesAndCollectionUsable()
     {
         StubBehavior first = new StubBehavior();
