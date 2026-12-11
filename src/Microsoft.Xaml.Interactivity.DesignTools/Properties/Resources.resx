@@ -240,6 +240,72 @@
   <data name="Description_PlaySoundAction_Volume" xml:space="preserve">
     <value>Gets or set the volume of the sound.</value>
   </data>
+  <data name="Description_EventTrigger_Actions" xml:space="preserve">
+    <value>Gets or sets the collection of actions associated with the trigger.</value>
+  </data>
+  <data name="Description_CheckedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the Checked event of the ToggleButton it is attached to is raised.</value>
+  </data>
+  <data name="Description_ClickTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the Click event of the button it is attached to is raised.</value>
+  </data>
+  <data name="Description_GotFocusTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the GotFocus event of the element it is attached to is raised.</value>
+  </data>
+  <data name="Description_ImageFailedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the ImageFailed event of the Image it is attached to is raised.</value>
+  </data>
+  <data name="Description_ImageOpenedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the ImageOpened event of the Image it is attached to is raised.</value>
+  </data>
+  <data name="Description_KeyboardAcceleratorInvokedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the Invoked event of the KeyboardAccelerator it is attached to is raised.</value>
+  </data>
+  <data name="Description_LoadedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the element it is attached to is loaded, including when it is loaded again.</value>
+  </data>
+  <data name="Description_LostFocusTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the LostFocus event of the element it is attached to is raised.</value>
+  </data>
+  <data name="Description_ManipulationCompletedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the ManipulationCompleted event of the element it is attached to is raised.</value>
+  </data>
+  <data name="Description_ManipulationStartedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the ManipulationStarted event of the element it is attached to is raised.</value>
+  </data>
+  <data name="Description_PointerCanceledTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the PointerCanceled event of the element it is attached to is raised.</value>
+  </data>
+  <data name="Description_PointerCaptureLostTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the PointerCaptureLost event of the element it is attached to is raised.</value>
+  </data>
+  <data name="Description_PointerEnteredTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the PointerEntered event of the element it is attached to is raised.</value>
+  </data>
+  <data name="Description_PointerExitedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the PointerExited event of the element it is attached to is raised.</value>
+  </data>
+  <data name="Description_PointerMovedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the PointerMoved event of the element it is attached to is raised.</value>
+  </data>
+  <data name="Description_PointerPressedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the PointerPressed event of the element it is attached to is raised.</value>
+  </data>
+  <data name="Description_SelectionChangedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the SelectionChanged event of the control it is attached to is raised.</value>
+  </data>
+  <data name="Description_SizeChangedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the SizeChanged event of the element it is attached to is raised.</value>
+  </data>
+  <data name="Description_TappedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the Tapped event of the element it is attached to is raised.</value>
+  </data>
+  <data name="Description_UncheckedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the Unchecked event of the ToggleButton it is attached to is raised.</value>
+  </data>
+  <data name="Description_UnloadedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the element it is attached to is unloaded.</value>
+  </data>
   <data name="Category_Name_Actions" xml:space="preserve">
     <value>Actions</value>
     <comment>The name in the property inspector for the category that shows Windows XAML ActionCollections.</comment>

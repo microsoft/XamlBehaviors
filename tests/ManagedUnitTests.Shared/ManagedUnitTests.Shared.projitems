@@ -19,7 +19,9 @@
     </Compile>
     <Compile Include="$(MSBuildThisFileDirectory)ChangeDependencyPropertyActionTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ElementLoadStateTest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)EventTriggerBehaviorsTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)EventTriggerBehaviorTest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)EventTriggerTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)GoToStateActionTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)InteractionTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ManualTrigger.cs" />
@@ -28,6 +30,9 @@
     <Compile Include="$(MSBuildThisFileDirectory)Stubs.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)TestUitilties.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)TestVisualTreeHelper.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TriggerMarkupPage.xaml.cs">
+      <DependentUpon>TriggerMarkupPage.xaml</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Page Include="$(MSBuildThisFileDirectory)ActionMarkupPage.xaml">
@@ -35,6 +40,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="$(MSBuildThisFileDirectory)BlankPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)TriggerMarkupPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
