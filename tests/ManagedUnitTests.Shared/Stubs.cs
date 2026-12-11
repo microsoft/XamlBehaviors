@@ -65,6 +65,45 @@ public class StubBehavior : DependencyObject, IBehavior
     }
 }
 
+public class HookBehavior : Behavior
+{
+    public Action<HookBehavior> AttachedHook
+    {
+        get;
+        set;
+    }
+
+    public Action<HookBehavior> DetachingHook
+    {
+        get;
+        set;
+    }
+
+    public int OnAttachedCount
+    {
+        get;
+        private set;
+    }
+
+    public int OnDetachingCount
+    {
+        get;
+        private set;
+    }
+
+    protected override void OnAttached()
+    {
+        this.OnAttachedCount++;
+        this.AttachedHook?.Invoke(this);
+    }
+
+    protected override void OnDetaching()
+    {
+        this.OnDetachingCount++;
+        this.DetachingHook?.Invoke(this);
+    }
+}
+
 public class StubAction : DependencyObject, IAction
 {
     private readonly object _returnValue;
