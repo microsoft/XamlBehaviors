@@ -131,7 +131,7 @@ public sealed class GoToStateAction : DependencyObject, IAction
         }
 
         FrameworkElement element = sender as FrameworkElement;
-        if (element == null || !EventTriggerBehaviorHelpers.IsElementLoaded(element))
+        if (element == null || !ElementLoadState.IsInLiveTree(element))
         {
             return false;
         }

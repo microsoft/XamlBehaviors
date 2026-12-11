@@ -3,11 +3,13 @@
 
 #if WinUI
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Media;
 #else
 #if !NET8_0_OR_GREATER
 using Windows.Foundation.Metadata;
 #endif
 using Windows.UI.Xaml;
+using Windows.UI.Xaml.Media;
 #endif
 
 namespace Microsoft.Xaml.Interactivity;
@@ -24,8 +26,11 @@ namespace Microsoft.Xaml.Interactivity;
 internal static class ElementLoadState
 {
 #if !NET8_0_OR_GREATER
-    // The legacy project targets Windows versions where 'FrameworkElement.IsLoaded' doesn't exist (it requires 10.0.18362)
+    // 'FrameworkElement.IsLoaded' requires Windows 10.0.17763, which the legacy project can run on versions older than
     private static bool IsLoadedSupported { get; } = ApiInformation.IsPropertyPresent("Windows.UI.Xaml.FrameworkElement", "IsLoaded");
+
+    // 'UIElement.XamlRoot' requires Windows 10.0.18362, which the legacy project can run on versions older than
+    private static bool IsXamlRootSupported { get; } = ApiInformation.IsPropertyPresent("Windows.UI.Xaml.UIElement", "XamlRoot");
 #endif
 
     /// <summary>
@@ -44,5 +49,55 @@ internal static class ElementLoadState
 #else
         return IsLoadedSupported && element.IsLoaded;
 #endif
+    }
+
+    /// <summary>
+    /// Gets whether the <c>Loaded</c> event of an element has already been raised for the time it has been in the live tree.
+    /// </summary>
+    /// <param name="element">The element to check.</param>
+    /// <returns>
+    /// Whether a handler registered now for <c>Loaded</c> on <paramref name="element"/> would not get the event of the current load.
+    /// </returns>
+    /// <remarks>
+    /// <c>IsLoaded</c> is the right check for this: it is <see langword="false"/> both when the element is not in the live tree
+    /// and when it just entered it and its <c>Loaded</c> event is still pending (it is raised on the next tick), and in both cases
+    /// a new handler gets the event. Where <c>IsLoaded</c> is not available, whether the element is in the live tree is the best
+    /// approximation, which misses the pending event.
+    /// </remarks>
+    public static bool HasRaisedLoaded(FrameworkElement element)
+    {
+#if NET8_0_OR_GREATER
+        return element.IsLoaded;
+#else
+        return IsLoadedSupported ? element.IsLoaded : IsInLiveTree(element);
+#endif
+    }
+
+    /// <summary>
+    /// Gets whether an element is in the live tree, even if its <c>Loaded</c> event is still pending.
+    /// </summary>
+    /// <param name="element">The element to check.</param>
+    /// <returns>Whether <paramref name="element"/> is in the live tree.</returns>
+    /// <remarks>
+    /// Both <see cref="FrameworkElement.Parent"/> and the parent in the visual tree are only returned for elements in the live
+    /// tree, but the latter also covers the root element of a <c>ControlTemplate</c>, which has no <c>Parent</c>. The root
+    /// of the live tree has no parent in either, so it is checked for separately.
+    /// </remarks>
+    public static bool IsInLiveTree(FrameworkElement element)
+    {
+        if (VisualTreeHelper.GetParent(element) != null)
+        {
+            return true;
+        }
+
+        UIElement rootContent;
+
+#if NET8_0_OR_GREATER
+        rootContent = element.XamlRoot?.Content;
+#else
+        rootContent = IsXamlRootSupported ? element.XamlRoot?.Content : Window.Current?.Content;
+#endif
+
+        return rootContent != null && element == rootContent;
     }
 }

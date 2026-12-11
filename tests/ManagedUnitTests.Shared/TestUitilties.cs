@@ -4,8 +4,12 @@
 using System;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+#if NET8_0_OR_GREATER
+using WinRT;
+#endif
 #if WinUI
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.VisualStudio.TestTools.UnitTesting.AppContainer;
 #else
@@ -13,6 +17,7 @@ using Windows.ApplicationModel.Core;
 using Windows.Foundation.Metadata;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Controls.Primitives;
 #endif
 
@@ -46,6 +51,21 @@ public static class TestUtilities
         return Window.Content;
 #else
         return null;
+#endif
+    }
+
+    /// <summary>
+    /// Gets the content of the test window, which is the root of the live tree the tests run in (it is a <see cref="Grid"/> in all the test apps).
+    /// </summary>
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(Grid))]
+#endif
+    public static Grid GetWindowContent()
+    {
+#if WinUI
+        return (Grid)Window.Content;
+#else
+        return (Grid)Window.Current.Content;
 #endif
     }
 

@@ -10,10 +10,8 @@ using WinRT;
 
 #if WinUI
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Media;
 #else
 using Windows.UI.Xaml;
-using Windows.UI.Xaml.Media;
 #endif
 #if WINDOWS_UWP && !NET8_0_OR_GREATER
 using System.Runtime.InteropServices.WindowsRuntime;
@@ -188,7 +186,7 @@ public sealed class EventTriggerBehavior : Trigger
         else if (!this._isLoadedEventRegistered)
         {
             FrameworkElement element = this._resolvedSource as FrameworkElement;
-            if (element != null && !EventTriggerBehaviorHelpers.IsElementLoaded(element))
+            if (element != null && !ElementLoadState.HasRaisedLoaded(element))
             {
                 this._isLoadedEventRegistered = true;
                 element.Loaded += this.OnEvent;
@@ -283,37 +281,4 @@ public sealed class EventTriggerBehavior : Trigger
         return false;
     }
 #endif
-}
-
-internal static class EventTriggerBehaviorHelpers
-{
-    // This method has to be outside of 'EventTriggerBehavior', because it's actually trim-safe.
-    // We want to allow other callers inside the library use this without getting trim warnings.
-    public static bool IsElementLoaded(FrameworkElement element)
-    {
-        if (element == null)
-        {
-            return false;
-        }
-
-        UIElement rootVisual = default;
-        if (element.XamlRoot != null)
-        {
-            rootVisual = element.XamlRoot.Content;
-        }
-        else if (Window.Current != null)
-        {
-            rootVisual = Window.Current.Content;
-        }
-
-        DependencyObject parent = element.Parent;
-        if (parent == null)
-        {
-            // If the element is the child of a ControlTemplate it will have a null parent even when it is loaded.
-            // To catch that scenario, also check it's parent in the visual tree.
-            parent = VisualTreeHelper.GetParent(element);
-        }
-
-        return (parent != null || (rootVisual != null && element == rootVisual));
-    }
 }
