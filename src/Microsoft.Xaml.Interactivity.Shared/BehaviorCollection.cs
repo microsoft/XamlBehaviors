@@ -355,10 +355,13 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     /// <param name="item">The behavior to attach.</param>
     private void AttachBehavior(DependencyObject item)
     {
-        // Nothing to attach to when the collection isn't attached, a hook detached it, or it is being detached
-        if (this.AssociatedObject != null && !this._isDetaching)
+        IBehavior behavior = (IBehavior)item;
+
+        // Nothing to attach to when the collection isn't attached, a hook detached it, or it is being detached.
+        // A behavior a hook already attached to this object (for example by adding it again) is skipped too.
+        if (this.AssociatedObject != null && !this._isDetaching && behavior.AssociatedObject != this.AssociatedObject)
         {
-            ((IBehavior)item).Attach(this.AssociatedObject);
+            behavior.Attach(this.AssociatedObject);
         }
     }
 
