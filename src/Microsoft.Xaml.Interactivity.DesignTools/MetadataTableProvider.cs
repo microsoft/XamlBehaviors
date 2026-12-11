@@ -50,6 +50,30 @@ partial class MetadataTableProvider : IProvideAttributeTable
                 new DescriptionAttribute(Resources.Description_EventTriggerBehavior_Actions));
             #endregion
 
+            #region Event triggers
+            AddEventTriggerAttributes(Targets.CheckedTriggerBehavior, Resources.Description_CheckedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.ClickTriggerBehavior, Resources.Description_ClickTriggerBehavior);
+            AddEventTriggerAttributes(Targets.GotFocusTriggerBehavior, Resources.Description_GotFocusTriggerBehavior);
+            AddEventTriggerAttributes(Targets.ImageFailedTriggerBehavior, Resources.Description_ImageFailedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.ImageOpenedTriggerBehavior, Resources.Description_ImageOpenedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.KeyboardAcceleratorInvokedTriggerBehavior, Resources.Description_KeyboardAcceleratorInvokedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.LoadedTriggerBehavior, Resources.Description_LoadedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.LostFocusTriggerBehavior, Resources.Description_LostFocusTriggerBehavior);
+            AddEventTriggerAttributes(Targets.ManipulationCompletedTriggerBehavior, Resources.Description_ManipulationCompletedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.ManipulationStartedTriggerBehavior, Resources.Description_ManipulationStartedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.PointerCanceledTriggerBehavior, Resources.Description_PointerCanceledTriggerBehavior);
+            AddEventTriggerAttributes(Targets.PointerCaptureLostTriggerBehavior, Resources.Description_PointerCaptureLostTriggerBehavior);
+            AddEventTriggerAttributes(Targets.PointerEnteredTriggerBehavior, Resources.Description_PointerEnteredTriggerBehavior);
+            AddEventTriggerAttributes(Targets.PointerExitedTriggerBehavior, Resources.Description_PointerExitedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.PointerMovedTriggerBehavior, Resources.Description_PointerMovedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.PointerPressedTriggerBehavior, Resources.Description_PointerPressedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.SelectionChangedTriggerBehavior, Resources.Description_SelectionChangedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.SizeChangedTriggerBehavior, Resources.Description_SizeChangedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.TappedTriggerBehavior, Resources.Description_TappedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.UncheckedTriggerBehavior, Resources.Description_UncheckedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.UnloadedTriggerBehavior, Resources.Description_UnloadedTriggerBehavior);
+            #endregion
+
             #region DataTriggerBehavior
             AddAttributes(Targets.DataTriggerBehavior, new DefaultBindingPropertyAttribute("Binding"));
 
@@ -228,6 +252,14 @@ partial class MetadataTableProvider : IProvideAttributeTable
 
             return _attributeTableBuilder.CreateTable();
         }
+    }
+
+    private void AddEventTriggerAttributes(string target, string description)
+    {
+        AddAttributes(target, new DescriptionAttribute(description));
+
+        AddAttributes(target, "Actions",
+            new DescriptionAttribute(Resources.Description_EventTrigger_Actions));
     }
 
     private static EditorAttribute CreateEditorAttribute<T>() where T : PropertyValueEditor

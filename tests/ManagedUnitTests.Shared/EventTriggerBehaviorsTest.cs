@@ -1,0 +1,703 @@
+﻿// Copyright (c) Microsoft. All rights reserved. 
+// Licensed under the MIT license. See LICENSE file in the project root for full license information. 
+
+using System;
+using System.Reflection;
+using System.Threading.Tasks;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Microsoft.VisualStudio.TestTools.UnitTesting.AppContainer;
+using Microsoft.Xaml.Interactivity;
+#if NET8_0_OR_GREATER
+using WinRT;
+#endif
+#if WinUI
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation.Peers;
+using Microsoft.UI.Xaml.Automation.Provider;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Input;
+#else
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Automation.Peers;
+using Windows.UI.Xaml.Automation.Provider;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Controls.Primitives;
+using Windows.UI.Xaml.Input;
+#endif
+
+namespace ManagedUnitTests;
+
+[TestClass]
+public class EventTriggerBehaviorsTest
+{
+    // Long enough for the Loaded and Unloaded events that the platform raises on the next tick to arrive, when a test checks that nothing else happens
+    private const int QuietPeriodMilliseconds = 300;
+
+    [UITestMethod]
+    public void Checked_And_Unchecked_ExecuteTheActionsWhenTheStateChanges()
+    {
+        ToggleButton button = new ToggleButton();
+        StubAction checkedAction = new StubAction();
+        StubAction uncheckedAction = new StubAction();
+        CheckedTriggerBehavior checkedTrigger = new CheckedTriggerBehavior();
+        UncheckedTriggerBehavior uncheckedTrigger = new UncheckedTriggerBehavior();
+        checkedTrigger.Actions.Add(checkedAction);
+        uncheckedTrigger.Actions.Add(uncheckedAction);
+        Interaction.GetBehaviors(button).Add(checkedTrigger);
+        Interaction.GetBehaviors(button).Add(uncheckedTrigger);
+
+        button.IsChecked = true;
+
+        Assert.AreEqual(1, checkedAction.ExecuteCount);
+        Assert.AreEqual(0, uncheckedAction.ExecuteCount);
+        Assert.AreSame(button, checkedAction.Sender);
+        Assert.IsNotNull(checkedAction.Parameter);
+
+        button.IsChecked = false;
+
+        Assert.AreEqual(1, checkedAction.ExecuteCount);
+        Assert.AreEqual(1, uncheckedAction.ExecuteCount);
+        Assert.AreSame(button, uncheckedAction.Sender);
+
+        Interaction.GetBehaviors(button).Clear();
+        button.IsChecked = true;
+        button.IsChecked = false;
+
+        Assert.AreEqual(1, checkedAction.ExecuteCount, "The triggers should not run after they are detached.");
+        Assert.AreEqual(1, uncheckedAction.ExecuteCount, "The triggers should not run after they are detached.");
+    }
+
+    [UITestMethod]
+    public void SelectionChanged_ExecutesTheActionsWhenTheSelectionChanges()
+    {
+        ListBox list = new ListBox();
+        list.Items.Add("first");
+        list.Items.Add("second");
+
+        StubAction action = new StubAction();
+        SelectionChangedTriggerBehavior trigger = new SelectionChangedTriggerBehavior();
+        trigger.Actions.Add(action);
+        Interaction.GetBehaviors(list).Add(trigger);
+
+        list.SelectedIndex = 1;
+
+        Assert.AreEqual(1, action.ExecuteCount);
+        Assert.AreSame(list, action.Sender);
+        Assert.IsNotNull(action.Parameter);
+    }
+
+    [TestMethod]
+    public Task Click_InvokedThroughTheAutomationPeer_ExecutesTheActions()
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            Button button = new Button();
+            StubAction action = new StubAction();
+            ClickTriggerBehavior trigger = new ClickTriggerBehavior();
+            trigger.Actions.Add(action);
+            Interaction.GetBehaviors(button).Add(trigger);
+
+            ButtonAutomationPeer peer = new ButtonAutomationPeer(button);
+            IInvokeProvider provider = (IInvokeProvider)peer.GetPattern(PatternInterface.Invoke);
+
+            provider.Invoke();
+
+            await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the button is clicked.");
+            await Task.Delay(QuietPeriodMilliseconds);
+
+            Assert.AreEqual(1, action.ExecuteCount);
+            Assert.AreSame(button, action.Sender);
+        });
+    }
+
+    [TestMethod]
+    public Task SizeChanged_ElementResized_ExecutesTheActions()
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            Border border = new Border { Width = 10, Height = 10 };
+            StubAction action = new StubAction();
+            Popup popup = TestUtilities.CreatePopup(border);
+
+            try
+            {
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => border.ActualWidth == 10, "The element should be laid out.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                SizeChangedTriggerBehavior trigger = new SizeChangedTriggerBehavior();
+                trigger.Actions.Add(action);
+                Interaction.GetBehaviors(border).Add(trigger);
+
+                border.Width = 20;
+                await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the size changes.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(1, action.ExecuteCount);
+                Assert.AreSame(border, action.Sender);
+                Assert.IsNotNull(action.Parameter);
+            }
+            finally
+            {
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+    [TestMethod]
+    public Task Loaded_ChildOfElementNotInLiveTree_FiresOnceWhenAddedToLiveTree()
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            StackPanel parent = new StackPanel();
+            Button button = new Button();
+            parent.Children.Add(button);
+
+            StubAction action = new StubAction();
+            Interaction.GetBehaviors(button).Add(CreateLoadedTrigger(action));
+
+            Popup popup = TestUtilities.CreatePopup(parent);
+
+            try
+            {
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(0, action.ExecuteCount, "The action should not be executed while the element is not in the live tree.");
+
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the element is loaded.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once.");
+                Assert.AreSame(button, action.Sender);
+                Assert.IsNotNull(action.Parameter, "The event arguments should be passed to the action.");
+            }
+            finally
+            {
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+    [TestMethod]
+    public Task Loaded_ElementLoadedAgain_FiresOncePerLoad()
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            Button button = new Button();
+            StubAction action = new StubAction();
+            Interaction.GetBehaviors(button).Add(CreateLoadedTrigger(action));
+
+            // These are added after the handlers of Interaction and the trigger, so they run after them
+            LoadTracker tracker = new LoadTracker(button);
+
+            Popup popup = TestUtilities.CreatePopup(button);
+
+            try
+            {
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 1, "The element should be loaded.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once when the element is loaded.");
+
+                popup.IsOpen = false;
+                await TestUtilities.WaitUntilAsync(() => tracker.UnloadedCount == 1, "The element should be unloaded.");
+
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 2, "The element should be loaded again.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(2, action.ExecuteCount, "The action should be executed once more when the element is loaded again.");
+            }
+            finally
+            {
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+    [TestMethod]
+    public Task Loaded_AttachedWhileLoadedEventIsPending_FiresOnce()
+    {
+        if (!TestUtilities.IsLoadedSupported)
+        {
+            Assert.Inconclusive("This platform can't tell that the Loaded event of an element is still pending.");
+        }
+
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            Button button = new Button();
+            LoadTracker tracker = new LoadTracker(button);
+            StubAction action = new StubAction();
+            Popup popup = TestUtilities.CreatePopup(button);
+
+            try
+            {
+                popup.IsOpen = true;
+
+                Assert.AreEqual(0, tracker.LoadedCount, "The Loaded event should not be raised synchronously.");
+                Assert.IsFalse(button.IsLoaded, "The Loaded event of the element should be pending.");
+
+                Interaction.GetBehaviors(button).Add(CreateLoadedTrigger(action));
+
+                await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the pending Loaded event is raised.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once.");
+                Assert.AreEqual(1, tracker.LoadedCount, "The Loaded event should only be raised once.");
+            }
+            finally
+            {
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+    [TestMethod]
+    public Task Loaded_AttachedThroughInteractionToLoadedElement_FiresOnceImmediately()
+    {
+        return LoadedElementTest(attach: (button, trigger) => Interaction.GetBehaviors(button).Add(trigger));
+    }
+
+    [TestMethod]
+    public Task Loaded_AttachedDirectlyToLoadedElementWithoutOtherHandlers_FiresOnce()
+    {
+        // Guards against a platform that queues a new Loaded event when the first handler is added to an element that is already loaded, which must not execute the actions again
+        return LoadedElementTest(attach: (button, trigger) => trigger.Attach(button));
+    }
+
+    [TestMethod]
+    public Task Loaded_AttachedDirectlyToLoadedElement_FiresAgainWhenLoadedAgain()
+    {
+        if (!TestUtilities.IsLoadedSupported)
+        {
+            Assert.Inconclusive("This test requires FrameworkElement.IsLoaded.");
+        }
+
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            // Nothing detaches the trigger when the element is unloaded, so it has to stay subscribed even though the element was loaded when it was attached
+            Button button = new Button();
+            StubAction action = new StubAction();
+            LoadedTriggerBehavior trigger = CreateLoadedTrigger(action);
+            Popup popup = TestUtilities.CreatePopup(button);
+
+            try
+            {
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => button.IsLoaded, "The element should be loaded.");
+
+                trigger.Attach(button);
+
+                Assert.AreEqual(1, action.ExecuteCount);
+
+                popup.IsOpen = false;
+                await TestUtilities.WaitUntilAsync(() => !button.IsLoaded, "The element should be unloaded.");
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 1, "The action should be executed when the element is loaded again.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(2, action.ExecuteCount);
+            }
+            finally
+            {
+                trigger.Detach();
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+    [TestMethod]
+    public Task Loaded_ThrowingAction_DoesNotLeaveTheSubscriptionBehind()
+    {
+        if (!TestUtilities.IsLoadedSupported)
+        {
+            Assert.Inconclusive("This test requires FrameworkElement.IsLoaded.");
+        }
+
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            Button button = new Button();
+            ThrowingAction action = new ThrowingAction();
+            LoadedTriggerBehavior trigger = new LoadedTriggerBehavior();
+            trigger.Actions.Add(action);
+            Popup popup = TestUtilities.CreatePopup(button);
+
+            try
+            {
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => button.IsLoaded, "The element should be loaded.");
+
+                TestUtilities.AssertThrowsInvalidOperationException(() => trigger.Attach(button));
+
+                trigger.Detach();
+
+                // The event is raised again when the element is loaded again, which must not reach a trigger that is detached
+                popup.IsOpen = false;
+                await TestUtilities.WaitUntilAsync(() => !button.IsLoaded, "The element should be unloaded.");
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => button.IsLoaded, "The element should be loaded again.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(1, action.ExecuteCount, "The detached trigger should not execute its actions.");
+            }
+            finally
+            {
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+    [TestMethod]
+    public Task Unloaded_ElementUnloaded_FiresOnceWithTheElementAsSender()
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            Button button = new Button();
+            StubAction action = new StubAction();
+            UnloadedTriggerBehavior trigger = CreateUnloadedTrigger(action);
+            Interaction.GetBehaviors(button).Add(trigger);
+            LoadTracker tracker = new LoadTracker(button);
+            Popup popup = TestUtilities.CreatePopup(button);
+
+            try
+            {
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 1, "The element should be loaded.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(0, action.ExecuteCount, "The action should not be executed when the element is loaded.");
+
+                popup.IsOpen = false;
+                await TestUtilities.WaitUntilAsync(() => tracker.UnloadedCount == 1, "The element should be unloaded.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once.");
+                Assert.AreSame(button, action.Sender, "The element should be passed even though the trigger was already detached.");
+                Assert.IsNotNull(action.Parameter);
+                Assert.IsNull(trigger.AssociatedObject, "The trigger should be detached when the element is unloaded.");
+            }
+            finally
+            {
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+    [TestMethod]
+    public Task Unloaded_ElementLoadedAgain_FiresOncePerUnload()
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            Button button = new Button();
+            StubAction action = new StubAction();
+            Interaction.GetBehaviors(button).Add(CreateUnloadedTrigger(action));
+            LoadTracker tracker = new LoadTracker(button);
+            Popup popup = TestUtilities.CreatePopup(button);
+
+            try
+            {
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 1, "The element should be loaded.");
+
+                popup.IsOpen = false;
+                await TestUtilities.WaitUntilAsync(() => tracker.UnloadedCount == 1, "The element should be unloaded.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(1, action.ExecuteCount);
+
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 2, "The element should be loaded again.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(1, action.ExecuteCount, "The action should not be executed when the element is loaded again.");
+
+                popup.IsOpen = false;
+                await TestUtilities.WaitUntilAsync(() => tracker.UnloadedCount == 2, "The element should be unloaded again.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(2, action.ExecuteCount, "The action should be executed again after the element is unloaded again.");
+            }
+            finally
+            {
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+    [TestMethod]
+    public Task Unloaded_ElementRemovedAndAddedBackInTheSameTick_IgnoresTheStaleEvent()
+    {
+        if (!TestUtilities.IsLoadedSupported)
+        {
+            Assert.Inconclusive("This test requires FrameworkElement.IsLoaded.");
+        }
+
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            Button button = new Button();
+            StubAction action = new StubAction();
+            Interaction.GetBehaviors(button).Add(CreateUnloadedTrigger(action));
+            LoadTracker tracker = new LoadTracker(button);
+            Popup popup = TestUtilities.CreatePopup(button);
+
+            try
+            {
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 1, "The element should be loaded.");
+
+                // Depending on the platform, closing and opening the popup in the same tick is either a real unload and load, or
+                // raises Unloaded after the element is back in the tree, which is a stale event
+                for (int i = 0; i < 5; i++)
+                {
+                    popup.IsOpen = false;
+                    popup.IsOpen = true;
+
+                    await Task.Delay(QuietPeriodMilliseconds);
+                }
+
+                if (tracker.StaleUnloadedCount == 0)
+                {
+                    Assert.Inconclusive("This platform didn't raise a stale Unloaded event.");
+                }
+
+                Assert.AreEqual(tracker.RealUnloadedCount, action.ExecuteCount, "The action should only be executed for the Unloaded events of an element that is not loaded.");
+            }
+            finally
+            {
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+    [TestMethod]
+    public Task Unloaded_ElementThatWasNeverLoaded_DoesNotFire()
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            Button button = new Button();
+            StubAction action = new StubAction();
+            Interaction.GetBehaviors(button).Add(CreateUnloadedTrigger(action));
+
+            Border parent = new Border { Child = button };
+            parent.Child = null;
+
+            await Task.Delay(QuietPeriodMilliseconds);
+
+            Assert.AreEqual(0, action.ExecuteCount);
+        });
+    }
+
+    [UITestMethod]
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
+#endif
+    public void Markup_EveryTrigger_IsCreatedAndAttachedToItsHost()
+    {
+        TriggerMarkupPage page = new TriggerMarkupPage();
+
+        DependencyObject frameworkElementHost = (DependencyObject)page.FindName("FrameworkElementHost");
+        AssertAttached<LoadedTriggerBehavior>(frameworkElementHost);
+        AssertAttached<UnloadedTriggerBehavior>(frameworkElementHost);
+        AssertAttached<SizeChangedTriggerBehavior>(frameworkElementHost);
+
+        DependencyObject uiElementHost = (DependencyObject)page.FindName("UIElementHost");
+        AssertAttached<TappedTriggerBehavior>(uiElementHost);
+        AssertAttached<GotFocusTriggerBehavior>(uiElementHost);
+        AssertAttached<LostFocusTriggerBehavior>(uiElementHost);
+        AssertAttached<PointerEnteredTriggerBehavior>(uiElementHost);
+        AssertAttached<PointerExitedTriggerBehavior>(uiElementHost);
+        AssertAttached<PointerPressedTriggerBehavior>(uiElementHost);
+        AssertAttached<PointerMovedTriggerBehavior>(uiElementHost);
+        AssertAttached<PointerCanceledTriggerBehavior>(uiElementHost);
+        AssertAttached<PointerCaptureLostTriggerBehavior>(uiElementHost);
+        AssertAttached<ManipulationStartedTriggerBehavior>(uiElementHost);
+        AssertAttached<ManipulationCompletedTriggerBehavior>(uiElementHost);
+
+        AssertAttached<ClickTriggerBehavior>((DependencyObject)page.FindName("ButtonHost"));
+
+        DependencyObject toggleButtonHost = (DependencyObject)page.FindName("ToggleButtonHost");
+        AssertAttached<CheckedTriggerBehavior>(toggleButtonHost);
+        AssertAttached<UncheckedTriggerBehavior>(toggleButtonHost);
+
+        AssertAttached<SelectionChangedTriggerBehavior>((DependencyObject)page.FindName("SelectorHost"));
+
+        DependencyObject imageHost = (DependencyObject)page.FindName("ImageHost");
+        AssertAttached<ImageOpenedTriggerBehavior>(imageHost);
+        AssertAttached<ImageFailedTriggerBehavior>(imageHost);
+
+        // A keyboard accelerator is not a FrameworkElement, so it has no Loaded event: its triggers are attached right away
+        AssertAttached<KeyboardAcceleratorInvokedTriggerBehavior>((DependencyObject)page.FindName("AcceleratorHost"));
+    }
+
+    [UITestMethod]
+    public void EveryTrigger_IsPublicSealedAndCreatableForItsHost()
+    {
+        AssertTrigger<LoadedTriggerBehavior, FrameworkElement>();
+        AssertTrigger<UnloadedTriggerBehavior, FrameworkElement>();
+        AssertTrigger<SizeChangedTriggerBehavior, FrameworkElement>();
+        AssertTrigger<TappedTriggerBehavior, UIElement>();
+        AssertTrigger<GotFocusTriggerBehavior, UIElement>();
+        AssertTrigger<LostFocusTriggerBehavior, UIElement>();
+        AssertTrigger<PointerEnteredTriggerBehavior, UIElement>();
+        AssertTrigger<PointerExitedTriggerBehavior, UIElement>();
+        AssertTrigger<PointerPressedTriggerBehavior, UIElement>();
+        AssertTrigger<PointerMovedTriggerBehavior, UIElement>();
+        AssertTrigger<PointerCanceledTriggerBehavior, UIElement>();
+        AssertTrigger<PointerCaptureLostTriggerBehavior, UIElement>();
+        AssertTrigger<ManipulationStartedTriggerBehavior, UIElement>();
+        AssertTrigger<ManipulationCompletedTriggerBehavior, UIElement>();
+        AssertTrigger<ClickTriggerBehavior, ButtonBase>();
+        AssertTrigger<CheckedTriggerBehavior, ToggleButton>();
+        AssertTrigger<UncheckedTriggerBehavior, ToggleButton>();
+        AssertTrigger<SelectionChangedTriggerBehavior, Selector>();
+        AssertTrigger<ImageOpenedTriggerBehavior, Image>();
+        AssertTrigger<ImageFailedTriggerBehavior, Image>();
+        AssertTrigger<KeyboardAcceleratorInvokedTriggerBehavior, KeyboardAccelerator>();
+    }
+
+    [UITestMethod]
+    public void Trigger_AttachedToAnElementOfAnotherType_Throws()
+    {
+        ClickTriggerBehavior trigger = new ClickTriggerBehavior();
+
+        TestUtilities.AssertThrowsInvalidOperationException(() => trigger.Attach(new Border()));
+
+        trigger.Detach();
+    }
+
+    private static Task LoadedElementTest(Action<Button, LoadedTriggerBehavior> attach)
+    {
+        if (!TestUtilities.IsLoadedSupported)
+        {
+            Assert.Inconclusive("This test requires FrameworkElement.IsLoaded.");
+        }
+
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            // The element has no handler for Loaded, so the trigger registers the first one
+            Button button = new Button();
+            StubAction action = new StubAction();
+            LoadedTriggerBehavior trigger = CreateLoadedTrigger(action);
+            Popup popup = TestUtilities.CreatePopup(button);
+
+            try
+            {
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => button.IsLoaded, "The element should be loaded.");
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                attach(button, trigger);
+
+                Assert.AreEqual(1, action.ExecuteCount, "The action should be executed right away for an element that is already loaded.");
+                Assert.AreSame(button, action.Sender);
+                Assert.IsNull(action.Parameter, "There are no event arguments when the action is executed on attach.");
+
+                await Task.Delay(QuietPeriodMilliseconds);
+
+                Assert.AreEqual(1, action.ExecuteCount, "The action should not be executed again.");
+            }
+            finally
+            {
+                trigger.Detach();
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+    private static LoadedTriggerBehavior CreateLoadedTrigger(StubAction action)
+    {
+        LoadedTriggerBehavior trigger = new LoadedTriggerBehavior();
+        trigger.Actions.Add(action);
+
+        return trigger;
+    }
+
+    private static UnloadedTriggerBehavior CreateUnloadedTrigger(StubAction action)
+    {
+        UnloadedTriggerBehavior trigger = new UnloadedTriggerBehavior();
+        trigger.Actions.Add(action);
+
+        return trigger;
+    }
+
+    private static void AssertAttached<TTrigger>(DependencyObject host) where TTrigger : Trigger
+    {
+        int count = 0;
+
+        foreach (DependencyObject behavior in Interaction.GetBehaviors(host))
+        {
+            if (behavior is TTrigger trigger)
+            {
+                count++;
+
+                Assert.AreSame(host, trigger.AssociatedObject, typeof(TTrigger).Name + " should be attached to its host.");
+                Assert.AreEqual(1, trigger.Actions.Count, typeof(TTrigger).Name + " should have the action declared in markup.");
+            }
+        }
+
+        Assert.AreEqual(1, count, typeof(TTrigger).Name + " should be declared once.");
+    }
+
+    private static void AssertTrigger<TTrigger, THost>()
+        where TTrigger : EventTrigger<THost>, new()
+        where THost : DependencyObject
+    {
+        TypeInfo type = typeof(TTrigger).GetTypeInfo();
+
+        Assert.IsTrue(type.IsPublic, typeof(TTrigger).Name + " should be public.");
+        Assert.IsTrue(type.IsSealed, typeof(TTrigger).Name + " should be sealed.");
+        Assert.AreEqual(typeof(EventTrigger<THost>), type.BaseType, typeof(TTrigger).Name + " should derive from EventTrigger for its host.");
+        Assert.IsNotNull(new TTrigger());
+    }
+
+    private sealed class LoadTracker
+    {
+        public LoadTracker(FrameworkElement element)
+        {
+            element.Loaded += (sender, args) => this.LoadedCount++;
+            element.Unloaded += (sender, args) =>
+            {
+                this.UnloadedCount++;
+
+                // IsLoaded is still true for a stale Unloaded event, the element is already back in the tree
+                if (TestUtilities.IsLoadedSupported && element.IsLoaded)
+                {
+                    this.StaleUnloadedCount++;
+                }
+                else
+                {
+                    this.RealUnloadedCount++;
+                }
+            };
+        }
+
+        public int LoadedCount { get; private set; }
+
+        public int UnloadedCount { get; private set; }
+
+        public int StaleUnloadedCount { get; private set; }
+
+        public int RealUnloadedCount { get; private set; }
+    }
+
+    private sealed class ThrowingAction : DependencyObject, IAction
+    {
+        public int ExecuteCount { get; private set; }
+
+        public object Execute(object sender, object parameter)
+        {
+            this.ExecuteCount++;
+
+            // Only the first call throws, so a trigger that is left subscribed fails the test instead of crashing the app
+            if (this.ExecuteCount == 1)
+            {
+                throw new InvalidOperationException("The action failed.");
+            }
+
+            return null;
+        }
+    }
+}

@@ -1,0 +1,112 @@
+﻿<Page
+    x:Class="ManagedUnitTests.TriggerMarkupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="using:Microsoft.Xaml.Interactivity"
+    xmlns:local="using:ManagedUnitTests">
+
+    <!--
+        Every built-in event trigger is declared in markup, on a host of the type it needs. The XAML compiler and the type info it generates
+        have to be able to create them (they derive from a generic base type), also with Native AOT. Interaction attaches them as soon as they are parsed.
+    -->
+    <StackPanel>
+        <Border x:Name="FrameworkElementHost">
+            <i:Interaction.Behaviors>
+                <i:LoadedTriggerBehavior>
+                    <local:StubAction />
+                </i:LoadedTriggerBehavior>
+                <i:UnloadedTriggerBehavior>
+                    <local:StubAction />
+                </i:UnloadedTriggerBehavior>
+                <i:SizeChangedTriggerBehavior>
+                    <local:StubAction />
+                </i:SizeChangedTriggerBehavior>
+            </i:Interaction.Behaviors>
+        </Border>
+
+        <Border x:Name="UIElementHost">
+            <i:Interaction.Behaviors>
+                <i:TappedTriggerBehavior>
+                    <local:StubAction />
+                </i:TappedTriggerBehavior>
+                <i:GotFocusTriggerBehavior>
+                    <local:StubAction />
+                </i:GotFocusTriggerBehavior>
+                <i:LostFocusTriggerBehavior>
+                    <local:StubAction />
+                </i:LostFocusTriggerBehavior>
+                <i:PointerEnteredTriggerBehavior>
+                    <local:StubAction />
+                </i:PointerEnteredTriggerBehavior>
+                <i:PointerExitedTriggerBehavior>
+                    <local:StubAction />
+                </i:PointerExitedTriggerBehavior>
+                <i:PointerPressedTriggerBehavior>
+                    <local:StubAction />
+                </i:PointerPressedTriggerBehavior>
+                <i:PointerMovedTriggerBehavior>
+                    <local:StubAction />
+                </i:PointerMovedTriggerBehavior>
+                <i:PointerCanceledTriggerBehavior>
+                    <local:StubAction />
+                </i:PointerCanceledTriggerBehavior>
+                <i:PointerCaptureLostTriggerBehavior>
+                    <local:StubAction />
+                </i:PointerCaptureLostTriggerBehavior>
+                <i:ManipulationStartedTriggerBehavior>
+                    <local:StubAction />
+                </i:ManipulationStartedTriggerBehavior>
+                <i:ManipulationCompletedTriggerBehavior>
+                    <local:StubAction />
+                </i:ManipulationCompletedTriggerBehavior>
+            </i:Interaction.Behaviors>
+        </Border>
+
+        <Button x:Name="ButtonHost">
+            <i:Interaction.Behaviors>
+                <i:ClickTriggerBehavior>
+                    <local:StubAction />
+                </i:ClickTriggerBehavior>
+            </i:Interaction.Behaviors>
+            <Button.KeyboardAccelerators>
+                <KeyboardAccelerator x:Name="AcceleratorHost" Key="A" Modifiers="Control">
+                    <i:Interaction.Behaviors>
+                        <i:KeyboardAcceleratorInvokedTriggerBehavior>
+                            <local:StubAction />
+                        </i:KeyboardAcceleratorInvokedTriggerBehavior>
+                    </i:Interaction.Behaviors>
+                </KeyboardAccelerator>
+            </Button.KeyboardAccelerators>
+        </Button>
+
+        <ToggleButton x:Name="ToggleButtonHost">
+            <i:Interaction.Behaviors>
+                <i:CheckedTriggerBehavior>
+                    <local:StubAction />
+                </i:CheckedTriggerBehavior>
+                <i:UncheckedTriggerBehavior>
+                    <local:StubAction />
+                </i:UncheckedTriggerBehavior>
+            </i:Interaction.Behaviors>
+        </ToggleButton>
+
+        <ListBox x:Name="SelectorHost">
+            <i:Interaction.Behaviors>
+                <i:SelectionChangedTriggerBehavior>
+                    <local:StubAction />
+                </i:SelectionChangedTriggerBehavior>
+            </i:Interaction.Behaviors>
+        </ListBox>
+
+        <Image x:Name="ImageHost">
+            <i:Interaction.Behaviors>
+                <i:ImageOpenedTriggerBehavior>
+                    <local:StubAction />
+                </i:ImageOpenedTriggerBehavior>
+                <i:ImageFailedTriggerBehavior>
+                    <local:StubAction />
+                </i:ImageFailedTriggerBehavior>
+            </i:Interaction.Behaviors>
+        </Image>
+    </StackPanel>
+</Page>
