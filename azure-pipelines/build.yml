@@ -143,6 +143,9 @@ extends:
             solution: src\Microsoft.Xaml.Interactivity.WinUI\Microsoft.Xaml.Interactivity.WinUI.csproj
             msbuildArgs: /t:Pack /p:NoBuild=true /p:SignType=$(SignType) /p:TimestampPackage=$(TimestampPackage) /p:PackageOutputPath="$(Build.SourcesDirectory)\out"
             configuration: Release
+        # The modern assemblies embed their PDBs, so extract them to standalone files for the symbol archive (copied below)
+        - powershell: scripts\Extract-EmbeddedPdbs.ps1 -Path (Get-ChildItem src\Microsoft.Xaml.Interactivity.Uwp\bin\Release, src\Microsoft.Xaml.Interactivity.WinUI\bin\Release -Recurse -Filter Microsoft.Xaml.Interactivity.dll).FullName
+          displayName: Extract embedded PDBs
         - task: CopyFiles@2
           displayName: 'Copy Symbols to: $(Pipeline.Workspace)\Symbols'
           inputs:
