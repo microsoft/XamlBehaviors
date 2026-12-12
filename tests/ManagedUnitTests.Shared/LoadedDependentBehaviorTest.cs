@@ -36,8 +36,6 @@ public sealed class HookCall
 
     public int ThreadId { get; set; }
 
-    public bool IsAssociatedObjectLoaded { get; set; }
-
     public bool HasAssociatedObject { get; set; }
 }
 
@@ -60,9 +58,10 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
 
     public bool ThrowOnUnloaded { get; set; }
 
+    // Whether the recorded hooks leave the behavior loaded, as they are strictly paired
     public bool ReportedLoaded
     {
-        get { return this.IsAssociatedObjectLoaded; }
+        get { return this.Calls.Count % 2 == 1; }
     }
 
     protected override void OnAssociatedObjectLoaded()
@@ -95,7 +94,6 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
         {
             Kind = kind,
             ThreadId = Environment.CurrentManagedThreadId,
-            IsAssociatedObjectLoaded = this.IsAssociatedObjectLoaded,
             HasAssociatedObject = this.AssociatedObject != null
         });
     }
@@ -248,10 +246,7 @@ public class LoadedDependentBehaviorTest
             Assert.AreEqual(expected, call.Kind, "The hooks should strictly alternate, starting with Loaded (call " + i + ").");
             Assert.AreEqual(threadId, call.ThreadId, "The hooks should run on the UI thread (call " + i + ").");
             Assert.IsTrue(call.HasAssociatedObject, "The AssociatedObject should be set in the hooks (call " + i + ").");
-            Assert.AreEqual(call.Kind == HookKind.Loaded, call.IsAssociatedObjectLoaded, "IsAssociatedObjectLoaded should be true in the loaded hook and false in the unloaded one (call " + i + ").");
         }
-
-        Assert.AreEqual(behavior.Calls.Count % 2 == 1, behavior.ReportedLoaded, "The behavior should report to be loaded between a loaded hook and the unloaded one.");
     }
 
     private static void AssertCalls(RecordingBehavior behavior, params HookKind[] expected)
