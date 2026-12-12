@@ -60,27 +60,11 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
     }
 
     /// <summary>
-    /// Gets a value indicating whether the behavior is currently between a call to <see cref="OnAssociatedObjectLoaded"/> and the
-    /// call to <see cref="OnAssociatedObjectUnloaded"/> that follows it.
-    /// </summary>
-    /// <remarks>
-    /// This is <see langword="true"/> in <see cref="OnAssociatedObjectLoaded"/> and <see langword="false"/> in
-    /// <see cref="OnAssociatedObjectUnloaded"/>, even if either throws. It follows the hooks, not <see cref="FrameworkElement.IsLoaded"/>: the
-    /// two differ while the <c>Unloaded</c> event of an element that was removed from the tree is still pending, after an element was removed
-    /// and added back in the same tick (until its <c>Loaded</c> event is raised), and on Windows versions older than 10.0.17763.
-    /// </remarks>
-    protected bool IsAssociatedObjectLoaded
-    {
-        get { return this._isLoaded; }
-    }
-
-    /// <summary>
     /// Called when the <see cref="Behavior{T}.AssociatedObject"/> is loaded: when the behavior is attached to an element that is
     /// already loaded (before <see cref="Behavior.Attach"/> returns), or when the element raises <c>Loaded</c> after the behavior was attached.
     /// </summary>
     /// <remarks>
-    /// <see cref="OnAssociatedObjectUnloaded"/> is always called before this method is called again, and
-    /// <see cref="IsAssociatedObjectLoaded"/> is already <see langword="true"/> when this method is called. A hook that detaches
+    /// <see cref="OnAssociatedObjectUnloaded"/> is always called before this method is called again. A hook that detaches
     /// the behavior gets <see cref="OnAssociatedObjectUnloaded"/> called by that call to <see cref="Behavior.Detach"/> (the behavior can't be attached
     /// again from <see cref="OnAssociatedObjectUnloaded"/> while it is detaching).
     /// </remarks>
@@ -93,8 +77,7 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
     /// loaded. It is only called after <see cref="OnAssociatedObjectLoaded"/>, and exactly once for each call to it.
     /// </summary>
     /// <remarks>
-    /// <see cref="IsAssociatedObjectLoaded"/> is already <see langword="false"/> when this method is called. When called
-    /// because the behavior is detaching, <see cref="Behavior{T}.AssociatedObject"/> is still set (<see cref="Behavior.Detach"/> clears it
+    /// When called because the behavior is detaching, <see cref="Behavior{T}.AssociatedObject"/> is still set (<see cref="Behavior.Detach"/> clears it
     /// afterwards), and if this method throws the exception propagates from <see cref="Behavior.Detach"/>
     /// with <see cref="Behavior{T}.AssociatedObject"/> still set but the behavior already unsubscribed from the element.
     /// </remarks>
