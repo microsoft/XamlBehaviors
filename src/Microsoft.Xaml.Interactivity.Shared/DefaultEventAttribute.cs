@@ -2,12 +2,15 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System;
+using System.ComponentModel;
 
 namespace Microsoft.Xaml.Interactivity;
 
 /// <summary>
 /// Provides design tools information about which EventName to set for EventTriggerBehavior when instantiating an <see cref="Microsoft.Xaml.Interactivity.IAction"/>.
 /// </summary>
+[Obsolete("This attribute is deprecated and will be removed in a future version of the library.")]
+[EditorBrowsable(EditorBrowsableState.Never)]
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true)]
 public sealed class DefaultEventAttribute : Attribute
 {
