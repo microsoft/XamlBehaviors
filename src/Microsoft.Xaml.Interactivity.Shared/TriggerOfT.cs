@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System;
-using System.ComponentModel;
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -21,7 +20,6 @@ public abstract class Trigger<T> : Trigger where T : DependencyObject
     /// <summary>
     /// Gets the object to which this behavior is attached.
     /// </summary>
-    [EditorBrowsable(EditorBrowsableState.Never)]
     public new T AssociatedObject
     {
         get { return base.AssociatedObject as T; }
