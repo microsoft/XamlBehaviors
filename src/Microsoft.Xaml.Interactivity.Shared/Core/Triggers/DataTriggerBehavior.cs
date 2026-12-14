@@ -99,7 +99,20 @@ public sealed class DataTriggerBehavior : Trigger
     {
         if (leftOperand != null && rightOperand != null)
         {
-            rightOperand = TypeConverterHelper.Convert(rightOperand.ToString(), leftOperand.GetType().FullName);
+            Type leftType = leftOperand.GetType();
+
+            if (leftType.IsEnum)
+            {
+                // XamlReader may not resolve enums declared in the app, so parse the value here. It is already an enum when it comes from x:Bind
+                if (rightOperand.GetType() != leftType)
+                {
+                    rightOperand = Enum.Parse(leftType, rightOperand.ToString(), true);
+                }
+            }
+            else
+            {
+                rightOperand = TypeConverterHelper.Convert(rightOperand.ToString(), leftType.FullName);
+            }
         }
 
         IComparable leftComparableOperand = leftOperand as IComparable;
