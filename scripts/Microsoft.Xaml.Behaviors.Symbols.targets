@@ -1,0 +1,23 @@
+<Project>
+
+  <!--
+    The modern projects embed their PDB (DebugType=embedded), but the official symbol archive only picks up standalone .pdb files.
+    This extracts the embedded PDB next to each assembly, so the Symbols copy step of azure-pipelines\build.yml finds it. It only
+    runs in continuous integration builds (the official pipeline passes ContinuousIntegrationBuild=true), as local builds have no
+    symbol archive to feed. The nuspecs list their files explicitly, so the extracted .pdb is never packed.
+  -->
+  <Target Name="ExtractEmbeddedPdb"
+          AfterTargets="Build"
+          Condition="'$(ContinuousIntegrationBuild)' == 'true' and '$(DebugType)' == 'embedded' and '$(ProduceOnlyReferenceAssembly)' != 'true' and '$(TargetFramework)' != ''"
+          Inputs="$(TargetPath)"
+          Outputs="$(OutDir)$(AssemblyName).pdb">
+
+    <!-- The working directory must not have a project file, or 'dotnet run' tries to run that instead of the script -->
+    <Exec Command='dotnet run ExtractEmbeddedPdbs.cs -- "$(TargetPath)"' WorkingDirectory="$(MSBuildThisFileDirectory)" />
+
+    <ItemGroup>
+      <FileWrites Include="$(OutDir)$(AssemblyName).pdb" />
+    </ItemGroup>
+  </Target>
+
+</Project>
