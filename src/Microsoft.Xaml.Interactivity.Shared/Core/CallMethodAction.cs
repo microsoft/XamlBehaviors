@@ -114,7 +114,7 @@ public sealed class CallMethodAction : DependencyObject, IAction
         }
         else if (parameters.Length == 2)
         {
-            methodDescriptor.MethodInfo.Invoke(target, new object[] { target, parameter });
+            methodDescriptor.MethodInfo.Invoke(target, [target, parameter]);
             return true;
         }
 

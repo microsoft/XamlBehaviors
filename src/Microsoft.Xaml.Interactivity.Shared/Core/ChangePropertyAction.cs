@@ -143,7 +143,7 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
                     TypeConverterHelper.Convert(valueAsString, propertyType.FullName);
             }
 
-            propertyInfo.SetValue(targetObject, result, new object[0]);
+            propertyInfo.SetValue(targetObject, result, []);
         }
         catch (FormatException e)
         {

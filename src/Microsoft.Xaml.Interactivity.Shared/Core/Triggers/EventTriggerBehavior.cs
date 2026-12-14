@@ -160,8 +160,8 @@ public sealed class EventTriggerBehavior : Trigger
             this._isWindowsRuntimeEvent = EventTriggerBehavior.IsWindowsRuntimeEvent(info);
             if (this._isWindowsRuntimeEvent)
             {
-                this._addEventHandlerMethod = add => (EventRegistrationToken)info.AddMethod.Invoke(this._resolvedSource, new object[] { add });
-                this._removeEventHandlerMethod = token => info.RemoveMethod.Invoke(this._resolvedSource, new object[] { token });
+                this._addEventHandlerMethod = add => (EventRegistrationToken)info.AddMethod.Invoke(this._resolvedSource, [add]);
+                this._removeEventHandlerMethod = token => info.RemoveMethod.Invoke(this._resolvedSource, [token]);
 
                 WindowsRuntimeMarshal.AddEventHandler(this._addEventHandlerMethod, this._removeEventHandlerMethod, this._eventHandler);
             }
