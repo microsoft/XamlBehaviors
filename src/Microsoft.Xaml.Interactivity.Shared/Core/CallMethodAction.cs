@@ -123,7 +123,7 @@ public sealed class CallMethodAction : DependencyObject, IAction
 
     private MethodDescriptor FindBestMethod(object parameter)
     {
-        TypeInfo parameterTypeInfo = parameter == null ? null : parameter.GetType().GetTypeInfo();
+        TypeInfo parameterTypeInfo = parameter?.GetType().GetTypeInfo();
 
         if (parameterTypeInfo == null)
         {
@@ -226,7 +226,7 @@ public sealed class CallMethodAction : DependencyObject, IAction
     {
         CallMethodAction callMethodAction = (CallMethodAction)sender;
 
-        Type newType = args.NewValue != null ? args.NewValue.GetType() : null;
+        Type newType = args.NewValue?.GetType();
         callMethodAction.UpdateTargetType(newType);
     }
 

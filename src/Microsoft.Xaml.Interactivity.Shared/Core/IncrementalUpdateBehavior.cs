@@ -97,18 +97,12 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
     {
         IncrementalUpdater incrementalUpdater = this.FindUpdater();
 
-        if (incrementalUpdater != null)
-        {
-            incrementalUpdater.CachePhaseElement(this.AssociatedObject, this.Phase);
-        }
+        incrementalUpdater?.CachePhaseElement(this.AssociatedObject, this.Phase);
     }
 
     private void OnAssociatedObjectUnloaded(object sender, RoutedEventArgs e)
     {
-        if (this._updater != null)
-        {
-            this._updater.UncachePhaseElement(this.AssociatedObject, this.Phase);
-        }
+        this._updater?.UncachePhaseElement(this.AssociatedObject, this.Phase);
 
         this._updater = null;
     }
@@ -433,18 +427,12 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
         {
             this._associatedListViewBase = dependencyObject as ListViewBase;
 
-            if (this._associatedListViewBase != null)
-            {
-                this._associatedListViewBase.ContainerContentChanging += this.OnContainerContentChanging;
-            }
+            this._associatedListViewBase?.ContainerContentChanging += this.OnContainerContentChanging;
         }
 
         public void Detach()
         {
-            if (this._associatedListViewBase != null)
-            {
-                this._associatedListViewBase.ContainerContentChanging -= this.OnContainerContentChanging;
-            }
+            this._associatedListViewBase?.ContainerContentChanging -= this.OnContainerContentChanging;
             this._associatedListViewBase = null;
         }
     }

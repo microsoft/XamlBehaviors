@@ -147,9 +147,6 @@ public sealed class ControlStoryboardAction : DependencyObject, IAction
     private static void OnStoryboardChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         ControlStoryboardAction action = sender as ControlStoryboardAction;
-        if (action != null)
-        {
-            action._isPaused = false;
-        }
+        action?._isPaused = false;
     }
 }
