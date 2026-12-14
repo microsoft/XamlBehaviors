@@ -38,7 +38,7 @@ public abstract class Trigger : Behavior, ITrigger
             ActionCollection actionCollection = (ActionCollection)this.GetValue(Trigger.ActionsProperty);
             if (actionCollection == null)
             {
-                actionCollection = new ActionCollection();
+                actionCollection = [];
                 this.SetValue(Trigger.ActionsProperty, actionCollection);
             }
 

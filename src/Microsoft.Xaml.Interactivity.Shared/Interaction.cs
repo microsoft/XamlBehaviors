@@ -44,7 +44,7 @@ public static class Interaction
         if (behaviorCollection == null)
         {
             // The Loaded and Unloaded handlers are registered when the property changes
-            behaviorCollection = new BehaviorCollection();
+            behaviorCollection = [];
             obj.SetValue(BehaviorsProperty, behaviorCollection);
         }
 
@@ -74,7 +74,7 @@ public static class Interaction
     /// <returns>Returns the results of the actions.</returns>
     public static IEnumerable<object> ExecuteActions(object sender, ActionCollection actions, object parameter)
     {
-        List<object> results = new List<object>();
+        List<object> results = [];
 
         if (actions == null || global::Windows.ApplicationModel.DesignMode.DesignModeEnabled)
         {

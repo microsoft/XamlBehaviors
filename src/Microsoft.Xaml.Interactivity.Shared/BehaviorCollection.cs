@@ -29,7 +29,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     // with the old collection so that we can call Detach on all removed items. This mirror is
     // always updated before any behavior hook runs, as a hook can modify the collection. An item
     // that was rejected (and so is never attached) is a null entry, to keep the indices aligned.
-    private readonly List<DependencyObject> _oldCollection = new List<DependencyObject>();
+    private readonly List<DependencyObject> _oldCollection = [];
 
     // Set while detaching, so that a behavior added by a hook isn't attached to an object the collection is leaving,
     // and so that a hook detaching the collection again is ignored
@@ -348,7 +348,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     /// </remarks>
     private List<DependencyObject> RentSnapshot()
     {
-        List<DependencyObject> snapshot = s_snapshotCache ?? new List<DependencyObject>();
+        List<DependencyObject> snapshot = s_snapshotCache ?? [];
 
         s_snapshotCache = null;
         snapshot.AddRange(this._oldCollection);

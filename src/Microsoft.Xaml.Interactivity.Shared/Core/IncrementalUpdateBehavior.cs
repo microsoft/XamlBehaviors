@@ -172,7 +172,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
     private class IncrementalUpdater
     {
         private ListViewBase _associatedListViewBase = null;
-        private Dictionary<UIElement, ElementCacheRecord> _elementCache = new Dictionary<UIElement, ElementCacheRecord>();
+        private Dictionary<UIElement, ElementCacheRecord> _elementCache = [];
 
         private class PhasedElementRecord
         {
@@ -233,8 +233,8 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 
         private class ElementCacheRecord
         {
-            private List<int> _phases = new List<int>();
-            private List<List<PhasedElementRecord>> _elementsByPhase = new List<List<PhasedElementRecord>>();
+            private List<int> _phases = [];
+            private List<List<PhasedElementRecord>> _elementsByPhase = [];
 
             public List<int> Phases => this._phases;
 
@@ -369,7 +369,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
                     // not found - insert
                     phaseIndex = ~phaseIndex;
                     elementCacheRecord.Phases.Insert(phaseIndex, phase);
-                    elementCacheRecord.ElementsByPhase.Insert(phaseIndex, new List<PhasedElementRecord>());
+                    elementCacheRecord.ElementsByPhase.Insert(phaseIndex, []);
                 }
 
                 List<PhasedElementRecord> phasedElementRecords = elementCacheRecord.ElementsByPhase[phaseIndex];

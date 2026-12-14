@@ -62,7 +62,7 @@ internal static class DataBindingHelper
 #endif
         Type type)
     {
-        List<DependencyProperty> propertyList = new List<DependencyProperty>();
+        List<DependencyProperty> propertyList = [];
 
         while (type != null && type != typeof(DependencyObject))
         {
