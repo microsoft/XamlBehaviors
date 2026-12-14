@@ -116,7 +116,7 @@ public sealed class PlaySoundAction : DependencyObject, IAction
             _popup.XamlRoot = element.XamlRoot;
         }
 
-        MediaPlayerElement mediaElement = new MediaPlayerElement();
+        MediaPlayerElement mediaElement = new();
         _popup.Child = mediaElement;
 
         // It is legal (although not advisable) to provide a video file. By setting visibility to collapsed, only the sound track should play.

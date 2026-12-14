@@ -24,7 +24,7 @@ namespace Microsoft.Xaml.Interactivity;
 
 internal static class DataBindingHelper
 {
-    private static readonly ConcurrentDictionary<Type, List<DependencyProperty>> DependenciesPropertyCache = new ConcurrentDictionary<Type, List<DependencyProperty>>();
+    private static readonly ConcurrentDictionary<Type, List<DependencyProperty>> DependenciesPropertyCache = new();
 
     /// <summary>
     /// Ensures that all binding expression on actions are up to date.

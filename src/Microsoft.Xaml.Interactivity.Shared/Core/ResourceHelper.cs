@@ -8,7 +8,7 @@ using Windows.ApplicationModel.Resources;
 internal static class ResourceHelper
 {
 #if NET8_0_OR_GREATER && !MODERN_WINDOWS_UWP
-    private static ResourceLoader strings = new ResourceLoader(ResourceLoader.GetDefaultResourceFilePath(), "Microsoft.Xaml.Interactivity/Strings");
+    private static ResourceLoader strings = new(ResourceLoader.GetDefaultResourceFilePath(), "Microsoft.Xaml.Interactivity/Strings");
 #endif
 
     public static string GetString(string resourceName)
