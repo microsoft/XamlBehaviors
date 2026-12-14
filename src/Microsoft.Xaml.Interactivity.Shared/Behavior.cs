@@ -45,10 +45,7 @@ public abstract class Behavior : DependencyObject, IBehavior
         }
 
         Debug.Assert(associatedObject != null, "Cannot attach the behavior to a null object.");
-
-        if (associatedObject == null) throw new ArgumentNullException(nameof(associatedObject));
-
-        AssociatedObject = associatedObject;
+        AssociatedObject = associatedObject ?? throw new ArgumentNullException(nameof(associatedObject));
         OnAttached();
     }
 
