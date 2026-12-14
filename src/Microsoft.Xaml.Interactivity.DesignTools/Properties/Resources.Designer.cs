@@ -437,5 +437,203 @@ namespace Microsoft.Xaml.Interactivity.Design.Properties {
                 return ResourceManager.GetString("Description_PlaySoundAction_Volume", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gets or sets the collection of actions associated with the trigger..
+        /// </summary>
+        internal static string Description_EventTrigger_Actions {
+            get {
+                return ResourceManager.GetString("Description_EventTrigger_Actions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the Checked event of the ToggleButton it is attached to is raised..
+        /// </summary>
+        internal static string Description_CheckedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_CheckedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the Click event of the button it is attached to is raised..
+        /// </summary>
+        internal static string Description_ClickTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_ClickTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the GotFocus event of the element it is attached to is raised..
+        /// </summary>
+        internal static string Description_GotFocusTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_GotFocusTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the ImageFailed event of the Image it is attached to is raised..
+        /// </summary>
+        internal static string Description_ImageFailedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_ImageFailedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the ImageOpened event of the Image it is attached to is raised..
+        /// </summary>
+        internal static string Description_ImageOpenedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_ImageOpenedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the Invoked event of the KeyboardAccelerator it is attached to is raised..
+        /// </summary>
+        internal static string Description_KeyboardAcceleratorInvokedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_KeyboardAcceleratorInvokedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the element it is attached to is loaded, including when it is loaded again..
+        /// </summary>
+        internal static string Description_LoadedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_LoadedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the LostFocus event of the element it is attached to is raised..
+        /// </summary>
+        internal static string Description_LostFocusTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_LostFocusTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the ManipulationCompleted event of the element it is attached to is raised..
+        /// </summary>
+        internal static string Description_ManipulationCompletedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_ManipulationCompletedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the ManipulationStarted event of the element it is attached to is raised..
+        /// </summary>
+        internal static string Description_ManipulationStartedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_ManipulationStartedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the PointerCanceled event of the element it is attached to is raised..
+        /// </summary>
+        internal static string Description_PointerCanceledTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_PointerCanceledTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the PointerCaptureLost event of the element it is attached to is raised..
+        /// </summary>
+        internal static string Description_PointerCaptureLostTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_PointerCaptureLostTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the PointerEntered event of the element it is attached to is raised..
+        /// </summary>
+        internal static string Description_PointerEnteredTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_PointerEnteredTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the PointerExited event of the element it is attached to is raised..
+        /// </summary>
+        internal static string Description_PointerExitedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_PointerExitedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the PointerMoved event of the element it is attached to is raised..
+        /// </summary>
+        internal static string Description_PointerMovedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_PointerMovedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the PointerPressed event of the element it is attached to is raised..
+        /// </summary>
+        internal static string Description_PointerPressedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_PointerPressedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the SelectionChanged event of the control it is attached to is raised..
+        /// </summary>
+        internal static string Description_SelectionChangedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_SelectionChangedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the SizeChanged event of the element it is attached to is raised..
+        /// </summary>
+        internal static string Description_SizeChangedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_SizeChangedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the Tapped event of the element it is attached to is raised..
+        /// </summary>
+        internal static string Description_TappedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_TappedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the Unchecked event of the ToggleButton it is attached to is raised..
+        /// </summary>
+        internal static string Description_UncheckedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_UncheckedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the element it is attached to is unloaded..
+        /// </summary>
+        internal static string Description_UnloadedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_UnloadedTriggerBehavior", resourceCulture);
+            }
+        }
     }
 }

@@ -33,18 +33,20 @@ XAML Behaviors is an easy-to-use means of adding common and reusable interactivi
 For an example of using Behaviors in an application, here is a snippet of XAML:
 
 ```xml
-<Button xmlns:Interactivity="using:Microsoft.Xaml.Interactivity">
+<Button
+    xmlns:Interactivity="using:Microsoft.Xaml.Interactivity"
+    xmlns:ui="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
     <Interactivity:Interaction.Behaviors>
-        <Interactivity:EventTriggerBehavior EventName="Click">
-            <Interactivity:ChangePropertyAction PropertyName="Background">
-                <Interactivity:ChangePropertyAction.Value>
-                    <SolidColorBrush Color="Red"/>
-                </Interactivity:ChangePropertyAction.Value>
-            </Interactivity:ChangePropertyAction>
-        </Interactivity:EventTriggerBehavior>
+        <Interactivity:ClickTriggerBehavior>
+            <Interactivity:ChangeDependencyPropertyAction DependencyProperty="{x:Bind ui:Control.BackgroundProperty}">
+                <SolidColorBrush Color="Red"/>
+            </Interactivity:ChangeDependencyPropertyAction>
+        </Interactivity:ClickTriggerBehavior>
     </Interactivity:Interaction.Behaviors>
 </Button>
 ```
+
+There is a trigger for each of the most common events (`Loaded`, `Unloaded`, `Tapped`, `Click`, `Checked`, `SelectionChanged`, ...). To support another event, derive from `EventTrigger<TSource>`. The `x:Bind` to the dependency property needs the XAML to be in a page or a user control.
 
 ### Using Behaviors SDK
 

@@ -23,7 +23,7 @@ namespace Microsoft.Xaml.Interactivity;
 /// A behavior that listens for a specified event on its source and executes its actions when that event is fired.
 /// </summary>
 #if NET8_0_OR_GREATER
-[RequiresUnreferencedCode("This behavior is not trim-safe.")]
+[RequiresUnreferencedCode("This behavior is not trim-safe. Use one of the event-specific trigger behaviors (for example ClickTriggerBehavior or LoadedTriggerBehavior) instead, or derive from EventTrigger<TSource> to support an event that they don't cover.")]
 #endif
 public sealed class EventTriggerBehavior : Trigger
 {
