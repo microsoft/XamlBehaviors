@@ -224,7 +224,7 @@ public sealed class EventTriggerBehavior : Trigger
 
     private void OnEvent(object sender, object eventArgs)
     {
-        Interaction.ExecuteActions(this._resolvedSource, this.Actions, eventArgs);
+        _ = Interaction.ExecuteActions(this._resolvedSource, this.Actions, eventArgs);
     }
 
     private static void OnSourceObjectChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)

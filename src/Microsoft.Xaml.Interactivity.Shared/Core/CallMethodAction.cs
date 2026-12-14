@@ -109,12 +109,12 @@ public sealed class CallMethodAction : DependencyObject, IAction
         ParameterInfo[] parameters = methodDescriptor.Parameters;
         if (parameters.Length == 0)
         {
-            methodDescriptor.MethodInfo.Invoke(target, parameters: null);
+            _ = methodDescriptor.MethodInfo.Invoke(target, parameters: null);
             return true;
         }
         else if (parameters.Length == 2)
         {
-            methodDescriptor.MethodInfo.Invoke(target, [target, parameter]);
+            _ = methodDescriptor.MethodInfo.Invoke(target, [target, parameter]);
             return true;
         }
 

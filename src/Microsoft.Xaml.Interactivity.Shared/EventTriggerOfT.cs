@@ -99,6 +99,6 @@ public abstract class EventTrigger<TSource> : Trigger<TSource> where TSource : D
     /// </remarks>
     protected void OnEvent(object sender, object args)
     {
-        Interaction.ExecuteActions(sender, this.Actions, args);
+        _ = Interaction.ExecuteActions(sender, this.Actions, args);
     }
 }

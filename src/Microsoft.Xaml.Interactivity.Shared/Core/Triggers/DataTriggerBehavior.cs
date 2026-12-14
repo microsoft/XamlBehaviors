@@ -198,7 +198,7 @@ public sealed class DataTriggerBehavior : Trigger
         // Some value has changed--either the binding value, reference value, or the comparison condition. Re-evaluate the equation.
         if (DataTriggerBehavior.Compare(dataTriggerBehavior.Binding, dataTriggerBehavior.ComparisonCondition, dataTriggerBehavior.Value))
         {
-            Interaction.ExecuteActions(dataTriggerBehavior.AssociatedObject, dataTriggerBehavior.Actions, args);
+            _ = Interaction.ExecuteActions(dataTriggerBehavior.AssociatedObject, dataTriggerBehavior.Actions, args);
         }
     }
 }

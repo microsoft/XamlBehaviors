@@ -161,7 +161,7 @@ public sealed class PlaySoundAction : DependencyObject, IAction
         else
         {
             // In WinUI3 the Media events are called on a background thread, so ensure we're on the UI thread to modify our popup container.
-            _queue.TryEnqueue(DispatcherQueuePriority.Normal, closePopupImpl);
+            _ = _queue.TryEnqueue(DispatcherQueuePriority.Normal, closePopupImpl);
         }
     }
 }

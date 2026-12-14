@@ -44,7 +44,7 @@ public static class VisualStateUtilities
             throw new ArgumentNullException(nameof(stateName));
         }
 
-        control.ApplyTemplate();
+        _ = control.ApplyTemplate();
         return VisualStateManager.GoToState(control, stateName, useTransitions);
     }
 
