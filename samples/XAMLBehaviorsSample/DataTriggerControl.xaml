@@ -43,6 +43,7 @@
                         <TextBlock.Text>
                             DataTriggerBehavior performs an action when the data the behaviors is bound to meets a specified condition.
                             In this example, when the bound data of the slider's value reaches above 50, the behavior triggers an action to change the color of the rectangle.
+                            The behavior can also compare an enum with its member name, as the combo box and the ellipse show.
                         </TextBlock.Text>
                     </TextBlock>
                     <RichTextBlock
@@ -69,6 +70,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="5*" />
                     <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <Rectangle
                     x:Name="DataTriggerRectangle"
@@ -114,6 +116,37 @@
                         Grid.Row="1"
                         Width="150"
                         Margin="10,0,0,0" />
+                </StackPanel>
+                <StackPanel
+                    Grid.Row="2"
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="10">
+                    <ComboBox
+                        x:Name="stateSelector"
+                        Width="150" />
+                    <Ellipse
+                        x:Name="StateEllipse"
+                        Width="30"
+                        Height="30"
+                        Fill="{StaticResource RoyalBlueBrush}">
+                        <Interactivity:Interaction.Behaviors>
+                            <Interactivity:DataTriggerBehavior Binding="{Binding SelectedItem, ElementName=stateSelector}" Value="Idle">
+                                <Interactivity:ChangePropertyAction
+                                    PropertyName="Fill"
+                                    TargetObject="{Binding ElementName=StateEllipse}"
+                                    Value="{StaticResource RoyalBlueBrush}" />
+                            </Interactivity:DataTriggerBehavior>
+                            <Interactivity:DataTriggerBehavior Binding="{Binding SelectedItem, ElementName=stateSelector}" Value="Busy">
+                                <Interactivity:ChangePropertyAction
+                                    PropertyName="Fill"
+                                    TargetObject="{Binding ElementName=StateEllipse}"
+                                    Value="{StaticResource PaleYellowBrush}" />
+                            </Interactivity:DataTriggerBehavior>
+                        </Interactivity:Interaction.Behaviors>
+                    </Ellipse>
                 </StackPanel>
             </Grid>
 
