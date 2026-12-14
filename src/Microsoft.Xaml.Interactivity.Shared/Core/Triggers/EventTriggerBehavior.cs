@@ -77,7 +77,7 @@ public sealed class EventTriggerBehavior : Trigger
     /// </summary>
     public object SourceObject
     {
-        get => (object)this.GetValue(EventTriggerBehavior.SourceObjectProperty);
+        get => this.GetValue(EventTriggerBehavior.SourceObjectProperty);
 
         set => this.SetValue(EventTriggerBehavior.SourceObjectProperty, value);
     }

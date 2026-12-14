@@ -77,7 +77,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     /// </summary>
     public object Parameter
     {
-        get => (object)this.GetValue(NavigateToPageAction.ParameterProperty);
+        get => this.GetValue(NavigateToPageAction.ParameterProperty);
         set => this.SetValue(NavigateToPageAction.ParameterProperty, value);
     }
 

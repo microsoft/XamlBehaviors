@@ -83,7 +83,7 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     /// </summary>
     public object TargetObject
     {
-        get => (object)this.GetValue(ChangePropertyAction.TargetObjectProperty);
+        get => this.GetValue(ChangePropertyAction.TargetObjectProperty);
         set => this.SetValue(ChangePropertyAction.TargetObjectProperty, value);
     }
 

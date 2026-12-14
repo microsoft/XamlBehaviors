@@ -34,7 +34,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
         "Phase",
         typeof(int),
         typeof(IncrementalUpdateBehavior),
-        new PropertyMetadata((int)1, new PropertyChangedCallback(IncrementalUpdateBehavior.OnPhaseChanged)));
+        new PropertyMetadata(1, new PropertyChangedCallback(IncrementalUpdateBehavior.OnPhaseChanged)));
 
     /// <summary>
     /// Identifies the <seealso cref="IncrementalUpdater"/> dependency property.

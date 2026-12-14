@@ -54,7 +54,7 @@ public sealed class DataTriggerBehavior : Trigger
     /// </summary>
     public object Binding
     {
-        get => (object)this.GetValue(DataTriggerBehavior.BindingProperty);
+        get => this.GetValue(DataTriggerBehavior.BindingProperty);
         set => this.SetValue(DataTriggerBehavior.BindingProperty, value);
     }
 
@@ -73,7 +73,7 @@ public sealed class DataTriggerBehavior : Trigger
     [SuppressMessage("Microsoft.Naming", "CA1721:PropertyNamesShouldNotMatchGetMethods")]
     public object Value
     {
-        get => (object)this.GetValue(DataTriggerBehavior.ValueProperty);
+        get => this.GetValue(DataTriggerBehavior.ValueProperty);
         set => this.SetValue(DataTriggerBehavior.ValueProperty, value);
     }
 
