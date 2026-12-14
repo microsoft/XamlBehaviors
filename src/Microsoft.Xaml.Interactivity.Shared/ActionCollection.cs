@@ -45,7 +45,7 @@ public sealed partial class ActionCollection : DependencyObjectCollection
 
     private static void VerifyType(DependencyObject item)
     {
-        if (!(item is IAction))
+        if (item is not IAction)
         {
             throw new InvalidOperationException(ResourceHelper.GetString("NonActionAddedToActionCollectionExceptionMessage"));
         }

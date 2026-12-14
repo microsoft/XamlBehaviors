@@ -149,7 +149,7 @@ public static class VisualStateUtilities
         else if (element.Parent == null)
         {
             // Stop if parent's parent is null AND parent isn't the template root of a ControlTemplate or DataTemplate.
-            if (VisualTreeHelper.GetParent(element) is not FrameworkElement templatedParent || (!(templatedParent is Control) && !(templatedParent is ContentPresenter)))
+            if (VisualTreeHelper.GetParent(element) is not FrameworkElement templatedParent || (templatedParent is not Control && templatedParent is not ContentPresenter))
             {
                 return false;
             }

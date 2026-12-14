@@ -403,7 +403,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     /// <returns>The exception to throw if the item is not valid, or <see langword="null"/> otherwise.</returns>
     private static InvalidOperationException GetValidationException(DependencyObject item, List<DependencyObject> existingItems)
     {
-        if (!(item is IBehavior))
+        if (item is not IBehavior)
         {
             return new InvalidOperationException(ResourceHelper.GetString("NonBehaviorAddedToBehaviorCollectionExceptionMessage"));
         }
