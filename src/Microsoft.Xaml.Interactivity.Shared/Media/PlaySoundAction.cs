@@ -99,8 +99,7 @@ public sealed class PlaySoundAction : DependencyObject, IAction
             return false;
         }
 
-        Uri sourceUri;
-        if (!Uri.TryCreate(this.Source, UriKind.Absolute, out sourceUri))
+        if (!Uri.TryCreate(this.Source, UriKind.Absolute, out Uri sourceUri))
         {
             // Impose ms-appx:// scheme if user has specified a relative URI
             string absoluteSource = string.Format(CultureInfo.InvariantCulture, MsAppXSchemeFormatString, this.Source);

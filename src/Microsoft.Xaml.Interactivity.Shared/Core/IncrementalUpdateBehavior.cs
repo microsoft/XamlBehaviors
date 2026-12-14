@@ -248,8 +248,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
         {
             UIElement contentTemplateRoot = e.ItemContainer.ContentTemplateRoot;
 
-            ElementCacheRecord elementCacheRecord;
-            if (this._elementCache.TryGetValue(contentTemplateRoot, out elementCacheRecord))
+            if (this._elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
             {
                 if (!e.InRecycleQueue)
                 {
@@ -289,8 +288,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
         {
             UIElement contentTemplateRoot = e.ItemContainer.ContentTemplateRoot;
 
-            ElementCacheRecord elementCacheRecord;
-            if (this._elementCache.TryGetValue(contentTemplateRoot, out elementCacheRecord))
+            if (this._elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
             {
                 int phaseIndex = elementCacheRecord.Phases.BinarySearch((int)e.Phase);
 
@@ -354,8 +352,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
             if (contentTemplateRoot != null)
             {
                 // get the cache for this element
-                ElementCacheRecord elementCacheRecord;
-                if (!this._elementCache.TryGetValue(contentTemplateRoot, out elementCacheRecord))
+                if (!this._elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
                 {
                     elementCacheRecord = new ElementCacheRecord();
                     this._elementCache.Add(contentTemplateRoot, elementCacheRecord);
@@ -399,8 +396,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
             if (contentTemplateRoot != null)
             {
                 // get the cache for this element
-                ElementCacheRecord elementCacheRecord;
-                if (this._elementCache.TryGetValue(contentTemplateRoot, out elementCacheRecord))
+                if (this._elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
                 {
                     // get the cache for this phase
                     int phaseIndex = elementCacheRecord.Phases.BinarySearch(phase);
