@@ -54,7 +54,6 @@
     <Compile Include="$(MSBuildThisFileDirectory)CustomPropertyValueEditorAttribute.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)DefaultEventAttribute.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)EventTriggerOfT.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)GlobalSuppressions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)IAction.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)IBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Interaction.cs" />
