@@ -173,28 +173,16 @@ public sealed class DataTriggerBehavior : Trigger
         }
 
         int comparison = leftOperand.CompareTo((IComparable)convertedOperand);
-        switch (operatorType)
+        return operatorType switch
         {
-            case ComparisonConditionType.Equal:
-                return comparison == 0;
-
-            case ComparisonConditionType.NotEqual:
-                return comparison != 0;
-
-            case ComparisonConditionType.LessThan:
-                return comparison < 0;
-
-            case ComparisonConditionType.LessThanOrEqual:
-                return comparison <= 0;
-
-            case ComparisonConditionType.GreaterThan:
-                return comparison > 0;
-
-            case ComparisonConditionType.GreaterThanOrEqual:
-                return comparison >= 0;
-        }
-
-        return false;
+            ComparisonConditionType.Equal => comparison == 0,
+            ComparisonConditionType.NotEqual => comparison != 0,
+            ComparisonConditionType.LessThan => comparison < 0,
+            ComparisonConditionType.LessThanOrEqual => comparison <= 0,
+            ComparisonConditionType.GreaterThan => comparison > 0,
+            ComparisonConditionType.GreaterThanOrEqual => comparison >= 0,
+            _ => false,
+        };
     }
 
     private static void OnValueChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
