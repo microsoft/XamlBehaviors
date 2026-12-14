@@ -48,6 +48,19 @@ For an example of using Behaviors in an application, here is a snippet of XAML:
 
 There is a trigger for each of the most common events (`Loaded`, `Unloaded`, `Tapped`, `Click`, `Checked`, `SelectionChanged`, ...). To support another event, derive from `EventTrigger<TSource>`. The `x:Bind` to the dependency property needs the XAML to be in a page or a user control.
 
+Event triggers pass the event arguments to their actions. The triggers for events that carry an item (`ItemClickTriggerBehavior`, `SuggestionChosenTriggerBehavior` and, in WinUI, `ItemInvokedTriggerBehavior`) can pass just that item instead, when their `UseClickedItem`, `UseSelectedItem` or `UseInvokedItem` property is set, so an `InvokeCommandAction` gives it to its command without a converter:
+
+```xml
+<ListView IsItemClickEnabled="True"
+          xmlns:Interactivity="using:Microsoft.Xaml.Interactivity">
+    <Interactivity:Interaction.Behaviors>
+        <Interactivity:ItemClickTriggerBehavior UseClickedItem="True">
+            <Interactivity:InvokeCommandAction Command="{x:Bind ViewModel.OpenItemCommand}"/>
+        </Interactivity:ItemClickTriggerBehavior>
+    </Interactivity:Interaction.Behaviors>
+</ListView>
+```
+
 ### Using Behaviors SDK
 
 The [documentation](https://github.com/Microsoft/XamlBehaviors/wiki) explains how to install Visual Studio, add the XAML Behaviors NuGet package to your project, and get started using the API.

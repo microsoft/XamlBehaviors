@@ -2,6 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information. 
 
 using System;
+using System.Collections.ObjectModel;
 using System.Reflection;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -17,6 +18,7 @@ using Microsoft.UI.Xaml.Automation.Provider;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 #else
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Automation.Peers;
@@ -24,6 +26,7 @@ using Windows.UI.Xaml.Automation.Provider;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Controls.Primitives;
 using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Media;
 #endif
 
 namespace ManagedUnitTests;
@@ -85,6 +88,253 @@ public class EventTriggerBehaviorsTest
         Assert.AreEqual(1, action.ExecuteCount);
         Assert.AreSame(list, action.Sender);
         Assert.IsNotNull(action.Parameter);
+    }
+
+    [TestMethod]
+    public Task ItemClick_ItemClicked_PassesTheEventArgsToTheActionsAndTheCommand()
+    {
+        return ItemClickTest(useClickedItem: false);
+    }
+
+    [TestMethod]
+    public Task ItemClick_UseClickedItem_PassesTheClickedItemToTheActionsAndTheCommand()
+    {
+        return ItemClickTest(useClickedItem: true);
+    }
+
+    private static Task ItemClickTest(bool useClickedItem)
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            ListView list = new ListView { IsItemClickEnabled = true };
+            list.Items.Add("first");
+            list.Items.Add("second");
+
+            StubAction action = new StubAction();
+            StubCommand command = new StubCommand();
+            ItemClickTriggerBehavior trigger = new ItemClickTriggerBehavior { UseClickedItem = useClickedItem };
+            trigger.Actions.Add(action);
+            trigger.Actions.Add(new InvokeCommandAction { Command = command });
+            Interaction.GetBehaviors(list).Add(trigger);
+
+            Popup popup = TestUtilities.CreatePopup(list);
+
+            try
+            {
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => GetContainer(list, 1) != null, "The items should be realized.");
+
+                IInvokeProvider provider = (IInvokeProvider)FrameworkElementAutomationPeer.CreatePeerForElement(GetContainer(list, 1)).GetPattern(PatternInterface.Invoke);
+
+                provider.Invoke();
+
+                await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The actions should be executed when an item is clicked.");
+
+                Assert.AreEqual(1, action.ExecuteCount);
+                Assert.AreSame(list, action.Sender);
+                Assert.AreEqual(1, command.ExecutionCount);
+
+                if (useClickedItem)
+                {
+                    Assert.AreEqual("second", action.Parameter, "The parameter should be the clicked item.");
+                    Assert.AreEqual("second", command.LastParameter, "The command should receive the clicked item.");
+                }
+                else
+                {
+                    Assert.AreEqual("second", GetClickedItem(action.Parameter), "The parameter should be the event arguments.");
+                    Assert.AreSame(action.Parameter, command.LastParameter, "The command should receive the event arguments.");
+                }
+            }
+            finally
+            {
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(ItemClickEventArgs))]
+#endif
+    private static object GetClickedItem(object args)
+    {
+        return ((ItemClickEventArgs)args).ClickedItem;
+    }
+
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
+#endif
+    private static UIElement GetContainer(ListViewBase list, int index)
+    {
+        return (UIElement)list.ContainerFromIndex(index);
+    }
+
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(ListView))]
+#endif
+    private static ListView FindSuggestionsList(AutoSuggestBox box)
+    {
+        return (ListView)FindByName(box, "SuggestionsList");
+    }
+
+    // Finds an element in the template of a control, including the content of its popups (the visual tree doesn't go through those)
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(Popup))]
+#endif
+    private static DependencyObject FindByName(DependencyObject root, string name)
+    {
+        if (root is FrameworkElement element && element.Name == name)
+        {
+            return root;
+        }
+
+        if (root is Popup popup && popup.Child != null)
+        {
+            DependencyObject fromPopup = FindByName(popup.Child, name);
+
+            if (fromPopup != null)
+            {
+                return fromPopup;
+            }
+        }
+
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            DependencyObject found = FindByName(VisualTreeHelper.GetChild(root, i), name);
+
+            if (found != null)
+            {
+                return found;
+            }
+        }
+
+        return null;
+    }
+
+    [TestMethod]
+    public Task SuggestionChosen_SuggestionChosen_PassesTheEventArgsToTheActionsAndTheCommand()
+    {
+        return SuggestionChosenTest(useSelectedItem: false);
+    }
+
+    [TestMethod]
+    public Task SuggestionChosen_UseSelectedItem_PassesTheSelectedItemToTheActionsAndTheCommand()
+    {
+        return SuggestionChosenTest(useSelectedItem: true);
+    }
+
+    private static Task SuggestionChosenTest(bool useSelectedItem)
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            AutoSuggestBox box = new AutoSuggestBox();
+            box.ItemsSource = new ObservableCollection<string> { "first", "second" };
+
+            StubAction action = new StubAction();
+            StubCommand command = new StubCommand();
+            SuggestionChosenTriggerBehavior trigger = new SuggestionChosenTriggerBehavior { UseSelectedItem = useSelectedItem };
+            trigger.Actions.Add(action);
+            trigger.Actions.Add(new InvokeCommandAction { Command = command });
+            Interaction.GetBehaviors(box).Add(trigger);
+
+            Popup popup = TestUtilities.CreatePopup(box);
+
+            try
+            {
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => FindSuggestionsList(box) != null, "The suggestions list should be created.");
+
+                box.IsSuggestionListOpen = true;
+
+                ListView list = FindSuggestionsList(box);
+
+                await TestUtilities.WaitUntilAsync(() => GetContainer(list, 1) != null, "The suggestions should be realized.");
+
+                IInvokeProvider provider = (IInvokeProvider)FrameworkElementAutomationPeer.CreatePeerForElement(GetContainer(list, 1)).GetPattern(PatternInterface.Invoke);
+
+                provider.Invoke();
+
+                await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The actions should be executed when a suggestion is chosen.");
+
+                Assert.AreEqual(1, action.ExecuteCount);
+                Assert.AreSame(box, action.Sender);
+                Assert.AreEqual(1, command.ExecutionCount);
+
+                if (useSelectedItem)
+                {
+                    Assert.AreEqual("second", action.Parameter, "The parameter should be the selected item.");
+                    Assert.AreEqual("second", command.LastParameter, "The command should receive the selected item.");
+                }
+                else
+                {
+                    Assert.AreEqual("second", GetSelectedItem(action.Parameter), "The parameter should be the event arguments.");
+                    Assert.AreSame(action.Parameter, command.LastParameter, "The command should receive the event arguments.");
+                }
+            }
+            finally
+            {
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(AutoSuggestBoxSuggestionChosenEventArgs))]
+#endif
+    private static object GetSelectedItem(object args)
+    {
+        return ((AutoSuggestBoxSuggestionChosenEventArgs)args).SelectedItem;
+    }
+
+    [TestMethod]
+    public Task QuerySubmitted_QuerySubmitted_PassesTheEventArgsToTheActions()
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            AutoSuggestBox box = new AutoSuggestBox { Text = "query", QueryIcon = new SymbolIcon(Symbol.Find) };
+            StubAction action = new StubAction();
+            QuerySubmittedTriggerBehavior trigger = new QuerySubmittedTriggerBehavior();
+            trigger.Actions.Add(action);
+            Interaction.GetBehaviors(box).Add(trigger);
+
+            Popup popup = TestUtilities.CreatePopup(box);
+
+            try
+            {
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => FindByName(box, "QueryButton") != null, "The query button should be created.");
+
+                IInvokeProvider provider = (IInvokeProvider)FrameworkElementAutomationPeer.CreatePeerForElement(GetQueryButton(box)).GetPattern(PatternInterface.Invoke);
+
+                provider.Invoke();
+
+                await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The actions should be executed when the query is submitted.");
+
+                Assert.AreEqual(1, action.ExecuteCount);
+                Assert.AreSame(box, action.Sender);
+                Assert.AreEqual("query", GetQueryText(action.Parameter), "The parameter should be the event arguments.");
+            }
+            finally
+            {
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
+#endif
+    private static UIElement GetQueryButton(AutoSuggestBox box)
+    {
+        return (UIElement)FindByName(box, "QueryButton");
+    }
+
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(AutoSuggestBoxQuerySubmittedEventArgs))]
+#endif
+    private static string GetQueryText(object args)
+    {
+        return ((AutoSuggestBoxQuerySubmittedEventArgs)args).QueryText;
     }
 
     [TestMethod]
@@ -490,6 +740,113 @@ public class EventTriggerBehaviorsTest
         });
     }
 
+#if WinUI
+    [TestMethod]
+    public Task ItemInvoked_ItemInvoked_PassesTheEventArgsToTheActionsAndTheCommand()
+    {
+        return ItemInvokedTest(useInvokedItem: false);
+    }
+
+    [TestMethod]
+    public Task ItemInvoked_UseInvokedItem_PassesTheInvokedItemToTheActionsAndTheCommand()
+    {
+        return ItemInvokedTest(useInvokedItem: true);
+    }
+
+    private static Task ItemInvokedTest(bool useInvokedItem)
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            ItemsView view = new ItemsView { IsItemInvokedEnabled = true, ItemsSource = new ObservableCollection<string> { "first", "second" } };
+            StubAction action = new StubAction();
+            StubCommand command = new StubCommand();
+            ItemInvokedTriggerBehavior trigger = new ItemInvokedTriggerBehavior { UseInvokedItem = useInvokedItem };
+            trigger.Actions.Add(action);
+            trigger.Actions.Add(new InvokeCommandAction { Command = command });
+            Interaction.GetBehaviors(view).Add(trigger);
+
+            Popup popup = TestUtilities.CreatePopup(view);
+
+            try
+            {
+                popup.IsOpen = true;
+                await TestUtilities.WaitUntilAsync(() => FindContainer(view, "second") != null, "The items should be realized.");
+
+                IInvokeProvider provider = (IInvokeProvider)FrameworkElementAutomationPeer.CreatePeerForElement(FindContainer(view, "second")).GetPattern(PatternInterface.Invoke);
+
+                provider.Invoke();
+
+                await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The actions should be executed when an item is invoked.");
+
+                Assert.AreEqual(1, action.ExecuteCount);
+                Assert.AreSame(view, action.Sender);
+                Assert.AreEqual(1, command.ExecutionCount);
+
+                if (useInvokedItem)
+                {
+                    Assert.AreEqual("second", action.Parameter, "The parameter should be the invoked item.");
+                    Assert.AreEqual("second", command.LastParameter, "The command should receive the invoked item.");
+                }
+                else
+                {
+                    Assert.AreEqual("second", GetInvokedItem(action.Parameter), "The parameter should be the event arguments.");
+                    Assert.AreSame(action.Parameter, command.LastParameter, "The command should receive the event arguments.");
+                }
+            }
+            finally
+            {
+                popup.IsOpen = false;
+            }
+        });
+    }
+
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(ItemsViewItemInvokedEventArgs))]
+#endif
+    private static object GetInvokedItem(object args)
+    {
+        return ((ItemsViewItemInvokedEventArgs)args).InvokedItem;
+    }
+
+    // Returns the container of an item. ItemsRepeater sets the data context of each container to its item, which doesn't depend on the order they are in
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(ItemContainer))]
+#endif
+    private static UIElement FindContainer(DependencyObject root, object item)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            DependencyObject child = VisualTreeHelper.GetChild(root, i);
+
+            if (child is ItemContainer container && object.Equals(container.DataContext, item))
+            {
+                return container;
+            }
+
+            UIElement nested = FindContainer(child, item);
+
+            if (nested != null)
+            {
+                return nested;
+            }
+        }
+
+        return null;
+    }
+
+    [UITestMethod]
+#if NET8_0_OR_GREATER
+    [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
+#endif
+    public void Markup_ItemInvokedTrigger_IsCreatedAndAttachedToItsHost()
+    {
+        ItemsViewTriggerMarkupPage page = new ItemsViewTriggerMarkupPage();
+
+        AssertAttached<ItemInvokedTriggerBehavior>((DependencyObject)page.FindName("ItemsViewHost"));
+        Assert.IsTrue(GetTrigger<ItemInvokedTriggerBehavior>((DependencyObject)page.FindName("ItemsViewHost")).UseInvokedItem, "The property should be set from markup.");
+    }
+#endif
+
     [UITestMethod]
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
@@ -523,6 +880,11 @@ public class EventTriggerBehaviorsTest
         AssertAttached<UncheckedTriggerBehavior>(toggleButtonHost);
 
         AssertAttached<SelectionChangedTriggerBehavior>((DependencyObject)page.FindName("SelectorHost"));
+        AssertAttached<ItemClickTriggerBehavior>((DependencyObject)page.FindName("ListViewHost"));
+        Assert.IsTrue(GetTrigger<ItemClickTriggerBehavior>((DependencyObject)page.FindName("ListViewHost")).UseClickedItem, "The property should be set from markup.");
+        AssertAttached<SuggestionChosenTriggerBehavior>((DependencyObject)page.FindName("AutoSuggestBoxHost"));
+        Assert.IsTrue(GetTrigger<SuggestionChosenTriggerBehavior>((DependencyObject)page.FindName("AutoSuggestBoxHost")).UseSelectedItem, "The property should be set from markup.");
+        AssertAttached<QuerySubmittedTriggerBehavior>((DependencyObject)page.FindName("AutoSuggestBoxHost"));
 
         DependencyObject imageHost = (DependencyObject)page.FindName("ImageHost");
         AssertAttached<ImageOpenedTriggerBehavior>(imageHost);
@@ -553,6 +915,12 @@ public class EventTriggerBehaviorsTest
         AssertTrigger<CheckedTriggerBehavior, ToggleButton>();
         AssertTrigger<UncheckedTriggerBehavior, ToggleButton>();
         AssertTrigger<SelectionChangedTriggerBehavior, Selector>();
+        AssertTrigger<ItemClickTriggerBehavior, ListViewBase>();
+        AssertTrigger<SuggestionChosenTriggerBehavior, AutoSuggestBox>();
+        AssertTrigger<QuerySubmittedTriggerBehavior, AutoSuggestBox>();
+#if WinUI
+        AssertTrigger<ItemInvokedTriggerBehavior, ItemsView>();
+#endif
         AssertTrigger<ImageOpenedTriggerBehavior, Image>();
         AssertTrigger<ImageFailedTriggerBehavior, Image>();
         AssertTrigger<KeyboardAcceleratorInvokedTriggerBehavior, KeyboardAccelerator>();
@@ -621,6 +989,19 @@ public class EventTriggerBehaviorsTest
         trigger.Actions.Add(action);
 
         return trigger;
+    }
+
+    private static TTrigger GetTrigger<TTrigger>(DependencyObject host) where TTrigger : Trigger
+    {
+        foreach (DependencyObject behavior in Interaction.GetBehaviors(host))
+        {
+            if (behavior is TTrigger trigger)
+            {
+                return trigger;
+            }
+        }
+
+        throw new AssertFailedException(typeof(TTrigger).Name + " should be declared.");
     }
 
     private static void AssertAttached<TTrigger>(DependencyObject host) where TTrigger : Trigger

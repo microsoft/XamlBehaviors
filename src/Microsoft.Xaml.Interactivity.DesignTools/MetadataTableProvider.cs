@@ -56,6 +56,10 @@ partial class MetadataTableProvider : IProvideAttributeTable
             AddEventTriggerAttributes(Targets.GotFocusTriggerBehavior, Resources.Description_GotFocusTriggerBehavior);
             AddEventTriggerAttributes(Targets.ImageFailedTriggerBehavior, Resources.Description_ImageFailedTriggerBehavior);
             AddEventTriggerAttributes(Targets.ImageOpenedTriggerBehavior, Resources.Description_ImageOpenedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.ItemClickTriggerBehavior, Resources.Description_ItemClickTriggerBehavior);
+            AddAttributes(Targets.ItemClickTriggerBehavior, "UseClickedItem",
+                new DescriptionAttribute(Resources.Description_ItemClickTriggerBehavior_UseClickedItem),
+                new CategoryAttribute(Resources.Category_Common_Properties));
             AddEventTriggerAttributes(Targets.KeyboardAcceleratorInvokedTriggerBehavior, Resources.Description_KeyboardAcceleratorInvokedTriggerBehavior);
             AddEventTriggerAttributes(Targets.LoadedTriggerBehavior, Resources.Description_LoadedTriggerBehavior);
             AddEventTriggerAttributes(Targets.LostFocusTriggerBehavior, Resources.Description_LostFocusTriggerBehavior);
@@ -67,8 +71,13 @@ partial class MetadataTableProvider : IProvideAttributeTable
             AddEventTriggerAttributes(Targets.PointerExitedTriggerBehavior, Resources.Description_PointerExitedTriggerBehavior);
             AddEventTriggerAttributes(Targets.PointerMovedTriggerBehavior, Resources.Description_PointerMovedTriggerBehavior);
             AddEventTriggerAttributes(Targets.PointerPressedTriggerBehavior, Resources.Description_PointerPressedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.QuerySubmittedTriggerBehavior, Resources.Description_QuerySubmittedTriggerBehavior);
             AddEventTriggerAttributes(Targets.SelectionChangedTriggerBehavior, Resources.Description_SelectionChangedTriggerBehavior);
             AddEventTriggerAttributes(Targets.SizeChangedTriggerBehavior, Resources.Description_SizeChangedTriggerBehavior);
+            AddEventTriggerAttributes(Targets.SuggestionChosenTriggerBehavior, Resources.Description_SuggestionChosenTriggerBehavior);
+            AddAttributes(Targets.SuggestionChosenTriggerBehavior, "UseSelectedItem",
+                new DescriptionAttribute(Resources.Description_SuggestionChosenTriggerBehavior_UseSelectedItem),
+                new CategoryAttribute(Resources.Category_Common_Properties));
             AddEventTriggerAttributes(Targets.TappedTriggerBehavior, Resources.Description_TappedTriggerBehavior);
             AddEventTriggerAttributes(Targets.UncheckedTriggerBehavior, Resources.Description_UncheckedTriggerBehavior);
             AddEventTriggerAttributes(Targets.UnloadedTriggerBehavior, Resources.Description_UnloadedTriggerBehavior);

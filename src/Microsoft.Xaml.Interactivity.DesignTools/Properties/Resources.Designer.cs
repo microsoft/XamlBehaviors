@@ -493,6 +493,24 @@ namespace Microsoft.Xaml.Interactivity.Design.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the ItemClick event of the ListView or GridView it is attached to is raised..
+        /// </summary>
+        internal static string Description_ItemClickTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_ItemClickTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gets or sets whether the clicked item, instead of the event arguments, is passed to the actions..
+        /// </summary>
+        internal static string Description_ItemClickTriggerBehavior_UseClickedItem {
+            get {
+                return ResourceManager.GetString("Description_ItemClickTriggerBehavior_UseClickedItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to A trigger that executes its actions when the Invoked event of the KeyboardAccelerator it is attached to is raised..
         /// </summary>
         internal static string Description_KeyboardAcceleratorInvokedTriggerBehavior {
@@ -592,6 +610,15 @@ namespace Microsoft.Xaml.Interactivity.Design.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the QuerySubmitted event of the AutoSuggestBox it is attached to is raised..
+        /// </summary>
+        internal static string Description_QuerySubmittedTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_QuerySubmittedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to A trigger that executes its actions when the SelectionChanged event of the control it is attached to is raised..
         /// </summary>
         internal static string Description_SelectionChangedTriggerBehavior {
@@ -606,6 +633,24 @@ namespace Microsoft.Xaml.Interactivity.Design.Properties {
         internal static string Description_SizeChangedTriggerBehavior {
             get {
                 return ResourceManager.GetString("Description_SizeChangedTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger that executes its actions when the SuggestionChosen event of the AutoSuggestBox it is attached to is raised, including when the user moves to a suggestion with the keyboard..
+        /// </summary>
+        internal static string Description_SuggestionChosenTriggerBehavior {
+            get {
+                return ResourceManager.GetString("Description_SuggestionChosenTriggerBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gets or sets whether the selected item, instead of the event arguments, is passed to the actions..
+        /// </summary>
+        internal static string Description_SuggestionChosenTriggerBehavior_UseSelectedItem {
+            get {
+                return ResourceManager.GetString("Description_SuggestionChosenTriggerBehavior_UseSelectedItem", resourceCulture);
             }
         }
         

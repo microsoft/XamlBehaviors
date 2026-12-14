@@ -258,6 +258,12 @@
   <data name="Description_ImageOpenedTriggerBehavior" xml:space="preserve">
     <value>A trigger that executes its actions when the ImageOpened event of the Image it is attached to is raised.</value>
   </data>
+  <data name="Description_ItemClickTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the ItemClick event of the ListView or GridView it is attached to is raised.</value>
+  </data>
+  <data name="Description_ItemClickTriggerBehavior_UseClickedItem" xml:space="preserve">
+    <value>Gets or sets whether the clicked item, instead of the event arguments, is passed to the actions.</value>
+  </data>
   <data name="Description_KeyboardAcceleratorInvokedTriggerBehavior" xml:space="preserve">
     <value>A trigger that executes its actions when the Invoked event of the KeyboardAccelerator it is attached to is raised.</value>
   </data>
@@ -291,11 +297,20 @@
   <data name="Description_PointerPressedTriggerBehavior" xml:space="preserve">
     <value>A trigger that executes its actions when the PointerPressed event of the element it is attached to is raised.</value>
   </data>
+  <data name="Description_QuerySubmittedTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the QuerySubmitted event of the AutoSuggestBox it is attached to is raised.</value>
+  </data>
   <data name="Description_SelectionChangedTriggerBehavior" xml:space="preserve">
     <value>A trigger that executes its actions when the SelectionChanged event of the control it is attached to is raised.</value>
   </data>
   <data name="Description_SizeChangedTriggerBehavior" xml:space="preserve">
     <value>A trigger that executes its actions when the SizeChanged event of the element it is attached to is raised.</value>
+  </data>
+  <data name="Description_SuggestionChosenTriggerBehavior" xml:space="preserve">
+    <value>A trigger that executes its actions when the SuggestionChosen event of the AutoSuggestBox it is attached to is raised, including when the user moves to a suggestion with the keyboard.</value>
+  </data>
+  <data name="Description_SuggestionChosenTriggerBehavior_UseSelectedItem" xml:space="preserve">
+    <value>Gets or sets whether the selected item, instead of the event arguments, is passed to the actions.</value>
   </data>
   <data name="Description_TappedTriggerBehavior" xml:space="preserve">
     <value>A trigger that executes its actions when the Tapped event of the element it is attached to is raised.</value>

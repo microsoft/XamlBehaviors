@@ -98,6 +98,25 @@
             </i:Interaction.Behaviors>
         </ListBox>
 
+        <ListView x:Name="ListViewHost">
+            <i:Interaction.Behaviors>
+                <i:ItemClickTriggerBehavior UseClickedItem="True">
+                    <local:StubAction />
+                </i:ItemClickTriggerBehavior>
+            </i:Interaction.Behaviors>
+        </ListView>
+
+        <AutoSuggestBox x:Name="AutoSuggestBoxHost">
+            <i:Interaction.Behaviors>
+                <i:SuggestionChosenTriggerBehavior UseSelectedItem="True">
+                    <local:StubAction />
+                </i:SuggestionChosenTriggerBehavior>
+                <i:QuerySubmittedTriggerBehavior>
+                    <local:StubAction />
+                </i:QuerySubmittedTriggerBehavior>
+            </i:Interaction.Behaviors>
+        </AutoSuggestBox>
+
         <Image x:Name="ImageHost">
             <i:Interaction.Behaviors>
                 <i:ImageOpenedTriggerBehavior>
