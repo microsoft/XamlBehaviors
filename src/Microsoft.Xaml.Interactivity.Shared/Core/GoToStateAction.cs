@@ -118,14 +118,11 @@ public sealed class GoToStateAction : DependencyObject, IAction
             return false;
         }
 
-        Control resolvedControl = VisualStateUtilities.FindNearestStatefulControl(element);
-        if (resolvedControl == null)
-        {
-            throw new InvalidOperationException(string.Format(
+        Control resolvedControl = VisualStateUtilities.FindNearestStatefulControl(element)
+            ?? throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 ResourceHelper.GoToStateActionTargetHasNoStateGroups,
                 element.Name));
-        }
 
         return VisualStateUtilities.GoToState(resolvedControl, this.StateName, this.UseTransitions);
     }
