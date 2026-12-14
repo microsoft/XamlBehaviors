@@ -1,7 +1,7 @@
 <Project>
 
   <!--
-    CsWinRT variant selection for the SDK-style projects (Uwp, WinUI), picked up automatically.
+    CsWinRT variant selection for the SDK-style projects (UWP, WinUI), picked up automatically.
 
     CsWinRT 2.x and 3.0 projections are binary incompatible, so a project builds one assembly per variant. The revision of the
     Windows version in the TFM selects the variant: '.0' is CsWinRT 2.x and '.1' is CsWinRT 3.0, and the .NET SDK reacts to it
