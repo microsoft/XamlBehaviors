@@ -303,7 +303,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
             // Taken before the hooks run, so that the behaviors they add are not attached twice. A Clear has
             // nothing to attach, unless a hook adds items, which are attached by the insert itself. This is a plain
             // allocation, as a reset that keeps items is rare (only IVector.ReplaceAll can do it) and not worth a second cache.
-            newItems = this._oldCollection.Count > 0 ? new List<DependencyObject>(this._oldCollection) : null;
+            newItems = this._oldCollection.Count > 0 ? [.. this._oldCollection] : null;
 
             // Detach the old behaviors, skipping the nulls of rejected items and the ones that are still in the
             // collection (kept by the reset, or added again by a hook, so they are still attached)
