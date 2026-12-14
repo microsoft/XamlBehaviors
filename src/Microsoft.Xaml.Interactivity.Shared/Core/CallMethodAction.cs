@@ -263,13 +263,7 @@ public sealed class CallMethodAction : DependencyObject, IAction
             private set;
         }
 
-        public int ParameterCount
-        {
-            get
-            {
-                return this.Parameters.Length;
-            }
-        }
+        public int ParameterCount => this.Parameters.Length;
 
         public TypeInfo SecondParameterTypeInfo
         {

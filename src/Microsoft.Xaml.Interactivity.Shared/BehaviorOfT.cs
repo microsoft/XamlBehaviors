@@ -21,10 +21,7 @@ public abstract class Behavior<T> : Behavior where T : DependencyObject
     /// <summary>
     /// Gets the object to which this behavior is attached.
     /// </summary>
-    public new T AssociatedObject
-    {
-        get { return base.AssociatedObject as T; }
-    }
+    public new T AssociatedObject => base.AssociatedObject as T;
 
     /// <summary>
     /// Called after the behavior is attached to the <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>.

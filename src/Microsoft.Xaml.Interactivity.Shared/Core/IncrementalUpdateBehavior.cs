@@ -186,7 +186,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
                 this._frameworkElement = frameworkElement;
             }
 
-            public FrameworkElement FrameworkElement { get { return this._frameworkElement; } }
+            public FrameworkElement FrameworkElement => this._frameworkElement;
 
             public void FreezeAndHide()
             {
@@ -236,15 +236,9 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
             private List<int> _phases = new List<int>();
             private List<List<PhasedElementRecord>> _elementsByPhase = new List<List<PhasedElementRecord>>();
 
-            public List<int> Phases
-            {
-                get { return this._phases; }
-            }
+            public List<int> Phases => this._phases;
 
-            public List<List<PhasedElementRecord>> ElementsByPhase
-            {
-                get { return this._elementsByPhase; }
-            }
+            public List<List<PhasedElementRecord>> ElementsByPhase => this._elementsByPhase;
         }
 
 #if NET8_0_OR_GREATER

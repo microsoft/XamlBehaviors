@@ -31,22 +31,10 @@ public sealed class DefaultEventAttribute : Attribute
     /// <summary>
     /// Gets the type that the <see cref="DefaultEventAttribute"/> applies to.
     /// </summary>
-    public Type TargetType
-    {
-        get
-        {
-            return this._targetType;
-        }
-    }
+    public Type TargetType => this._targetType;
 
     /// <summary>
     /// Gets the event name to pass to the EventTriggerBehavior constructor.
     /// </summary>
-    public string EventName
-    {
-        get
-        {
-            return this._eventName;
-        }
-    }
+    public string EventName => this._eventName;
 }
