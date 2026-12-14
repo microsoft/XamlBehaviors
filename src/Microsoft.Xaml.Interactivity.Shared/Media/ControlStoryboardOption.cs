@@ -1,11 +1,12 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 #if WinUI
 using Microsoft.UI.Xaml.Media.Animation;
 #else
 using Windows.UI.Xaml.Media.Animation;
 #endif
 
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
 namespace Microsoft.Xaml.Interactivity;
 
 /// <summary>
