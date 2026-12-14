@@ -46,7 +46,7 @@ internal static class TypeConverterHelper
         // Value types in the "System" namespace must be special cased due to a bug in the xaml compiler
         if (string.Equals(scope, "System", StringComparison.Ordinal))
         {
-            if (string.Equals(destinationTypeFullName, (typeof(string).FullName), StringComparison.Ordinal))
+            if (string.Equals(destinationTypeFullName, typeof(string).FullName, StringComparison.Ordinal))
             {
                 return value;
             }
