@@ -1,7 +1,8 @@
 // Extracts the embedded portable PDB of each given assembly into a standalone .pdb next to it, so the official symbol archive
-// (which only picks up .pdb files) can index it. The modern projects use DebugType=embedded.
+// (which only picks up .pdb files) can index it. The modern projects use DebugType=embedded and run this after continuous
+// integration builds, from scripts\Microsoft.Xaml.Behaviors.Symbols.targets.
 //
-// Run with: dotnet run scripts\ExtractEmbeddedPdbs.cs -- <assembly>...
+// Run with: dotnet run ExtractEmbeddedPdbs.cs -- <assembly>... (from a folder without a project file)
 #:property AllowUnsafeBlocks=true
 
 using System.Reflection.Metadata;
