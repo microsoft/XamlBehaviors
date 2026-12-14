@@ -173,8 +173,7 @@ public sealed class EventTriggerBehavior : Trigger
         }
         else if (!this._isLoadedEventRegistered)
         {
-            FrameworkElement element = this._resolvedSource as FrameworkElement;
-            if (element != null && !ElementLoadState.HasRaisedLoaded(element))
+            if (this._resolvedSource is FrameworkElement element && !ElementLoadState.HasRaisedLoaded(element))
             {
                 this._isLoadedEventRegistered = true;
                 element.Loaded += this.OnEvent;

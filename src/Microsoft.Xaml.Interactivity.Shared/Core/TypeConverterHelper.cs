@@ -67,8 +67,7 @@ internal static class TypeConverterHelper
         string type = TypeConverterHelper.GetType(destinationTypeFullName);
         string contentControlXaml = string.Format(CultureInfo.InvariantCulture, TypeConverterHelper.ContentControlFormatString, scope, type, value);
 
-        ContentControl contentControl = XamlReader.Load(contentControlXaml) as ContentControl;
-        if (contentControl != null)
+        if (XamlReader.Load(contentControlXaml) is ContentControl contentControl)
         {
             return contentControl.Content;
         }

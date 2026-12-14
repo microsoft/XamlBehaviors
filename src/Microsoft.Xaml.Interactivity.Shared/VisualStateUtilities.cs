@@ -71,8 +71,7 @@ public static class VisualStateUtilities
             int childrenCount = VisualTreeHelper.GetChildrenCount(element);
             if (childrenCount > 0)
             {
-                FrameworkElement childElement = VisualTreeHelper.GetChild(element, 0) as FrameworkElement;
-                if (childElement != null)
+                if (VisualTreeHelper.GetChild(element, 0) is FrameworkElement childElement)
                 {
                     visualStateGroups = VisualStateManager.GetVisualStateGroups(childElement);
                 }
@@ -113,9 +112,7 @@ public static class VisualStateUtilities
         {
             // Once we've found such an element, use the VisualTreeHelper to get it's parent. For most elements the two are the
             // same, but for children of a ControlElement this will give the control that contains the template.
-            Control templatedParent = VisualTreeHelper.GetParent(element) as Control;
-
-            if (templatedParent != null)
+            if (VisualTreeHelper.GetParent(element) is Control templatedParent)
             {
                 return templatedParent;
             }
@@ -152,8 +149,7 @@ public static class VisualStateUtilities
         else if (element.Parent == null)
         {
             // Stop if parent's parent is null AND parent isn't the template root of a ControlTemplate or DataTemplate.
-            FrameworkElement templatedParent = VisualTreeHelper.GetParent(element) as FrameworkElement;
-            if (templatedParent == null || (!(templatedParent is Control) && !(templatedParent is ContentPresenter)))
+            if (VisualTreeHelper.GetParent(element) is not FrameworkElement templatedParent || (!(templatedParent is Control) && !(templatedParent is ContentPresenter)))
             {
                 return false;
             }

@@ -103,8 +103,7 @@ public sealed class GoToStateAction : DependencyObject, IAction
 
         if (this.ReadLocalValue(GoToStateAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
         {
-            Control control = this.TargetObject as Control;
-            if (control == null)
+            if (this.TargetObject is not Control control)
             {
                 return false;
             }
@@ -112,8 +111,7 @@ public sealed class GoToStateAction : DependencyObject, IAction
             return VisualStateUtilities.GoToState(control, this.StateName, this.UseTransitions);
         }
 
-        FrameworkElement element = sender as FrameworkElement;
-        if (element == null || !ElementLoadState.IsInLiveTree(element))
+        if (sender is not FrameworkElement element || !ElementLoadState.IsInLiveTree(element))
         {
             return false;
         }

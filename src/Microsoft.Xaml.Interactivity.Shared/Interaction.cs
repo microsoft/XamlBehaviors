@@ -112,9 +112,7 @@ public static class Interaction
         // the behaviors, so that the handlers of the behaviors always run after the ones here when the element is loaded.
         // They are only added or removed when the element gets or loses its first collection: removing the last handler
         // and adding it back would unregister and register the event again, which queues a new Loaded event.
-        FrameworkElement frameworkElement = sender as FrameworkElement;
-
-        if (frameworkElement != null)
+        if (sender is FrameworkElement frameworkElement)
         {
             if (oldCollection == null)
             {
@@ -139,9 +137,7 @@ public static class Interaction
 #endif
     internal static void FrameworkElement_Loaded(object sender, RoutedEventArgs e)
     {
-        FrameworkElement frameworkElement = sender as FrameworkElement;
-
-        if (frameworkElement != null &&
+        if (sender is FrameworkElement frameworkElement &&
             frameworkElement.GetValue(BehaviorsProperty) is BehaviorCollection behaviorCollection &&
             behaviorCollection.AssociatedObject == null)
         {
@@ -154,11 +150,9 @@ public static class Interaction
 #endif
     internal static void FrameworkElement_Unloaded(object sender, RoutedEventArgs e)
     {
-        FrameworkElement frameworkElement = sender as FrameworkElement;
-
         // The Unloaded event is raised asynchronously, so it can be raised after the element has been added back to the tree.
         // That is not an actual unload, and since Loaded wouldn't be raised again the behaviors would stay detached.
-        if (frameworkElement != null &&
+        if (sender is FrameworkElement frameworkElement &&
             !ElementLoadState.IsConfirmedLoaded(frameworkElement) &&
             frameworkElement.GetValue(BehaviorsProperty) is BehaviorCollection behaviorCollection &&
             behaviorCollection.AssociatedObject == frameworkElement)

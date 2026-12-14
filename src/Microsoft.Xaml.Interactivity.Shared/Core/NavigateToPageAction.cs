@@ -99,8 +99,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
             return false;
         }
 
-        IXamlMetadataProvider metadataProvider = Application.Current as IXamlMetadataProvider;
-        if (metadataProvider == null)
+        if (Application.Current is not IXamlMetadataProvider metadataProvider)
         {
             // This will happen if there are no XAML files in the project other than App.xaml.
             // The markup compiler doesn't bother implementing IXamlMetadataProvider on the app
@@ -142,9 +141,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
             return false;
         }
 
-        Frame frame = navigateElement as Frame;
-
-        if (frame != null)
+        if (navigateElement is Frame frame)
         {
             return frame.Navigate(xamlType.UnderlyingType, this.Parameter ?? parameter);
         }

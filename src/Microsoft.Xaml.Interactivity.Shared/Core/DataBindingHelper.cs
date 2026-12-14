@@ -70,8 +70,7 @@ internal static class DataBindingHelper
             {
                 if (fieldInfo.IsPublic && fieldInfo.FieldType == typeof(DependencyProperty))
                 {
-                    DependencyProperty property = fieldInfo.GetValue(null) as DependencyProperty;
-                    if (property != null)
+                    if (fieldInfo.GetValue(null) is DependencyProperty property)
                     {
                         propertyList.Add(property);
                     }
@@ -89,8 +88,7 @@ internal static class DataBindingHelper
 #endif
     private static void RefreshBinding(DependencyObject target, DependencyProperty property)
     {
-        BindingExpression binding = target.ReadLocalValue(property) as BindingExpression;
-        if (binding != null && binding.ParentBinding != null)
+        if (target.ReadLocalValue(property) is BindingExpression binding && binding.ParentBinding != null)
         {
             BindingOperations.SetBinding(target, property, binding.ParentBinding);
         }

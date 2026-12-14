@@ -121,9 +121,8 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
         while (ancestor != null)
         {
             DependencyObject parent = VisualTreeHelper.GetParent(ancestor);
-            ListViewBase listView = parent as ListViewBase;
 
-            if (listView != null)
+            if (parent is ListViewBase listView)
             {
                 IncrementalUpdater currentUpdater = IncrementalUpdateBehavior.GetIncrementalUpdater(listView);
                 if (currentUpdater == null)
@@ -318,9 +317,8 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
             while (ancestor != null)
             {
                 DependencyObject parent = VisualTreeHelper.GetParent(ancestor);
-                SelectorItem item = parent as SelectorItem;
 
-                if (item != null)
+                if (parent is SelectorItem item)
                 {
                     return item.ContentTemplateRoot;
                 }
