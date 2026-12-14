@@ -43,7 +43,7 @@ public sealed class CallMethodAction : DependencyObject, IAction
         new PropertyMetadata(null, new PropertyChangedCallback(CallMethodAction.OnTargetObjectChanged)));
 
     private Type _targetObjectType;
-    private List<MethodDescriptor> _methodDescriptors = [];
+    private readonly List<MethodDescriptor> _methodDescriptors = [];
     private MethodDescriptor _cachedMethodDescriptor;
 
     /// <summary>

@@ -165,7 +165,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
     private class IncrementalUpdater
     {
         private ListViewBase _associatedListViewBase = null;
-        private Dictionary<UIElement, ElementCacheRecord> _elementCache = [];
+        private readonly Dictionary<UIElement, ElementCacheRecord> _elementCache = [];
 
         private class PhasedElementRecord
         {
@@ -226,8 +226,8 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 
         private class ElementCacheRecord
         {
-            private List<int> _phases = [];
-            private List<List<PhasedElementRecord>> _elementsByPhase = [];
+            private readonly List<int> _phases = [];
+            private readonly List<List<PhasedElementRecord>> _elementsByPhase = [];
 
             public List<int> Phases => this._phases;
 
