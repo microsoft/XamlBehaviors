@@ -57,14 +57,8 @@ public sealed class ControlStoryboardAction : DependencyObject, IAction
 #endif
     public ControlStoryboardOption ControlStoryboardOption
     {
-        get
-        {
-            return (ControlStoryboardOption)this.GetValue(ControlStoryboardAction.ControlStoryboardOptionProperty);
-        }
-        set
-        {
-            this.SetValue(ControlStoryboardAction.ControlStoryboardOptionProperty, value);
-        }
+        get => (ControlStoryboardOption)this.GetValue(ControlStoryboardAction.ControlStoryboardOptionProperty);
+        set => this.SetValue(ControlStoryboardAction.ControlStoryboardOptionProperty, value);
     }
 
 #if WinUI
@@ -81,14 +75,8 @@ public sealed class ControlStoryboardAction : DependencyObject, IAction
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(Storyboard))]
 #endif
-        get
-        {
-            return (Storyboard)this.GetValue(ControlStoryboardAction.StoryboardProperty);
-        }
-        set
-        {
-            this.SetValue(ControlStoryboardAction.StoryboardProperty, value);
-        }
+        get => (Storyboard)this.GetValue(ControlStoryboardAction.StoryboardProperty);
+        set => this.SetValue(ControlStoryboardAction.StoryboardProperty, value);
     }
 
     /// <summary>

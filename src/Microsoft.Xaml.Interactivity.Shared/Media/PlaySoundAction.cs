@@ -67,14 +67,8 @@ public sealed class PlaySoundAction : DependencyObject, IAction
     /// </remarks>
     public string Source
     {
-        get
-        {
-            return (string)this.GetValue(SourceProperty);
-        }
-        set
-        {
-            this.SetValue(SourceProperty, value);
-        }
+        get => (string)this.GetValue(SourceProperty);
+        set => this.SetValue(SourceProperty, value);
     }
 
     /// <summary>
@@ -85,14 +79,8 @@ public sealed class PlaySoundAction : DependencyObject, IAction
     /// </remarks>
     public double Volume
     {
-        get
-        {
-            return (double)this.GetValue(VolumeProperty);
-        }
-        set
-        {
-            this.SetValue(VolumeProperty, value);
-        }
+        get => (double)this.GetValue(VolumeProperty);
+        set => this.SetValue(VolumeProperty, value);
     }
 
     /// <summary>

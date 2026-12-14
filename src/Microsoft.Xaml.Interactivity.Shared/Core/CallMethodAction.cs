@@ -51,15 +51,9 @@ public sealed class CallMethodAction : DependencyObject, IAction
     /// </summary>
     public string MethodName
     {
-        get
-        {
-            return (string)this.GetValue(CallMethodAction.MethodNameProperty);
-        }
+        get => (string)this.GetValue(CallMethodAction.MethodNameProperty);
 
-        set
-        {
-            this.SetValue(CallMethodAction.MethodNameProperty, value);
-        }
+        set => this.SetValue(CallMethodAction.MethodNameProperty, value);
     }
 
     /// <summary>
@@ -67,15 +61,9 @@ public sealed class CallMethodAction : DependencyObject, IAction
     /// </summary>
     public object TargetObject
     {
-        get
-        {
-            return this.GetValue(CallMethodAction.TargetObjectProperty);
-        }
+        get => this.GetValue(CallMethodAction.TargetObjectProperty);
 
-        set
-        {
-            this.SetValue(CallMethodAction.TargetObjectProperty, value);
-        }
+        set => this.SetValue(CallMethodAction.TargetObjectProperty, value);
     }
 
     /// <summary>

@@ -83,14 +83,8 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(DependencyProperty))]
 #endif
-        get
-        {
-            return this.GetValue(ChangeDependencyPropertyAction.DependencyPropertyProperty) as DependencyProperty;
-        }
-        set
-        {
-            this.SetValue(ChangeDependencyPropertyAction.DependencyPropertyProperty, value);
-        }
+        get => this.GetValue(ChangeDependencyPropertyAction.DependencyPropertyProperty) as DependencyProperty;
+        set => this.SetValue(ChangeDependencyPropertyAction.DependencyPropertyProperty, value);
     }
 
     /// <summary>
@@ -98,14 +92,8 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
     /// </summary>
     public object Value
     {
-        get
-        {
-            return this.GetValue(ChangeDependencyPropertyAction.ValueProperty);
-        }
-        set
-        {
-            this.SetValue(ChangeDependencyPropertyAction.ValueProperty, value);
-        }
+        get => this.GetValue(ChangeDependencyPropertyAction.ValueProperty);
+        set => this.SetValue(ChangeDependencyPropertyAction.ValueProperty, value);
     }
 
     /// <summary>
@@ -119,14 +107,8 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
 #endif
-        get
-        {
-            return (DependencyObject)this.GetValue(ChangeDependencyPropertyAction.TargetObjectProperty);
-        }
-        set
-        {
-            this.SetValue(ChangeDependencyPropertyAction.TargetObjectProperty, value);
-        }
+        get => (DependencyObject)this.GetValue(ChangeDependencyPropertyAction.TargetObjectProperty);
+        set => this.SetValue(ChangeDependencyPropertyAction.TargetObjectProperty, value);
     }
 
     /// <inheritdoc/>

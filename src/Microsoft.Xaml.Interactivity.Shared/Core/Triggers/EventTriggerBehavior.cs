@@ -66,15 +66,9 @@ public sealed class EventTriggerBehavior : Trigger
     /// </summary>
     public string EventName
     {
-        get
-        {
-            return (string)this.GetValue(EventTriggerBehavior.EventNameProperty);
-        }
+        get => (string)this.GetValue(EventTriggerBehavior.EventNameProperty);
 
-        set
-        {
-            this.SetValue(EventTriggerBehavior.EventNameProperty, value);
-        }
+        set => this.SetValue(EventTriggerBehavior.EventNameProperty, value);
     }
 
     /// <summary>
@@ -83,15 +77,9 @@ public sealed class EventTriggerBehavior : Trigger
     /// </summary>
     public object SourceObject
     {
-        get
-        {
-            return (object)this.GetValue(EventTriggerBehavior.SourceObjectProperty);
-        }
+        get => (object)this.GetValue(EventTriggerBehavior.SourceObjectProperty);
 
-        set
-        {
-            this.SetValue(EventTriggerBehavior.SourceObjectProperty, value);
-        }
+        set => this.SetValue(EventTriggerBehavior.SourceObjectProperty, value);
     }
 
     /// <summary>

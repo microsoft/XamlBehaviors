@@ -50,14 +50,8 @@ public sealed class ItemClickTriggerBehavior : EventTrigger<ListViewBase>
     /// </summary>
     public bool UseClickedItem
     {
-        get
-        {
-            return (bool)this.GetValue(ItemClickTriggerBehavior.UseClickedItemProperty);
-        }
-        set
-        {
-            this.SetValue(ItemClickTriggerBehavior.UseClickedItemProperty, value);
-        }
+        get => (bool)this.GetValue(ItemClickTriggerBehavior.UseClickedItemProperty);
+        set => this.SetValue(ItemClickTriggerBehavior.UseClickedItemProperty, value);
     }
 
     /// <inheritdoc/>

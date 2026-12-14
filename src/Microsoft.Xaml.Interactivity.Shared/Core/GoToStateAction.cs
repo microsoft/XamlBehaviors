@@ -59,14 +59,8 @@ public sealed class GoToStateAction : DependencyObject, IAction
     /// </summary>
     public bool UseTransitions
     {
-        get
-        {
-            return (bool)this.GetValue(GoToStateAction.UseTransitionsProperty);
-        }
-        set
-        {
-            this.SetValue(GoToStateAction.UseTransitionsProperty, value);
-        }
+        get => (bool)this.GetValue(GoToStateAction.UseTransitionsProperty);
+        set => this.SetValue(GoToStateAction.UseTransitionsProperty, value);
     }
 
     /// <summary>
@@ -74,14 +68,8 @@ public sealed class GoToStateAction : DependencyObject, IAction
     /// </summary>
     public string StateName
     {
-        get
-        {
-            return (string)this.GetValue(GoToStateAction.StateNameProperty);
-        }
-        set
-        {
-            this.SetValue(GoToStateAction.StateNameProperty, value);
-        }
+        get => (string)this.GetValue(GoToStateAction.StateNameProperty);
+        set => this.SetValue(GoToStateAction.StateNameProperty, value);
     }
 
     /// <summary>
@@ -92,14 +80,8 @@ public sealed class GoToStateAction : DependencyObject, IAction
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 #endif
-        get
-        {
-            return (FrameworkElement)this.GetValue(GoToStateAction.TargetObjectProperty);
-        }
-        set
-        {
-            this.SetValue(GoToStateAction.TargetObjectProperty, value);
-        }
+        get => (FrameworkElement)this.GetValue(GoToStateAction.TargetObjectProperty);
+        set => this.SetValue(GoToStateAction.TargetObjectProperty, value);
     }
 
     /// <summary>

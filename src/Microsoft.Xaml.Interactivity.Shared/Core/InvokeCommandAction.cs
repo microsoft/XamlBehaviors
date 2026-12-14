@@ -68,14 +68,8 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public ICommand Command
     {
-        get
-        {
-            return (ICommand)this.GetValue(InvokeCommandAction.CommandProperty);
-        }
-        set
-        {
-            this.SetValue(InvokeCommandAction.CommandProperty, value);
-        }
+        get => (ICommand)this.GetValue(InvokeCommandAction.CommandProperty);
+        set => this.SetValue(InvokeCommandAction.CommandProperty, value);
     }
 
     /// <summary>
@@ -85,14 +79,8 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public object CommandParameter
     {
-        get
-        {
-            return this.GetValue(InvokeCommandAction.CommandParameterProperty);
-        }
-        set
-        {
-            this.SetValue(InvokeCommandAction.CommandParameterProperty, value);
-        }
+        get => this.GetValue(InvokeCommandAction.CommandParameterProperty);
+        set => this.SetValue(InvokeCommandAction.CommandParameterProperty, value);
     }
 
     /// <summary>
@@ -101,14 +89,8 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public IValueConverter InputConverter
     {
-        get
-        {
-            return (IValueConverter)this.GetValue(InvokeCommandAction.InputConverterProperty);
-        }
-        set
-        {
-            this.SetValue(InvokeCommandAction.InputConverterProperty, value);
-        }
+        get => (IValueConverter)this.GetValue(InvokeCommandAction.InputConverterProperty);
+        set => this.SetValue(InvokeCommandAction.InputConverterProperty, value);
     }
 
     /// <summary>
@@ -118,14 +100,8 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public object InputConverterParameter
     {
-        get
-        {
-            return this.GetValue(InvokeCommandAction.InputConverterParameterProperty);
-        }
-        set
-        {
-            this.SetValue(InvokeCommandAction.InputConverterParameterProperty, value);
-        }
+        get => this.GetValue(InvokeCommandAction.InputConverterParameterProperty);
+        set => this.SetValue(InvokeCommandAction.InputConverterParameterProperty, value);
     }
 
     /// <summary>
@@ -135,14 +111,8 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public string InputConverterLanguage
     {
-        get
-        {
-            return (string)this.GetValue(InvokeCommandAction.InputConverterLanguageProperty);
-        }
-        set
-        {
-            this.SetValue(InvokeCommandAction.InputConverterLanguageProperty, value);
-        }
+        get => (string)this.GetValue(InvokeCommandAction.InputConverterLanguageProperty);
+        set => this.SetValue(InvokeCommandAction.InputConverterLanguageProperty, value);
     }
 
     /// <summary>

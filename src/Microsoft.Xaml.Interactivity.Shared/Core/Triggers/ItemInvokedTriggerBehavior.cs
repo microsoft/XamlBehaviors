@@ -49,14 +49,8 @@ public sealed class ItemInvokedTriggerBehavior : EventTrigger<ItemsView>
     /// </summary>
     public bool UseInvokedItem
     {
-        get
-        {
-            return (bool)this.GetValue(ItemInvokedTriggerBehavior.UseInvokedItemProperty);
-        }
-        set
-        {
-            this.SetValue(ItemInvokedTriggerBehavior.UseInvokedItemProperty, value);
-        }
+        get => (bool)this.GetValue(ItemInvokedTriggerBehavior.UseInvokedItemProperty);
+        set => this.SetValue(ItemInvokedTriggerBehavior.UseInvokedItemProperty, value);
     }
 
     /// <inheritdoc/>

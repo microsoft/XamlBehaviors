@@ -63,14 +63,8 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(PropertyPath))]
 #endif
-        get
-        {
-            return (PropertyPath)this.GetValue(ChangePropertyAction.PropertyNameProperty);
-        }
-        set
-        {
-            this.SetValue(ChangePropertyAction.PropertyNameProperty, value);
-        }
+        get => (PropertyPath)this.GetValue(ChangePropertyAction.PropertyNameProperty);
+        set => this.SetValue(ChangePropertyAction.PropertyNameProperty, value);
     }
 
     /// <summary>
@@ -79,14 +73,8 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     [SuppressMessage("Microsoft.Naming", "CA1721:PropertyNamesShouldNotMatchGetMethods")]
     public object Value
     {
-        get
-        {
-            return this.GetValue(ChangePropertyAction.ValueProperty);
-        }
-        set
-        {
-            this.SetValue(ChangePropertyAction.ValueProperty, value);
-        }
+        get => this.GetValue(ChangePropertyAction.ValueProperty);
+        set => this.SetValue(ChangePropertyAction.ValueProperty, value);
     }
 
     /// <summary>
@@ -95,14 +83,8 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     /// </summary>
     public object TargetObject
     {
-        get
-        {
-            return (object)this.GetValue(ChangePropertyAction.TargetObjectProperty);
-        }
-        set
-        {
-            this.SetValue(ChangePropertyAction.TargetObjectProperty, value);
-        }
+        get => (object)this.GetValue(ChangePropertyAction.TargetObjectProperty);
+        set => this.SetValue(ChangePropertyAction.TargetObjectProperty, value);
     }
 
     /// <summary>

@@ -53,14 +53,8 @@ public sealed class SuggestionChosenTriggerBehavior : EventTrigger<AutoSuggestBo
     /// </summary>
     public bool UseSelectedItem
     {
-        get
-        {
-            return (bool)this.GetValue(SuggestionChosenTriggerBehavior.UseSelectedItemProperty);
-        }
-        set
-        {
-            this.SetValue(SuggestionChosenTriggerBehavior.UseSelectedItemProperty, value);
-        }
+        get => (bool)this.GetValue(SuggestionChosenTriggerBehavior.UseSelectedItemProperty);
+        set => this.SetValue(SuggestionChosenTriggerBehavior.UseSelectedItemProperty, value);
     }
 
     /// <inheritdoc/>

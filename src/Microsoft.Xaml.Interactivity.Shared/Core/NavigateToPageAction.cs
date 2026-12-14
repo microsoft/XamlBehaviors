@@ -68,14 +68,8 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     /// </summary>
     public string TargetPage
     {
-        get
-        {
-            return (string)this.GetValue(NavigateToPageAction.TargetPageProperty);
-        }
-        set
-        {
-            this.SetValue(NavigateToPageAction.TargetPageProperty, value);
-        }
+        get => (string)this.GetValue(NavigateToPageAction.TargetPageProperty);
+        set => this.SetValue(NavigateToPageAction.TargetPageProperty, value);
     }
 
     /// <summary>
@@ -83,14 +77,8 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     /// </summary>
     public object Parameter
     {
-        get
-        {
-            return (object)this.GetValue(NavigateToPageAction.ParameterProperty);
-        }
-        set
-        {
-            this.SetValue(NavigateToPageAction.ParameterProperty, value);
-        }
+        get => (object)this.GetValue(NavigateToPageAction.ParameterProperty);
+        set => this.SetValue(NavigateToPageAction.ParameterProperty, value);
     }
 
     /// <summary>

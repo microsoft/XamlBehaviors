@@ -54,14 +54,8 @@ public sealed class DataTriggerBehavior : Trigger
     /// </summary>
     public object Binding
     {
-        get
-        {
-            return (object)this.GetValue(DataTriggerBehavior.BindingProperty);
-        }
-        set
-        {
-            this.SetValue(DataTriggerBehavior.BindingProperty, value);
-        }
+        get => (object)this.GetValue(DataTriggerBehavior.BindingProperty);
+        set => this.SetValue(DataTriggerBehavior.BindingProperty, value);
     }
 
     /// <summary>
@@ -69,14 +63,8 @@ public sealed class DataTriggerBehavior : Trigger
     /// </summary>
     public ComparisonConditionType ComparisonCondition
     {
-        get
-        {
-            return (ComparisonConditionType)this.GetValue(DataTriggerBehavior.ComparisonConditionProperty);
-        }
-        set
-        {
-            this.SetValue(DataTriggerBehavior.ComparisonConditionProperty, value);
-        }
+        get => (ComparisonConditionType)this.GetValue(DataTriggerBehavior.ComparisonConditionProperty);
+        set => this.SetValue(DataTriggerBehavior.ComparisonConditionProperty, value);
     }
 
     /// <summary>
@@ -85,14 +73,8 @@ public sealed class DataTriggerBehavior : Trigger
     [SuppressMessage("Microsoft.Naming", "CA1721:PropertyNamesShouldNotMatchGetMethods")]
     public object Value
     {
-        get
-        {
-            return (object)this.GetValue(DataTriggerBehavior.ValueProperty);
-        }
-        set
-        {
-            this.SetValue(DataTriggerBehavior.ValueProperty, value);
-        }
+        get => (object)this.GetValue(DataTriggerBehavior.ValueProperty);
+        set => this.SetValue(DataTriggerBehavior.ValueProperty, value);
     }
 
     private static bool Compare(object leftOperand, ComparisonConditionType operatorType, object rightOperand)

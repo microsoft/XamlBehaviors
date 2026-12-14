@@ -52,8 +52,8 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
     /// </summary>
     public int Phase
     {
-        get { return (int)this.GetValue(IncrementalUpdateBehavior.PhaseProperty); }
-        set { this.SetValue(IncrementalUpdateBehavior.PhaseProperty, value); }
+        get => (int)this.GetValue(IncrementalUpdateBehavior.PhaseProperty);
+        set => this.SetValue(IncrementalUpdateBehavior.PhaseProperty, value);
     }
 
     private static void OnPhaseChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
