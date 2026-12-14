@@ -36,7 +36,7 @@ public sealed partial class ActionCollection : DependencyObjectCollection
                 ActionCollection.VerifyType(item);
             }
         }
-        else if (collectionChange == CollectionChange.ItemInserted || collectionChange == CollectionChange.ItemChanged)
+        else if (collectionChange is CollectionChange.ItemInserted or CollectionChange.ItemChanged)
         {
             DependencyObject changedItem = this[(int)eventArgs.Index];
             ActionCollection.VerifyType(changedItem);
