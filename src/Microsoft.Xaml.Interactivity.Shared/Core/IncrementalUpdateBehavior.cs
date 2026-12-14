@@ -169,17 +169,16 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 
         private class PhasedElementRecord
         {
-            private readonly FrameworkElement _frameworkElement;
             private object _localOpacity;
             private object _localDataContext;
             private bool _isFrozen;
 
             public PhasedElementRecord(FrameworkElement frameworkElement)
             {
-                this._frameworkElement = frameworkElement;
+                FrameworkElement = frameworkElement;
             }
 
-            public FrameworkElement FrameworkElement => this._frameworkElement;
+            public FrameworkElement FrameworkElement { get; }
 
             public void FreezeAndHide()
             {
@@ -189,10 +188,10 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
                 }
 
                 this._isFrozen = true;
-                this._localOpacity = this._frameworkElement.ReadLocalValue(FrameworkElement.OpacityProperty);
-                this._localDataContext = this._frameworkElement.ReadLocalValue(FrameworkElement.DataContextProperty);
-                this._frameworkElement.Opacity = 0.0;
-                this._frameworkElement.DataContext = this._frameworkElement.DataContext;
+                this._localOpacity = FrameworkElement.ReadLocalValue(FrameworkElement.OpacityProperty);
+                this._localDataContext = FrameworkElement.ReadLocalValue(FrameworkElement.DataContextProperty);
+                FrameworkElement.Opacity = 0.0;
+                FrameworkElement.DataContext = FrameworkElement.DataContext;
             }
 
             public void ThawAndShow()
@@ -204,20 +203,20 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 
                 if (this._localOpacity != DependencyProperty.UnsetValue)
                 {
-                    this._frameworkElement.SetValue(FrameworkElement.OpacityProperty, this._localOpacity);
+                    FrameworkElement.SetValue(FrameworkElement.OpacityProperty, this._localOpacity);
                 }
                 else
                 {
-                    this._frameworkElement.ClearValue(FrameworkElement.OpacityProperty);
+                    FrameworkElement.ClearValue(FrameworkElement.OpacityProperty);
                 }
 
                 if (this._localDataContext != DependencyProperty.UnsetValue)
                 {
-                    this._frameworkElement.SetValue(FrameworkElement.DataContextProperty, this._localDataContext);
+                    FrameworkElement.SetValue(FrameworkElement.DataContextProperty, this._localDataContext);
                 }
                 else
                 {
-                    this._frameworkElement.ClearValue(FrameworkElement.DataContextProperty);
+                    FrameworkElement.ClearValue(FrameworkElement.DataContextProperty);
                 }
 
                 this._isFrozen = false;
@@ -226,12 +225,9 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 
         private class ElementCacheRecord
         {
-            private readonly List<int> _phases = [];
-            private readonly List<List<PhasedElementRecord>> _elementsByPhase = [];
+            public List<int> Phases { get; } = [];
 
-            public List<int> Phases => this._phases;
-
-            public List<List<PhasedElementRecord>> ElementsByPhase => this._elementsByPhase;
+            public List<List<PhasedElementRecord>> ElementsByPhase { get; } = [];
         }
 
 #if NET8_0_OR_GREATER
