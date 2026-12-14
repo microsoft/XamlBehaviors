@@ -297,7 +297,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
 
                 // Rejected items get a null placeholder, and the first error is thrown at the end
                 this._oldCollection.Add(itemError == null ? item : null);
-                error = error ?? itemError;
+                error ??= itemError;
             }
 
             // Taken before the hooks run, so that the behaviors they add are not attached twice. A Clear has
