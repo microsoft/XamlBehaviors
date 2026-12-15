@@ -143,9 +143,10 @@ public sealed class DataTriggerBehavior : Trigger
                             operatorType.ToString()));
                     }
                 }
-        }
 
-        return false;
+            default:
+                return false;
+        }
     }
 
     /// <summary>

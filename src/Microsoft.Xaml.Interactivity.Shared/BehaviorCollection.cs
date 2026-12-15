@@ -198,23 +198,21 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     private void BehaviorCollection_VectorChanged(IObservableVector<DependencyObject> sender, IVectorChangedEventArgs eventArgs)
     {
         // The mirror has to be updated before any behavior hook runs, as the nested events of a hook are mapped through it
-        if (eventArgs.CollectionChange == CollectionChange.Reset)
-        {
-            ResetItems();
-            return;
-        }
-
-        int eventIndex = (int)eventArgs.Index;
-
         switch (eventArgs.CollectionChange)
         {
+            // A reset (such as a Clear) rebuilds the whole mirror
+            case CollectionChange.Reset:
+                ResetItems();
+                break;
+
             // A new item: validate it, add it to the mirror (or a null if rejected) and attach it
             case CollectionChange.ItemInserted:
-                DependencyObject insertedItem = this[eventIndex];
+                int insertedIndex = (int)eventArgs.Index;
+                DependencyObject insertedItem = this[insertedIndex];
                 InvalidOperationException insertError = GetValidationException(insertedItem, _oldCollection);
 
                 // A null placeholder for a rejected item keeps the mirror indices aligned with the collection
-                _oldCollection.Insert(eventIndex, insertError == null ? insertedItem : null);
+                _oldCollection.Insert(insertedIndex, insertError == null ? insertedItem : null);
 
                 if (insertError != null)
                 {
@@ -226,11 +224,12 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
 
             // A replaced item: validate the new one, swap it in the mirror, then detach the old one and attach the new one
             case CollectionChange.ItemChanged:
-                DependencyObject newItem = this[eventIndex];
-                DependencyObject oldItem = _oldCollection[eventIndex];
+                int changeIndex = (int)eventArgs.Index;
+                DependencyObject newItem = this[changeIndex];
+                DependencyObject oldItem = _oldCollection[changeIndex];
                 InvalidOperationException changeError = GetValidationException(newItem, _oldCollection);
 
-                _oldCollection[eventIndex] = changeError == null ? newItem : null;
+                _oldCollection[changeIndex] = changeError == null ? newItem : null;
 
                 // The old item is gone from the collection either way, so it is always detached
                 if (oldItem != null)
@@ -253,8 +252,9 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
 
             // A removed item: look it up in the mirror (the collection no longer has it), drop it and detach it
             case CollectionChange.ItemRemoved:
-                DependencyObject removedItem = _oldCollection[eventIndex];
-                _oldCollection.RemoveAt(eventIndex);
+                int removedIndex = (int)eventArgs.Index;
+                DependencyObject removedItem = _oldCollection[removedIndex];
+                _oldCollection.RemoveAt(removedIndex);
 
                 if (removedItem != null)
                 {
