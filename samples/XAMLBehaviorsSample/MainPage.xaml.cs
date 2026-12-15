@@ -52,7 +52,7 @@ public sealed partial class MainPage : Page
     private bool CheckLastPage(Type desiredPage)
     {
         PageStackEntry lastPage = Frame.BackStack.LastOrDefault();
-        return (lastPage != null && lastPage.SourcePageType.Equals(desiredPage)) ? true : false;
+        return lastPage != null && lastPage.SourcePageType.Equals(desiredPage);
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
