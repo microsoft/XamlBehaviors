@@ -25,8 +25,8 @@ public class DragPositionBehavior : DependencyObject, IBehavior
             FrameworkElement fe = AssociatedObject as FrameworkElement;
             if (fe != null)
             {
-                fe.PointerPressed += fe_PointerPressed;
-                fe.PointerReleased += fe_PointerReleased;
+                fe.PointerPressed += OnPointerPressed;
+                fe.PointerReleased += OnPointerReleased;
             }
         }
     }
@@ -34,7 +34,7 @@ public class DragPositionBehavior : DependencyObject, IBehavior
     private UIElement parent = null;
     private Point prevPoint;
     private int pointerId = -1;
-    private void fe_PointerPressed(object sender, PointerRoutedEventArgs e)
+    private void OnPointerPressed(object sender, PointerRoutedEventArgs e)
     {
         FrameworkElement fe = AssociatedObject as FrameworkElement;
         parent = (UIElement)fe.Parent;
@@ -45,11 +45,11 @@ public class DragPositionBehavior : DependencyObject, IBehavior
         }
 
         prevPoint = e.GetCurrentPoint(parent).Position;
-        parent.PointerMoved += move;
+        parent.PointerMoved += OnPointerMoved;
         pointerId = (int)e.Pointer.PointerId;
     }
 
-    private void move(object o, PointerRoutedEventArgs args)
+    private void OnPointerMoved(object o, PointerRoutedEventArgs args)
     {
         if (args.Pointer.PointerId != pointerId)
         {
@@ -63,7 +63,7 @@ public class DragPositionBehavior : DependencyObject, IBehavior
         tr.Y += pos.Y - prevPoint.Y;
         prevPoint = pos;
     }
-    private void fe_PointerReleased(object sender, PointerRoutedEventArgs e)
+    private void OnPointerReleased(object sender, PointerRoutedEventArgs e)
     {
         FrameworkElement fe = AssociatedObject as FrameworkElement;
         if (e.Pointer.PointerId != pointerId)
@@ -71,7 +71,7 @@ public class DragPositionBehavior : DependencyObject, IBehavior
             return;
         }
 
-        parent.PointerMoved -= move;
+        parent.PointerMoved -= OnPointerMoved;
         pointerId = -1;
     }
     public void Detach()
@@ -79,8 +79,8 @@ public class DragPositionBehavior : DependencyObject, IBehavior
         FrameworkElement fe = AssociatedObject as FrameworkElement;
         if (fe != null)
         {
-            fe.PointerPressed -= fe_PointerPressed;
-            fe.PointerReleased -= fe_PointerReleased;
+            fe.PointerPressed -= OnPointerPressed;
+            fe.PointerReleased -= OnPointerReleased;
         }
         parent = null;
         AssociatedObject = null;
