@@ -48,7 +48,7 @@ public sealed class HookException : Exception
 /// </summary>
 public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
 {
-    public List<HookCall> Calls { get; } = new List<HookCall>();
+    public List<HookCall> Calls { get; } = [];
 
     public Action<RecordingBehavior> LoadedAction { get; set; }
 

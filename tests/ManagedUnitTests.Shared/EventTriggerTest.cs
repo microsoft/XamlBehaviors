@@ -170,9 +170,9 @@ public class EventTriggerTest
 
     public sealed class RecordingEventTrigger : EventTrigger<EventObjectStub>
     {
-        public List<EventObjectStub> Registered { get; } = new List<EventObjectStub>();
+        public List<EventObjectStub> Registered { get; } = [];
 
-        public List<EventObjectStub> Unregistered { get; } = new List<EventObjectStub>();
+        public List<EventObjectStub> Unregistered { get; } = [];
 
         public bool ThrowOnRegister { get; set; }
 

@@ -17,7 +17,7 @@ namespace ManagedUnitTests;
 /// </summary>
 internal class TestVisualTreeHelper : IVisualTreeHelper
 {
-    private Dictionary<DependencyObject, DependencyObject> _parents = new Dictionary<DependencyObject, DependencyObject>();
+    private Dictionary<DependencyObject, DependencyObject> _parents = [];
 
     public void AddChild(DependencyObject parent, DependencyObject child)
     {

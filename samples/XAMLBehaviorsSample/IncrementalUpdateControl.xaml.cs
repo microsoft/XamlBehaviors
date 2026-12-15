@@ -12,7 +12,7 @@ public sealed partial class IncrementalUpdateControl : UserControl
     public IncrementalUpdateControl()
     {
         this.InitializeComponent();
-        Items = new List<ItemSample>();
+        Items = [];
         gridViewSample.ItemsSource = Items;
         for (int i = 1; i <= 100; i++)
         {

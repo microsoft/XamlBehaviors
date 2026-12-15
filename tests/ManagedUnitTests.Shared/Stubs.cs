@@ -41,7 +41,7 @@ public class StubBehavior : DependencyObject, IBehavior
 
     public StubBehavior()
     {
-        this.Actions = new ActionCollection();
+        this.Actions = [];
     }
 
     public DependencyObject AssociatedObject

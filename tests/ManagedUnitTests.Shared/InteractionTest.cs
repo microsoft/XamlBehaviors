@@ -24,10 +24,12 @@ public class InteractionTest
     [UITestMethod]
     public void SetBehaviors_MultipleBehaviors_AllAttached()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
+        BehaviorCollection behaviorCollection =
+        [
+            new StubBehavior(),
+            new StubBehavior(),
+            new StubBehavior(),
+        ];
 
         Button button = new Button();
         Interaction.SetBehaviors(button, behaviorCollection);
@@ -43,7 +45,7 @@ public class InteractionTest
     [UITestMethod]
     public void SetBehaviors_MultipleSets_DoesNotReattach()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection() { new StubBehavior() };
+        BehaviorCollection behaviorCollection = [new StubBehavior()];
 
         Button button = new Button();
         Interaction.SetBehaviors(button, behaviorCollection);
@@ -58,7 +60,7 @@ public class InteractionTest
     [UITestMethod]
     public void SetBehaviors_CollectionThenNull_DeatchCollection()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection() { new StubBehavior() };
+        BehaviorCollection behaviorCollection = [new StubBehavior()];
 
         Button button = new Button();
         Interaction.SetBehaviors(button, behaviorCollection);
@@ -86,10 +88,12 @@ public class InteractionTest
 
     public void SetBehaviors_ManualDetachThenNull_DoesNotDoubleDetach()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
+        BehaviorCollection behaviorCollection =
+        [
+            new StubBehavior(),
+            new StubBehavior(),
+            new StubBehavior(),
+        ];
 
         Button button = new Button();
         Interaction.SetBehaviors(button, behaviorCollection);
@@ -113,7 +117,7 @@ public class InteractionTest
     {
         StubBehavior behavior = new StubBehavior();
         Button button = new Button();
-        Interaction.SetBehaviors(button, new BehaviorCollection() { behavior });
+        Interaction.SetBehaviors(button, [behavior]);
 
         Interaction.FrameworkElement_Unloaded(button, null);
 
@@ -140,7 +144,7 @@ public class InteractionTest
     public void Unloaded_CollectionAttachedToAnotherElement_NotDetached()
     {
         StubBehavior behavior = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection() { behavior };
+        BehaviorCollection behaviorCollection = [behavior];
         Button owner = new Button();
         Button other = new Button();
         Interaction.SetBehaviors(owner, behaviorCollection);
@@ -159,7 +163,7 @@ public class InteractionTest
     public void Loaded_CollectionAttachedToAnotherElement_DoesNotThrow()
     {
         StubBehavior behavior = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection() { behavior };
+        BehaviorCollection behaviorCollection = [behavior];
         Button owner = new Button();
         Button other = new Button();
         Interaction.SetBehaviors(owner, behaviorCollection);
@@ -188,8 +192,8 @@ public class InteractionTest
             StubBehavior current = new StubBehavior();
             StubBehavior cleared = new StubBehavior();
 
-            Interaction.SetBehaviors(button, new BehaviorCollection() { replaced });
-            Interaction.SetBehaviors(button, new BehaviorCollection() { current });
+            Interaction.SetBehaviors(button, [replaced]);
+            Interaction.SetBehaviors(button, [current]);
 
             int loadedCount = 0;
             int unloadedCount = 0;
@@ -213,7 +217,7 @@ public class InteractionTest
                 Assert.AreEqual(1, replaced.AttachCount, "A replaced collection should not be attached again.");
 
                 Interaction.SetBehaviors(button, null);
-                Interaction.SetBehaviors(button, new BehaviorCollection() { cleared });
+                Interaction.SetBehaviors(button, [cleared]);
                 Interaction.SetBehaviors(button, null);
 
                 popup.IsOpen = false;
@@ -239,7 +243,7 @@ public class InteractionTest
         {
             Button button = new Button();
             StubBehavior behavior = new StubBehavior();
-            Interaction.SetBehaviors(button, new BehaviorCollection() { behavior });
+            Interaction.SetBehaviors(button, [behavior]);
 
             bool loaded = false;
             button.Loaded += (sender, args) => loaded = true;
@@ -359,10 +363,7 @@ public class InteractionTest
     [UITestMethod]
     public void ExecuteActions_MultipleActions_AllActionsExecuted()
     {
-        ActionCollection actions = new ActionCollection();
-        actions.Add(new StubAction());
-        actions.Add(new StubAction());
-        actions.Add(new StubAction());
+        ActionCollection actions = [new StubAction(), new StubAction(), new StubAction()];
 
         Button sender = new Button();
         string parameterString = "TestString";
@@ -382,7 +383,7 @@ public class InteractionTest
     {
         string[] expectedReturnValues = { "A", "B", "C" };
 
-        ActionCollection actions = new ActionCollection();
+        ActionCollection actions = [];
 
         foreach (string returnValue in expectedReturnValues)
         {
