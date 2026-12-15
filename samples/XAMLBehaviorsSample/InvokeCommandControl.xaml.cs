@@ -17,7 +17,7 @@ public sealed partial class InvokeCommandControl : UserControl, INotifyPropertyC
     public SolidColorBrush darkgreybrush;
     public SolidColorBrush pinkbrush;
 
-    public class SampleCommand : ICommand
+    public partial class SampleCommand : ICommand
     {
         public event EventHandler CanExecuteChanged;
 
