@@ -12,7 +12,7 @@ using Editors = Microsoft.VisualStudio.DesignTools.Extensibility.PropertyEditing
 
 namespace Microsoft.Xaml.Interactivity.Design;
 
-partial class MetadataTableProvider : IProvideAttributeTable
+internal partial class MetadataTableProvider : IProvideAttributeTable
 {
     private AttributeTableBuilder _attributeTableBuilder;
 

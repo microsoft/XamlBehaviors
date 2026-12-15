@@ -5,7 +5,7 @@ using System;
 
 namespace Microsoft.Xaml.Interactivity.Design;
 
-partial class MetadataTableProvider
+internal partial class MetadataTableProvider
 {
     private void AddAttributes(string typeIdentifier, params Attribute[] attributes)
     {
