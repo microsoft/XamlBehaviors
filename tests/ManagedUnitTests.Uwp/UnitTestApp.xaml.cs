@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 using System;
 using Microsoft.Testing.Extensions;
 using Windows.ApplicationModel.Activation;

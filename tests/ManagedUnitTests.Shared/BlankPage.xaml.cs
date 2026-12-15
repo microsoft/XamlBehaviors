@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 #if WinUI
 using Microsoft.UI.Xaml.Controls;
 #else
