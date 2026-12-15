@@ -1,9 +1,13 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
-namespace Microsoft.Xaml.Interactivity;
-
+#if WinUI
+using Microsoft.Windows.ApplicationModel.Resources;
+#else
 using Windows.ApplicationModel.Resources;
+#endif
+
+namespace Microsoft.Xaml.Interactivity;
 
 internal static class ResourceHelper
 {
