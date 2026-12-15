@@ -14,7 +14,7 @@ using Windows.UI.Xaml.Data;
 namespace Microsoft.Xaml.Interactivity;
 
 /// <summary>
-/// Executes a specified <see cref="global::System.Windows.Input.ICommand"/> when invoked.
+/// Executes a specified <see cref="ICommand"/> when invoked.
 /// </summary>
 public sealed class InvokeCommandAction : DependencyObject, IAction
 {
@@ -73,7 +73,7 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     }
 
     /// <summary>
-    /// Gets or sets the parameter that is passed to <see cref="global::System.Windows.Input.ICommand.Execute(object)"/>.
+    /// Gets or sets the parameter that is passed to <see cref="ICommand.Execute(object)"/>.
     /// If this is not set, the parameter from the <seealso cref="Execute(object, object)"/> method will be used.
     /// This is an optional dependency property.
     /// </summary>
@@ -118,7 +118,7 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// <summary>
     /// Executes the action.
     /// </summary>
-    /// <param name="sender">The <see cref="global::System.Object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object.</param>
+    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object.</param>
     /// <param name="parameter">The value of this parameter is determined by the caller.</param>
     /// <returns>True if the command is successfully executed; else false.</returns>
     public object Execute(object sender, object parameter)

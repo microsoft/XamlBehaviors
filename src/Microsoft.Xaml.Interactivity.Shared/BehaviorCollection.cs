@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using Windows.ApplicationModel;
 using Windows.Foundation.Collections;
 
 #if WinUI
@@ -71,7 +72,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
         }
 
         // Behaviors are not attached in the designer
-        if (global::Windows.ApplicationModel.DesignMode.DesignModeEnabled)
+        if (DesignMode.DesignModeEnabled)
         {
             return;
         }

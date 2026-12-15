@@ -3,6 +3,7 @@
 
 using System;
 using System.Globalization;
+using Windows.ApplicationModel;
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -28,7 +29,7 @@ public abstract class Behavior : DependencyObject, IBehavior
     /// <param name="associatedObject">The <see cref="DependencyObject"/> to which to attach.</param>
     public void Attach(DependencyObject associatedObject)
     {
-        if (associatedObject == AssociatedObject || global::Windows.ApplicationModel.DesignMode.DesignModeEnabled)
+        if (associatedObject == AssociatedObject || DesignMode.DesignModeEnabled)
         {
             return;
         }

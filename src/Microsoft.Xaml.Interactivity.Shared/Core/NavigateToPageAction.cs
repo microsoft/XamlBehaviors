@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System;
 using Microsoft.Xaml.Interactivity.Utility;
 #if NET8_0_OR_GREATER
 using WinRT;
@@ -73,7 +74,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     }
 
     /// <summary>
-    /// Gets or sets the parameter which will be passed to the <see cref="Frame.Navigate(global::System.Type,object)"/> method.
+    /// Gets or sets the parameter which will be passed to the <see cref="Frame.Navigate(Type,object)"/> method.
     /// </summary>
     public object Parameter
     {

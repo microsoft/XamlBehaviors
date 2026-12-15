@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using Windows.ApplicationModel;
 #if NET8_0_OR_GREATER
 using WinRT;
 #endif
@@ -76,7 +77,7 @@ public static class Interaction
     {
         List<object> results = [];
 
-        if (actions == null || global::Windows.ApplicationModel.DesignMode.DesignModeEnabled)
+        if (actions == null || DesignMode.DesignModeEnabled)
         {
             return results;
         }

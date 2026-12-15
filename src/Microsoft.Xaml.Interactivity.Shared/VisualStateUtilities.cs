@@ -31,7 +31,7 @@ public static class VisualStateUtilities
     /// <param name="stateName">The state to transition to.</param>
     /// <param name="useTransitions">True to use a <see cref="VisualTransition"/> to transition between states; otherwise, false.</param>
     /// <returns>True if the <paramref name="control"/> is successfully transitioned to the new state; otherwise, false.</returns>
-    /// <exception cref="global::System.ArgumentNullException"><paramref name="control"/> or <paramref name="stateName"/> is null.</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="control"/> or <paramref name="stateName"/> is null.</exception>
     public static bool GoToState(Control control, string stateName, bool useTransitions)
     {
         if (control == null)
@@ -53,7 +53,7 @@ public static class VisualStateUtilities
     /// </summary>
     /// <param name="element">The <see cref="FrameworkElement"/> from which to get the VisualStateManager.VisualStateGroups.</param>
     /// <returns>The list of VisualStateGroups in the given element.</returns>
-    /// <exception cref="global::System.ArgumentNullException"><paramref name="element"/> is null.</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="element"/> is null.</exception>
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 #endif
@@ -86,7 +86,7 @@ public static class VisualStateUtilities
     /// </summary>
     /// <param name="element">The <see cref="FrameworkElement"/> from which to find the nearest stateful control.</param>
     /// <returns>The nearest <see cref="Control"/> that contains visual states; else null.</returns>
-    /// <exception cref="global::System.ArgumentNullException"><paramref name="element"/> is null.</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="element"/> is null.</exception>
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     [DynamicWindowsRuntimeCast(typeof(Control))]
