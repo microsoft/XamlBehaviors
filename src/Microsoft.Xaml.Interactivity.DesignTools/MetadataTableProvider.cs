@@ -20,10 +20,7 @@ internal partial class MetadataTableProvider : IProvideAttributeTable
     {
         get
         {
-            if (_attributeTableBuilder == null)
-            {
-                _attributeTableBuilder = new AttributeTableBuilder();
-            }
+            _attributeTableBuilder ??= new AttributeTableBuilder();
 
             #region IncrementalUpdateBehavior
             AddAttributes(Targets.IncrementalUpdateBehavior, new DescriptionAttribute(Resources.Description_IncrementalUpdateBehavior));
