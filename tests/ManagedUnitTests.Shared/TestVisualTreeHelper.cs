@@ -28,8 +28,7 @@ internal class TestVisualTreeHelper : IVisualTreeHelper
 
     public DependencyObject GetParent(DependencyObject child)
     {
-        DependencyObject parent;
-        this._parents.TryGetValue(child, out parent);
+        this._parents.TryGetValue(child, out DependencyObject parent);
         return parent;
     }
 

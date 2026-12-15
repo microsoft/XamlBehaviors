@@ -391,11 +391,9 @@ public partial class BoolToTestParameterConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, string language)
     {
-        bool boolValue;
-        bool boolParameter;
         if (value == null ||
-            !bool.TryParse(value.ToString(), out boolValue) ||
-            !bool.TryParse(parameter.ToString(), out boolParameter))
+            !bool.TryParse(value.ToString(), out bool boolValue) ||
+            !bool.TryParse(parameter.ToString(), out bool boolParameter))
         {
             return null;
         }
