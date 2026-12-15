@@ -176,18 +176,12 @@ public class EventObjectStub : DependencyObject
 
     public void FireStubEvent2()
     {
-        if (this.StubEvent2 != null)
-        {
-            this.StubEvent2(this, new EventArgs());
-        }
+        this.StubEvent2?.Invoke(this, new EventArgs());
     }
 
     public void FireIntEvent()
     {
-        if (this.IntEvent != null)
-        {
-            this.IntEvent(0);
-        }
+        this.IntEvent?.Invoke(0);
     }
 }
 
@@ -198,10 +192,7 @@ public class ClrEventClassStub
 
     public void Fire()
     {
-        if (this.Event != null)
-        {
-            this.Event(this, EventArgs.Empty);
-        }
+        this.Event?.Invoke(this, EventArgs.Empty);
     }
 }
 
