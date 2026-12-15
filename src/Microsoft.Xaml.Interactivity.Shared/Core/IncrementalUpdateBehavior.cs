@@ -45,7 +45,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
         typeof(IncrementalUpdateBehavior),
         new PropertyMetadata(null, new PropertyChangedCallback(IncrementalUpdateBehavior.OnIncrementalUpdaterChanged)));
 
-    private IncrementalUpdater _updater = null;
+    private IncrementalUpdater _updater;
 
     /// <summary>
     /// Gets or sets the relative priority of this incremental update. Lower Phase values are addressed first.
@@ -164,7 +164,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 
     private class IncrementalUpdater
     {
-        private ListViewBase _associatedListViewBase = null;
+        private ListViewBase _associatedListViewBase;
         private readonly Dictionary<UIElement, ElementCacheRecord> _elementCache = [];
 
         private class PhasedElementRecord
