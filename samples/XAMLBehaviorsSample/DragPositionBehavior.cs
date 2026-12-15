@@ -22,7 +22,7 @@ public class DragPositionBehavior : DependencyObject, IBehavior
         if (associatedObject != AssociatedObject)
         {
             AssociatedObject = associatedObject;
-            var fe = AssociatedObject as FrameworkElement;
+            FrameworkElement fe = AssociatedObject as FrameworkElement;
             if (fe != null)
             {
                 fe.PointerPressed += fe_PointerPressed;
@@ -36,7 +36,7 @@ public class DragPositionBehavior : DependencyObject, IBehavior
     private int pointerId = -1;
     private void fe_PointerPressed(object sender, PointerRoutedEventArgs e)
     {
-        var fe = AssociatedObject as FrameworkElement;
+        FrameworkElement fe = AssociatedObject as FrameworkElement;
         parent = (UIElement)fe.Parent;
 
         if (!(fe.RenderTransform is TranslateTransform))
@@ -51,16 +51,16 @@ public class DragPositionBehavior : DependencyObject, IBehavior
         if (args.Pointer.PointerId != pointerId)
             return;
 
-        var fe = AssociatedObject as FrameworkElement;
-        var pos = args.GetCurrentPoint(parent).Position;
-        var tr = (TranslateTransform)fe.RenderTransform;
+        FrameworkElement fe = AssociatedObject as FrameworkElement;
+        Point pos = args.GetCurrentPoint(parent).Position;
+        TranslateTransform tr = (TranslateTransform)fe.RenderTransform;
         tr.X += pos.X - prevPoint.X;
         tr.Y += pos.Y - prevPoint.Y;
         prevPoint = pos;
     }
     private void fe_PointerReleased(object sender, PointerRoutedEventArgs e)
     {
-        var fe = AssociatedObject as FrameworkElement;
+        FrameworkElement fe = AssociatedObject as FrameworkElement;
         if (e.Pointer.PointerId != pointerId)
             return;
         parent.PointerMoved -= move;
@@ -68,7 +68,7 @@ public class DragPositionBehavior : DependencyObject, IBehavior
     }
     public void Detach()
     {
-        var fe = AssociatedObject as FrameworkElement;
+        FrameworkElement fe = AssociatedObject as FrameworkElement;
         if (fe != null)
         {
             fe.PointerPressed -= fe_PointerPressed;
