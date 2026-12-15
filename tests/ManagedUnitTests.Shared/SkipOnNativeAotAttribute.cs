@@ -25,15 +25,10 @@ public sealed class SkipOnNativeAotAttribute : ConditionBaseAttribute
 
     public override string GroupName => nameof(SkipOnNativeAotAttribute);
 
-    public override bool IsConditionMet
-    {
-        get
-        {
+    public override bool IsConditionMet =>
 #if NET8_0_OR_GREATER
-            return !RuntimeFeature.IsDynamicCodeSupported;
+        !RuntimeFeature.IsDynamicCodeSupported;
 #else
-            return false;
+        false;
 #endif
-        }
-    }
 }

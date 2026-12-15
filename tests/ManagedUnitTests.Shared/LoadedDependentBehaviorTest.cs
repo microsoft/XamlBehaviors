@@ -59,10 +59,7 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
     public bool ThrowOnUnloaded { get; set; }
 
     // Whether the recorded hooks leave the behavior loaded, as they are strictly paired
-    public bool ReportedLoaded
-    {
-        get { return this.Calls.Count % 2 == 1; }
-    }
+    public bool ReportedLoaded => this.Calls.Count % 2 == 1;
 
     protected override void OnAssociatedObjectLoaded()
     {
