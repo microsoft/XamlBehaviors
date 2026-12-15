@@ -1113,12 +1113,14 @@ public class LoadedDependentBehaviorTest
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
             Button element = new();
-            RecordingBehavior behavior = new();
-            behavior.UnloadedAction = b =>
+            RecordingBehavior behavior = new()
             {
-                // The behavior is still attached to the element, so this does nothing
-                b.Attach(element);
-                b.Detach();
+                UnloadedAction = b =>
+                {
+                    // The behavior is still attached to the element, so this does nothing
+                    b.Attach(element);
+                    b.Detach();
+                }
             };
 
             Stage stage = new();

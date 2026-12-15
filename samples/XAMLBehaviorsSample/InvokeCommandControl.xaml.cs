@@ -48,10 +48,14 @@ public sealed partial class InvokeCommandControl : UserControl, INotifyPropertyC
         this.UpdatePinkCommand.CanExecuteChanged += UpdatePinkCommand_CanExecuteChanged;
 
         this.DataContext = this;
-        darkgreybrush = new SolidColorBrush();
-        darkgreybrush.Color = Color.FromArgb(255, 51, 51, 50);
-        pinkbrush = new SolidColorBrush();
-        pinkbrush.Color = Color.FromArgb(255, 233, 95, 91);
+        darkgreybrush = new SolidColorBrush
+        {
+            Color = Color.FromArgb(255, 51, 51, 50)
+        };
+        pinkbrush = new SolidColorBrush
+        {
+            Color = Color.FromArgb(255, 233, 95, 91)
+        };
     }
 
     private void UpdateCountCommand_CanExecuteChanged(object sender, EventArgs e)

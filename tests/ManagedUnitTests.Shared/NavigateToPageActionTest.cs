@@ -22,8 +22,10 @@ public class NavigateToPageActionTest
     {
         // Arrange
         TestVisualTreeHelper visualTreeHelper = new();
-        NavigateToPageAction action = new(visualTreeHelper);
-        action.TargetPage = NavigateToPageActionTest.TestPageName;
+        NavigateToPageAction action = new(visualTreeHelper)
+        {
+            TargetPage = NavigateToPageActionTest.TestPageName
+        };
         NavigableStub navigateTarget = new();
 
         // Act
@@ -39,8 +41,10 @@ public class NavigateToPageActionTest
     {
         // Arrange
         TestVisualTreeHelper visualTreeHelper = new();
-        NavigateToPageAction action = new(visualTreeHelper);
-        action.TargetPage = NavigateToPageActionTest.TestPageName;
+        NavigateToPageAction action = new(visualTreeHelper)
+        {
+            TargetPage = NavigateToPageActionTest.TestPageName
+        };
         DependencyObject sender = new SimpleDependencyObject();
         NavigableStub navigateTarget = new();
         visualTreeHelper.AddChild(navigateTarget, sender);
@@ -58,8 +62,10 @@ public class NavigateToPageActionTest
     {
         // Arrange
         TestVisualTreeHelper visualTreeHelper = new();
-        NavigateToPageAction action = new(visualTreeHelper);
-        action.TargetPage = NavigateToPageActionTest.TestPageName;
+        NavigateToPageAction action = new(visualTreeHelper)
+        {
+            TargetPage = NavigateToPageActionTest.TestPageName
+        };
         DependencyObject sender = new SimpleDependencyObject();
         DependencyObject parent = new SimpleDependencyObject();
         visualTreeHelper.AddChild(parent, sender);

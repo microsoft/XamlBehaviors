@@ -227,8 +227,10 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            AutoSuggestBox box = new();
-            box.ItemsSource = new ObservableCollection<string> { "first", "second" };
+            AutoSuggestBox box = new()
+            {
+                ItemsSource = new ObservableCollection<string> { "first", "second" }
+            };
 
             StubAction action = new();
             StubCommand command = new();

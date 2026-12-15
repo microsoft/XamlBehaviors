@@ -20,9 +20,10 @@ public class ActionCollectionTest
     [UITestMethod]
     public void Invoke_RelativeSource_Invokes()
     {
-        PlaySoundAction playSoundAction = new();
-
-        playSoundAction.Source = "foo.wav";
+        PlaySoundAction playSoundAction = new()
+        {
+            Source = "foo.wav"
+        };
         bool result = (bool)playSoundAction.Execute(TestUtilities.GetPopupSender(), null);
         Assert.IsTrue(result);
     }
@@ -30,9 +31,10 @@ public class ActionCollectionTest
     [UITestMethod]
     public void Invoke_AbsoluteSource_Invokes()
     {
-        PlaySoundAction playSoundAction = new();
-
-        playSoundAction.Source = "ms-appx:///foo.wav";
+        PlaySoundAction playSoundAction = new()
+        {
+            Source = "ms-appx:///foo.wav"
+        };
         bool result = (bool)playSoundAction.Execute(TestUtilities.GetPopupSender(), null);
         Assert.IsTrue(result);
     }
