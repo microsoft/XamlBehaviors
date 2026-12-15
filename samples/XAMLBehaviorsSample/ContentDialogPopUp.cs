@@ -7,9 +7,9 @@ using Microsoft.UI.Xaml;
 
 namespace XAMLBehaviorsSample;
 
-class ContentDialogPopUp : DependencyObject, IAction
+internal class ContentDialogPopUp : DependencyObject, IAction
 {
-    ContentDialogSample samplecd;
+    private ContentDialogSample samplecd;
 
     public object Execute(object sender, object parameter)
     {

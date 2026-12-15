@@ -31,10 +31,10 @@ public class DragPositionBehavior : DependencyObject, IBehavior
         }
     }
 
-    UIElement parent = null;
-    Point prevPoint;
-    int pointerId = -1;
-    void fe_PointerPressed(object sender, PointerRoutedEventArgs e)
+    private UIElement parent = null;
+    private Point prevPoint;
+    private int pointerId = -1;
+    private void fe_PointerPressed(object sender, PointerRoutedEventArgs e)
     {
         var fe = AssociatedObject as FrameworkElement;
         parent = (UIElement)fe.Parent;
@@ -58,7 +58,7 @@ public class DragPositionBehavior : DependencyObject, IBehavior
         tr.Y += pos.Y - prevPoint.Y;
         prevPoint = pos;
     }
-    void fe_PointerReleased(object sender, PointerRoutedEventArgs e)
+    private void fe_PointerReleased(object sender, PointerRoutedEventArgs e)
     {
         var fe = AssociatedObject as FrameworkElement;
         if (e.Pointer.PointerId != pointerId)

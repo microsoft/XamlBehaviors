@@ -12,7 +12,7 @@ namespace ManagedUnitTests;
 /// <summary>
 /// The test app. It is the Microsoft.Testing.Platform host, so it runs the tests when it is launched.
 /// </summary>
-sealed partial class App : Application
+public sealed partial class App : Application
 {
     public App()
     {
