@@ -40,11 +40,11 @@ public class EventTriggerBehaviorsTest
     [UITestMethod]
     public void Checked_And_Unchecked_ExecuteTheActionsWhenTheStateChanges()
     {
-        ToggleButton button = new ToggleButton();
-        StubAction checkedAction = new StubAction();
-        StubAction uncheckedAction = new StubAction();
-        CheckedTriggerBehavior checkedTrigger = new CheckedTriggerBehavior();
-        UncheckedTriggerBehavior uncheckedTrigger = new UncheckedTriggerBehavior();
+        ToggleButton button = new();
+        StubAction checkedAction = new();
+        StubAction uncheckedAction = new();
+        CheckedTriggerBehavior checkedTrigger = new();
+        UncheckedTriggerBehavior uncheckedTrigger = new();
         checkedTrigger.Actions.Add(checkedAction);
         uncheckedTrigger.Actions.Add(uncheckedAction);
         Interaction.GetBehaviors(button).Add(checkedTrigger);
@@ -74,12 +74,12 @@ public class EventTriggerBehaviorsTest
     [UITestMethod]
     public void SelectionChanged_ExecutesTheActionsWhenTheSelectionChanges()
     {
-        ListBox list = new ListBox();
+        ListBox list = new();
         list.Items.Add("first");
         list.Items.Add("second");
 
-        StubAction action = new StubAction();
-        SelectionChangedTriggerBehavior trigger = new SelectionChangedTriggerBehavior();
+        StubAction action = new();
+        SelectionChangedTriggerBehavior trigger = new();
         trigger.Actions.Add(action);
         Interaction.GetBehaviors(list).Add(trigger);
 
@@ -106,13 +106,13 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            ListView list = new ListView { IsItemClickEnabled = true };
+            ListView list = new() { IsItemClickEnabled = true };
             list.Items.Add("first");
             list.Items.Add("second");
 
-            StubAction action = new StubAction();
-            StubCommand command = new StubCommand();
-            ItemClickTriggerBehavior trigger = new ItemClickTriggerBehavior { UseClickedItem = useClickedItem };
+            StubAction action = new();
+            StubCommand command = new();
+            ItemClickTriggerBehavior trigger = new() { UseClickedItem = useClickedItem };
             trigger.Actions.Add(action);
             trigger.Actions.Add(new InvokeCommandAction { Command = command });
             Interaction.GetBehaviors(list).Add(trigger);
@@ -227,12 +227,12 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            AutoSuggestBox box = new AutoSuggestBox();
+            AutoSuggestBox box = new();
             box.ItemsSource = new ObservableCollection<string> { "first", "second" };
 
-            StubAction action = new StubAction();
-            StubCommand command = new StubCommand();
-            SuggestionChosenTriggerBehavior trigger = new SuggestionChosenTriggerBehavior { UseSelectedItem = useSelectedItem };
+            StubAction action = new();
+            StubCommand command = new();
+            SuggestionChosenTriggerBehavior trigger = new() { UseSelectedItem = useSelectedItem };
             trigger.Actions.Add(action);
             trigger.Actions.Add(new InvokeCommandAction { Command = command });
             Interaction.GetBehaviors(box).Add(trigger);
@@ -291,9 +291,9 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            AutoSuggestBox box = new AutoSuggestBox { Text = "query", QueryIcon = new SymbolIcon(Symbol.Find) };
-            StubAction action = new StubAction();
-            QuerySubmittedTriggerBehavior trigger = new QuerySubmittedTriggerBehavior();
+            AutoSuggestBox box = new() { Text = "query", QueryIcon = new SymbolIcon(Symbol.Find) };
+            StubAction action = new();
+            QuerySubmittedTriggerBehavior trigger = new();
             trigger.Actions.Add(action);
             Interaction.GetBehaviors(box).Add(trigger);
 
@@ -342,13 +342,13 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubAction action = new StubAction();
-            ClickTriggerBehavior trigger = new ClickTriggerBehavior();
+            Button button = new();
+            StubAction action = new();
+            ClickTriggerBehavior trigger = new();
             trigger.Actions.Add(action);
             Interaction.GetBehaviors(button).Add(trigger);
 
-            ButtonAutomationPeer peer = new ButtonAutomationPeer(button);
+            ButtonAutomationPeer peer = new(button);
             IInvokeProvider provider = (IInvokeProvider)peer.GetPattern(PatternInterface.Invoke);
 
             provider.Invoke();
@@ -366,8 +366,8 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Border border = new Border { Width = 10, Height = 10 };
-            StubAction action = new StubAction();
+            Border border = new() { Width = 10, Height = 10 };
+            StubAction action = new();
             Popup popup = TestUtilities.CreatePopup(border);
 
             try
@@ -376,7 +376,7 @@ public class EventTriggerBehaviorsTest
                 await TestUtilities.WaitUntilAsync(() => border.ActualWidth == 10, "The element should be laid out.");
                 await Task.Delay(QuietPeriodMilliseconds);
 
-                SizeChangedTriggerBehavior trigger = new SizeChangedTriggerBehavior();
+                SizeChangedTriggerBehavior trigger = new();
                 trigger.Actions.Add(action);
                 Interaction.GetBehaviors(border).Add(trigger);
 
@@ -400,11 +400,11 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            StackPanel parent = new StackPanel();
-            Button button = new Button();
+            StackPanel parent = new();
+            Button button = new();
             parent.Children.Add(button);
 
-            StubAction action = new StubAction();
+            StubAction action = new();
             Interaction.GetBehaviors(button).Add(CreateLoadedTrigger(action));
 
             Popup popup = TestUtilities.CreatePopup(parent);
@@ -435,12 +435,12 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             Interaction.GetBehaviors(button).Add(CreateLoadedTrigger(action));
 
             // These are added after the handlers of Interaction and the trigger, so they run after them
-            LoadTracker tracker = new LoadTracker(button);
+            LoadTracker tracker = new(button);
 
             Popup popup = TestUtilities.CreatePopup(button);
 
@@ -478,9 +478,9 @@ public class EventTriggerBehaviorsTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            LoadTracker tracker = new LoadTracker(button);
-            StubAction action = new StubAction();
+            Button button = new();
+            LoadTracker tracker = new(button);
+            StubAction action = new();
             Popup popup = TestUtilities.CreatePopup(button);
 
             try
@@ -529,8 +529,8 @@ public class EventTriggerBehaviorsTest
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
             // Nothing detaches the trigger when the element is unloaded, so it has to stay subscribed even though the element was loaded when it was attached
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             LoadedTriggerBehavior trigger = CreateLoadedTrigger(action);
             Popup popup = TestUtilities.CreatePopup(button);
 
@@ -569,9 +569,9 @@ public class EventTriggerBehaviorsTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            ThrowingAction action = new ThrowingAction();
-            LoadedTriggerBehavior trigger = new LoadedTriggerBehavior();
+            Button button = new();
+            ThrowingAction action = new();
+            LoadedTriggerBehavior trigger = new();
             trigger.Actions.Add(action);
             Popup popup = TestUtilities.CreatePopup(button);
 
@@ -605,11 +605,11 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             UnloadedTriggerBehavior trigger = CreateUnloadedTrigger(action);
             Interaction.GetBehaviors(button).Add(trigger);
-            LoadTracker tracker = new LoadTracker(button);
+            LoadTracker tracker = new(button);
             Popup popup = TestUtilities.CreatePopup(button);
 
             try
@@ -641,10 +641,10 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             Interaction.GetBehaviors(button).Add(CreateUnloadedTrigger(action));
-            LoadTracker tracker = new LoadTracker(button);
+            LoadTracker tracker = new(button);
             Popup popup = TestUtilities.CreatePopup(button);
 
             try
@@ -687,10 +687,10 @@ public class EventTriggerBehaviorsTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             Interaction.GetBehaviors(button).Add(CreateUnloadedTrigger(action));
-            LoadTracker tracker = new LoadTracker(button);
+            LoadTracker tracker = new(button);
             Popup popup = TestUtilities.CreatePopup(button);
 
             try
@@ -727,11 +727,11 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             Interaction.GetBehaviors(button).Add(CreateUnloadedTrigger(action));
 
-            Border parent = new Border { Child = button };
+            Border parent = new() { Child = button };
             parent.Child = null;
 
             await Task.Delay(QuietPeriodMilliseconds);
@@ -757,10 +757,10 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            ItemsView view = new ItemsView { IsItemInvokedEnabled = true, ItemsSource = new ObservableCollection<string> { "first", "second" } };
-            StubAction action = new StubAction();
-            StubCommand command = new StubCommand();
-            ItemInvokedTriggerBehavior trigger = new ItemInvokedTriggerBehavior { UseInvokedItem = useInvokedItem };
+            ItemsView view = new() { IsItemInvokedEnabled = true, ItemsSource = new ObservableCollection<string> { "first", "second" } };
+            StubAction action = new();
+            StubCommand command = new();
+            ItemInvokedTriggerBehavior trigger = new() { UseInvokedItem = useInvokedItem };
             trigger.Actions.Add(action);
             trigger.Actions.Add(new InvokeCommandAction { Command = command });
             Interaction.GetBehaviors(view).Add(trigger);
@@ -840,7 +840,7 @@ public class EventTriggerBehaviorsTest
 #endif
     public void Markup_ItemInvokedTrigger_IsCreatedAndAttachedToItsHost()
     {
-        ItemsViewTriggerMarkupPage page = new ItemsViewTriggerMarkupPage();
+        ItemsViewTriggerMarkupPage page = new();
 
         AssertAttached<ItemInvokedTriggerBehavior>((DependencyObject)page.FindName("ItemsViewHost"));
         Assert.IsTrue(GetTrigger<ItemInvokedTriggerBehavior>((DependencyObject)page.FindName("ItemsViewHost")).UseInvokedItem, "The property should be set from markup.");
@@ -853,7 +853,7 @@ public class EventTriggerBehaviorsTest
 #endif
     public void Markup_EveryTrigger_IsCreatedAndAttachedToItsHost()
     {
-        TriggerMarkupPage page = new TriggerMarkupPage();
+        TriggerMarkupPage page = new();
 
         DependencyObject frameworkElementHost = (DependencyObject)page.FindName("FrameworkElementHost");
         AssertAttached<LoadedTriggerBehavior>(frameworkElementHost);
@@ -929,7 +929,7 @@ public class EventTriggerBehaviorsTest
     [UITestMethod]
     public void Trigger_AttachedToAnElementOfAnotherType_Throws()
     {
-        ClickTriggerBehavior trigger = new ClickTriggerBehavior();
+        ClickTriggerBehavior trigger = new();
 
         TestUtilities.AssertThrowsInvalidOperationException(() => trigger.Attach(new Border()));
 
@@ -946,8 +946,8 @@ public class EventTriggerBehaviorsTest
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
             // The element has no handler for Loaded, so the trigger registers the first one
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             LoadedTriggerBehavior trigger = CreateLoadedTrigger(action);
             Popup popup = TestUtilities.CreatePopup(button);
 
@@ -977,7 +977,7 @@ public class EventTriggerBehaviorsTest
 
     private static LoadedTriggerBehavior CreateLoadedTrigger(StubAction action)
     {
-        LoadedTriggerBehavior trigger = new LoadedTriggerBehavior();
+        LoadedTriggerBehavior trigger = new();
         trigger.Actions.Add(action);
 
         return trigger;
@@ -985,7 +985,7 @@ public class EventTriggerBehaviorsTest
 
     private static UnloadedTriggerBehavior CreateUnloadedTrigger(StubAction action)
     {
-        UnloadedTriggerBehavior trigger = new UnloadedTriggerBehavior();
+        UnloadedTriggerBehavior trigger = new();
         trigger.Actions.Add(action);
 
         return trigger;

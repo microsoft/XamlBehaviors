@@ -25,8 +25,8 @@ public partial class UnitTestApp : Application
     {
         // The window content must not implement INavigate (like a Frame does). NavigateToPageAction navigates the
         // content of the window when it is one, and its tests rely on the sender (and its ancestors) being used instead.
-        Grid content = new Grid();
-        TaskCompletionSource loaded = new TaskCompletionSource();
+        Grid content = new();
+        TaskCompletionSource loaded = new();
         content.Loaded += (sender, e) => loaded.TrySetResult();
 
         _window = new Window { Content = content };

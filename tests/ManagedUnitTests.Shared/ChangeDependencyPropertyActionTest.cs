@@ -30,9 +30,9 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void Execute_ExplicitTarget_SetsValueOnTarget()
     {
-        Border sender = new Border();
-        Border target = new Border();
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction
+        Border sender = new();
+        Border target = new();
+        ChangeDependencyPropertyAction action = new()
         {
             DependencyProperty = UIElement.OpacityProperty,
             TargetObject = target,
@@ -49,8 +49,8 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void Execute_NoTarget_SetsValueOnSender()
     {
-        Border sender = new Border();
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction
+        Border sender = new();
+        ChangeDependencyPropertyAction action = new()
         {
             DependencyProperty = UIElement.VisibilityProperty,
             Value = Visibility.Collapsed
@@ -65,8 +65,8 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void Execute_TargetExplicitlyNull_ReturnsFalseAndDoesNotUseSender()
     {
-        Border sender = new Border();
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction
+        Border sender = new();
+        ChangeDependencyPropertyAction action = new()
         {
             DependencyProperty = UIElement.OpacityProperty,
             TargetObject = null,
@@ -82,7 +82,7 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void Execute_NullDependencyProperty_ReturnsFalse()
     {
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { Value = 0.25 };
+        ChangeDependencyPropertyAction action = new() { Value = 0.25 };
 
         Assert.IsFalse((bool)action.Execute(new Border(), null));
     }
@@ -90,7 +90,7 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void Execute_NullSender_ReturnsFalse()
     {
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = UIElement.OpacityProperty, Value = 0.25 };
+        ChangeDependencyPropertyAction action = new() { DependencyProperty = UIElement.OpacityProperty, Value = 0.25 };
 
         Assert.IsFalse((bool)action.Execute(null, null));
     }
@@ -98,7 +98,7 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void Execute_SenderIsNotADependencyObject_ReturnsFalse()
     {
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = UIElement.OpacityProperty, Value = 0.25 };
+        ChangeDependencyPropertyAction action = new() { DependencyProperty = UIElement.OpacityProperty, Value = 0.25 };
 
         Assert.IsFalse((bool)action.Execute(new object(), null));
     }
@@ -106,9 +106,9 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void Execute_ReferenceTypeProperty_SetsAndClearsValue()
     {
-        Border target = new Border();
-        SolidColorBrush brush = new SolidColorBrush();
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = Border.BackgroundProperty, Value = brush };
+        Border target = new();
+        SolidColorBrush brush = new();
+        ChangeDependencyPropertyAction action = new() { DependencyProperty = Border.BackgroundProperty, Value = brush };
 
         Assert.IsTrue((bool)action.Execute(target, null));
         Assert.AreSame(brush, target.Background);
@@ -122,8 +122,8 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void Execute_StringAndObjectProperties_AcceptValues()
     {
-        TextBlock textBlock = new TextBlock();
-        Border border = new Border();
+        TextBlock textBlock = new();
+        Border border = new();
 
         Assert.IsTrue((bool)new ChangeDependencyPropertyAction { DependencyProperty = TextBlock.TextProperty, Value = "text" }.Execute(textBlock, null));
         Assert.IsTrue((bool)new ChangeDependencyPropertyAction { DependencyProperty = FrameworkElement.TagProperty, Value = "tag" }.Execute(border, null));
@@ -135,8 +135,8 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void Execute_AttachedProperty_SetsValue()
     {
-        Border target = new Border();
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = Grid.RowProperty, Value = 3 };
+        Border target = new();
+        ChangeDependencyPropertyAction action = new() { DependencyProperty = Grid.RowProperty, Value = 3 };
 
         Assert.IsTrue((bool)action.Execute(target, null));
         Assert.AreEqual(3, Grid.GetRow(target));
@@ -145,8 +145,8 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void Execute_ValueIsAStringForAnEnumProperty_Throws()
     {
-        Border sender = new Border();
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = UIElement.VisibilityProperty, Value = "Collapsed" };
+        Border sender = new();
+        ChangeDependencyPropertyAction action = new() { DependencyProperty = UIElement.VisibilityProperty, Value = "Collapsed" };
 
         TestUtilities.AssertThrowsArgumentException(() => action.Execute(sender, null));
         Assert.AreEqual(Visibility.Visible, sender.Visibility);
@@ -156,8 +156,8 @@ public class ChangeDependencyPropertyActionTest
     public void Execute_ValueIsAStringForABooleanProperty_Throws()
     {
         // The framework terminates the process for this one
-        Border sender = new Border();
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = UIElement.IsHitTestVisibleProperty, Value = "False" };
+        Border sender = new();
+        ChangeDependencyPropertyAction action = new() { DependencyProperty = UIElement.IsHitTestVisibleProperty, Value = "False" };
 
         TestUtilities.AssertThrowsArgumentException(() => action.Execute(sender, null));
         Assert.IsTrue(sender.IsHitTestVisible);
@@ -167,8 +167,8 @@ public class ChangeDependencyPropertyActionTest
     public void Execute_ValueHasAnotherValueType_Throws()
     {
         // The framework silently ignores an int for a double
-        Border sender = new Border();
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = UIElement.OpacityProperty, Value = 0 };
+        Border sender = new();
+        ChangeDependencyPropertyAction action = new() { DependencyProperty = UIElement.OpacityProperty, Value = 0 };
 
         TestUtilities.AssertThrowsArgumentException(() => action.Execute(sender, null));
         Assert.AreEqual(1.0, sender.Opacity);
@@ -180,7 +180,7 @@ public class ChangeDependencyPropertyActionTest
         // The framework throws for these, none of them terminates the process
         foreach (DependencyProperty property in new[] { UIElement.OpacityProperty, UIElement.IsHitTestVisibleProperty, UIElement.VisibilityProperty })
         {
-            ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = property };
+            ChangeDependencyPropertyAction action = new() { DependencyProperty = property };
 
             TestUtilities.AssertThrowsArgumentException(() => action.Execute(new Border(), null));
         }
@@ -189,8 +189,8 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void Execute_NullableValueTypeProperty_AcceptsNullAndValue()
     {
-        CheckBox target = new CheckBox { IsChecked = true };
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = ToggleButton.IsCheckedProperty };
+        CheckBox target = new() { IsChecked = true };
+        ChangeDependencyPropertyAction action = new() { DependencyProperty = ToggleButton.IsCheckedProperty };
 
         Assert.IsTrue((bool)action.Execute(target, null));
         Assert.IsNull(target.IsChecked);
@@ -204,8 +204,8 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void Execute_CustomEnumProperty_ValidatesAndSetsValue()
     {
-        CustomDependencyObject target = new CustomDependencyObject();
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = CustomDependencyObject.ModeProperty, Value = CustomMode.Second };
+        CustomDependencyObject target = new();
+        ChangeDependencyPropertyAction action = new() { DependencyProperty = CustomDependencyObject.ModeProperty, Value = CustomMode.Second };
 
         Assert.IsTrue((bool)action.Execute(target, null));
         Assert.AreEqual(CustomMode.Second, target.Mode);
@@ -220,8 +220,8 @@ public class ChangeDependencyPropertyActionTest
     public void Execute_ObjectPropertyWithAValueTypeDefault_OnlyAcceptsThatTypeOrNull()
     {
         // Known limitation: the type of the property is not available, so the one of its default value is enforced
-        CustomDependencyObject target = new CustomDependencyObject();
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = CustomDependencyObject.ObjectProperty, Value = 42 };
+        CustomDependencyObject target = new();
+        ChangeDependencyPropertyAction action = new() { DependencyProperty = CustomDependencyObject.ObjectProperty, Value = 42 };
 
         Assert.IsTrue((bool)action.Execute(target, null));
         Assert.AreEqual(42, target.GetValue(CustomDependencyObject.ObjectProperty));
@@ -240,8 +240,8 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void Execute_ObjectPropertyWithANullDefault_AcceptsAnyValue()
     {
-        CustomDependencyObject target = new CustomDependencyObject();
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { DependencyProperty = CustomDependencyObject.AnyProperty, Value = "text" };
+        CustomDependencyObject target = new();
+        ChangeDependencyPropertyAction action = new() { DependencyProperty = CustomDependencyObject.AnyProperty, Value = "text" };
 
         Assert.IsTrue((bool)action.Execute(target, null));
         Assert.AreEqual("text", target.GetValue(CustomDependencyObject.AnyProperty));
@@ -259,7 +259,7 @@ public class ChangeDependencyPropertyActionTest
 #endif
     public void Markup_TypedElementValues_AreSetWithXBind()
     {
-        ActionMarkupPage page = new ActionMarkupPage();
+        ActionMarkupPage page = new();
         Border target = (Border)page.FindName("Target");
 
         ChangeDependencyPropertyAction visibility = (ChangeDependencyPropertyAction)page.FindName("VisibilityAction");
@@ -267,7 +267,7 @@ public class ChangeDependencyPropertyActionTest
         ChangeDependencyPropertyAction isHitTestVisible = (ChangeDependencyPropertyAction)page.FindName("IsHitTestVisibleAction");
         ChangeDependencyPropertyAction padding = (ChangeDependencyPropertyAction)page.FindName("PaddingAction");
 
-        Border sender = new Border();
+        Border sender = new();
 
         Assert.IsTrue((bool)visibility.Execute(sender, null));
         Assert.IsTrue((bool)opacity.Execute(sender, null));
@@ -287,9 +287,9 @@ public class ChangeDependencyPropertyActionTest
 #endif
     public void Markup_StringValueForAnEnumProperty_Throws()
     {
-        ActionMarkupPage page = new ActionMarkupPage();
+        ActionMarkupPage page = new();
         ChangeDependencyPropertyAction action = (ChangeDependencyPropertyAction)page.FindName("StringValueAction");
-        Border sender = new Border();
+        Border sender = new();
 
         TestUtilities.AssertThrowsArgumentException(() => action.Execute(sender, null));
         Assert.AreEqual(Visibility.Visible, sender.Visibility);
@@ -298,11 +298,11 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void DependencyProperty_CanBeBound()
     {
-        Border source = new Border { Tag = UIElement.OpacityProperty };
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { Value = 0.25 };
+        Border source = new() { Tag = UIElement.OpacityProperty };
+        ChangeDependencyPropertyAction action = new() { Value = 0.25 };
         BindingOperations.SetBinding(action, ChangeDependencyPropertyAction.DependencyPropertyProperty, new Binding { Source = source, Path = new PropertyPath("Tag") });
 
-        Border target = new Border();
+        Border target = new();
 
         Assert.AreSame(UIElement.OpacityProperty, action.DependencyProperty);
         Assert.IsTrue((bool)action.Execute(target, null));
@@ -312,11 +312,11 @@ public class ChangeDependencyPropertyActionTest
     [UITestMethod]
     public void DependencyProperty_BoundToAnotherType_ReturnsFalse()
     {
-        Border source = new Border { Tag = "Opacity" };
-        ChangeDependencyPropertyAction action = new ChangeDependencyPropertyAction { Value = 0.25 };
+        Border source = new() { Tag = "Opacity" };
+        ChangeDependencyPropertyAction action = new() { Value = 0.25 };
         BindingOperations.SetBinding(action, ChangeDependencyPropertyAction.DependencyPropertyProperty, new Binding { Source = source, Path = new PropertyPath("Tag") });
 
-        Border target = new Border();
+        Border target = new();
 
         Assert.IsNull(action.DependencyProperty);
         Assert.IsFalse((bool)action.Execute(target, null));

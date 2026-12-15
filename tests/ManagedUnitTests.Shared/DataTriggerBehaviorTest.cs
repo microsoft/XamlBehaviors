@@ -206,7 +206,7 @@ public class DataTriggerBehaviorTest
 
     private static StubAction CreateTrigger(out DataTriggerBehavior trigger)
     {
-        StubAction action = new StubAction();
+        StubAction action = new();
         trigger = new DataTriggerBehavior();
         trigger.Actions.Add(action);
         Interaction.GetBehaviors(new Border()).Add(trigger);

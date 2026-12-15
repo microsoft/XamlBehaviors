@@ -459,7 +459,7 @@ public static class BehaviorTestHelper
 {
     public static T CreateNamedElement<T>(string name) where T : FrameworkElement, new()
     {
-        T frameworkElement = new T()
+        T frameworkElement = new()
         {
             Name = name
         };

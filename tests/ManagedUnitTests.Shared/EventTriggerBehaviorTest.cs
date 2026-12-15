@@ -27,11 +27,11 @@ public class EventTriggerBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            StackPanel parent = new StackPanel();
-            Button button = new Button();
+            StackPanel parent = new();
+            Button button = new();
             parent.Children.Add(button);
 
-            StubAction action = new StubAction();
+            StubAction action = new();
             Interaction.GetBehaviors(button).Add(CreateTrigger(action));
 
             Popup popup = TestUtilities.CreatePopup(parent);
@@ -66,13 +66,13 @@ public class EventTriggerBehaviorTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
+            Button button = new();
             int loadedCount = 0;
 
             // The event is only pending for an element that has a handler for it
             button.Loaded += (sender, args) => loadedCount++;
 
-            StubAction action = new StubAction();
+            StubAction action = new();
             Popup popup = TestUtilities.CreatePopup(button);
 
             try
@@ -102,11 +102,11 @@ public class EventTriggerBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
+            Button button = new();
             int loadedCount = 0;
             button.Loaded += (sender, args) => loadedCount++;
 
-            StubAction action = new StubAction();
+            StubAction action = new();
             Popup popup = TestUtilities.CreatePopup(button);
 
             try
@@ -132,11 +132,11 @@ public class EventTriggerBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
+            Button button = new();
             int loadedCount = 0;
             button.Loaded += (sender, args) => loadedCount++;
 
-            StubAction action = new StubAction();
+            StubAction action = new();
             Interaction.GetBehaviors(button).Add(CreateTrigger(action));
 
             // This is added after the handler in Interaction, so it runs after it
@@ -178,7 +178,7 @@ public class EventTriggerBehaviorTest
 #endif
     private static EventTriggerBehavior CreateTrigger(StubAction action)
     {
-        EventTriggerBehavior trigger = new EventTriggerBehavior();
+        EventTriggerBehavior trigger = new();
         trigger.Actions.Add(action);
 
         return trigger;

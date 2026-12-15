@@ -20,8 +20,8 @@ public class EventTriggerTest
     [UITestMethod]
     public void Attach_RegistersTheEventOnce()
     {
-        EventObjectStub source = new EventObjectStub();
-        RecordingEventTrigger trigger = new RecordingEventTrigger();
+        EventObjectStub source = new();
+        RecordingEventTrigger trigger = new();
 
         trigger.Attach(source);
 
@@ -33,9 +33,9 @@ public class EventTriggerTest
     [UITestMethod]
     public void Detach_UnregistersTheEventOnceWithTheSameSource()
     {
-        EventObjectStub source = new EventObjectStub();
-        RecordingEventTrigger trigger = new RecordingEventTrigger();
-        StubAction action = new StubAction();
+        EventObjectStub source = new();
+        RecordingEventTrigger trigger = new();
+        StubAction action = new();
         trigger.Actions.Add(action);
 
         trigger.Attach(source);
@@ -53,9 +53,9 @@ public class EventTriggerTest
     [UITestMethod]
     public void AttachAndDetachAgain_RegistersAndUnregistersEachTime()
     {
-        EventObjectStub first = new EventObjectStub();
-        EventObjectStub second = new EventObjectStub();
-        RecordingEventTrigger trigger = new RecordingEventTrigger();
+        EventObjectStub first = new();
+        EventObjectStub second = new();
+        RecordingEventTrigger trigger = new();
 
         trigger.Attach(first);
         trigger.Detach();
@@ -69,9 +69,9 @@ public class EventTriggerTest
     [UITestMethod]
     public void Event_ExecutesTheActionsWithTheSenderAndTheArguments()
     {
-        EventObjectStub source = new EventObjectStub();
-        RecordingEventTrigger trigger = new RecordingEventTrigger();
-        StubAction action = new StubAction();
+        EventObjectStub source = new();
+        RecordingEventTrigger trigger = new();
+        StubAction action = new();
         trigger.Actions.Add(action);
 
         trigger.Attach(source);
@@ -85,7 +85,7 @@ public class EventTriggerTest
     [UITestMethod]
     public void Attach_SourceOfAnotherType_ThrowsAndDetachDoesNotUnregister()
     {
-        RecordingEventTrigger trigger = new RecordingEventTrigger();
+        RecordingEventTrigger trigger = new();
 
         TestUtilities.AssertThrowsInvalidOperationException(() => trigger.Attach(new Border()));
 
@@ -99,7 +99,7 @@ public class EventTriggerTest
     [UITestMethod]
     public void Attach_RegisterEventThrows_DetachDoesNotUnregister()
     {
-        RecordingEventTrigger trigger = new RecordingEventTrigger { ThrowOnRegister = true };
+        RecordingEventTrigger trigger = new() { ThrowOnRegister = true };
 
         TestUtilities.AssertThrowsInvalidOperationException(() => trigger.Attach(new EventObjectStub()));
 
@@ -113,9 +113,9 @@ public class EventTriggerTest
     [UITestMethod]
     public void Detach_DuringRegisterEvent_UnregistersOnce()
     {
-        EventObjectStub source = new EventObjectStub();
-        StubAction action = new StubAction();
-        RecordingEventTrigger trigger = new RecordingEventTrigger { RegisterHook = (t, s) => t.Detach() };
+        EventObjectStub source = new();
+        StubAction action = new();
+        RecordingEventTrigger trigger = new() { RegisterHook = (t, s) => t.Detach() };
         trigger.Actions.Add(action);
 
         trigger.Attach(source);
@@ -136,10 +136,10 @@ public class EventTriggerTest
     [UITestMethod]
     public void DetachAndAttachAgain_DuringRegisterEvent_KeepsOneRegistration()
     {
-        EventObjectStub source = new EventObjectStub();
-        StubAction action = new StubAction();
+        EventObjectStub source = new();
+        StubAction action = new();
         bool reattached = false;
-        RecordingEventTrigger trigger = new RecordingEventTrigger();
+        RecordingEventTrigger trigger = new();
         trigger.Actions.Add(action);
         trigger.RegisterHook = (t, s) =>
         {

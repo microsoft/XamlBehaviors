@@ -31,7 +31,7 @@ public class InteractionTest
             new StubBehavior(),
         ];
 
-        Button button = new Button();
+        Button button = new();
         Interaction.SetBehaviors(button, behaviorCollection);
 
         foreach (StubBehavior behavior in behaviorCollection)
@@ -47,7 +47,7 @@ public class InteractionTest
     {
         BehaviorCollection behaviorCollection = [new StubBehavior()];
 
-        Button button = new Button();
+        Button button = new();
         Interaction.SetBehaviors(button, behaviorCollection);
         Interaction.SetBehaviors(button, behaviorCollection);
 
@@ -62,7 +62,7 @@ public class InteractionTest
     {
         BehaviorCollection behaviorCollection = [new StubBehavior()];
 
-        Button button = new Button();
+        Button button = new();
         Interaction.SetBehaviors(button, behaviorCollection);
         Interaction.SetBehaviors(button, null);
 
@@ -78,7 +78,7 @@ public class InteractionTest
     {
         // As long as this doesn't crash/assert, we're good.
 
-        Button button = new Button();
+        Button button = new();
         Interaction.SetBehaviors(button, null);
         Interaction.SetBehaviors(button, null);
         Interaction.SetBehaviors(button, null);
@@ -95,7 +95,7 @@ public class InteractionTest
             new StubBehavior(),
         ];
 
-        Button button = new Button();
+        Button button = new();
         Interaction.SetBehaviors(button, behaviorCollection);
 
         foreach (StubBehavior behavior in behaviorCollection)
@@ -115,8 +115,8 @@ public class InteractionTest
     [UITestMethod]
     public void Unloaded_ElementNotLoaded_DetachedAndAttachedAgainOnLoaded()
     {
-        StubBehavior behavior = new StubBehavior();
-        Button button = new Button();
+        StubBehavior behavior = new();
+        Button button = new();
         Interaction.SetBehaviors(button, [behavior]);
 
         Interaction.FrameworkElement_Unloaded(button, null);
@@ -132,7 +132,7 @@ public class InteractionTest
     [UITestMethod]
     public void LoadedAndUnloaded_NoBehaviorCollection_DoNotCreateOne()
     {
-        Button button = new Button();
+        Button button = new();
 
         Interaction.FrameworkElement_Loaded(button, null);
         Interaction.FrameworkElement_Unloaded(button, null);
@@ -143,10 +143,10 @@ public class InteractionTest
     [UITestMethod]
     public void Unloaded_CollectionAttachedToAnotherElement_NotDetached()
     {
-        StubBehavior behavior = new StubBehavior();
+        StubBehavior behavior = new();
         BehaviorCollection behaviorCollection = [behavior];
-        Button owner = new Button();
-        Button other = new Button();
+        Button owner = new();
+        Button other = new();
         Interaction.SetBehaviors(owner, behaviorCollection);
 
         // Sharing a collection is not supported, but the failed assignment still leaves it set on the second element
@@ -162,10 +162,10 @@ public class InteractionTest
     [UITestMethod]
     public void Loaded_CollectionAttachedToAnotherElement_DoesNotThrow()
     {
-        StubBehavior behavior = new StubBehavior();
+        StubBehavior behavior = new();
         BehaviorCollection behaviorCollection = [behavior];
-        Button owner = new Button();
-        Button other = new Button();
+        Button owner = new();
+        Button other = new();
         Interaction.SetBehaviors(owner, behaviorCollection);
 
         TestUtilities.AssertThrowsInvalidOperationException(() => Interaction.SetBehaviors(other, behaviorCollection));
@@ -187,10 +187,10 @@ public class InteractionTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubBehavior replaced = new StubBehavior();
-            StubBehavior current = new StubBehavior();
-            StubBehavior cleared = new StubBehavior();
+            Button button = new();
+            StubBehavior replaced = new();
+            StubBehavior current = new();
+            StubBehavior cleared = new();
 
             Interaction.SetBehaviors(button, [replaced]);
             Interaction.SetBehaviors(button, [current]);
@@ -241,8 +241,8 @@ public class InteractionTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubBehavior behavior = new StubBehavior();
+            Button button = new();
+            StubBehavior behavior = new();
             Interaction.SetBehaviors(button, [behavior]);
 
             bool loaded = false;
@@ -280,8 +280,8 @@ public class InteractionTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubBehavior behavior = new StubBehavior();
+            Button button = new();
+            StubBehavior behavior = new();
             Interaction.GetBehaviors(button).Add(behavior);
 
             // This is added after the handler in Interaction, so it runs after it
@@ -323,8 +323,8 @@ public class InteractionTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubBehavior behavior = new StubBehavior();
+            Button button = new();
+            StubBehavior behavior = new();
             Interaction.GetBehaviors(button).Add(behavior);
 
             bool loaded = false;
@@ -365,7 +365,7 @@ public class InteractionTest
     {
         ActionCollection actions = [new StubAction(), new StubAction(), new StubAction()];
 
-        Button sender = new Button();
+        Button sender = new();
         string parameterString = "TestString";
 
         Interaction.ExecuteActions(sender, actions, parameterString);

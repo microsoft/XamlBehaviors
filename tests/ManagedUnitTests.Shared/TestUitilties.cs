@@ -74,7 +74,7 @@ public static class TestUtilities
     /// </summary>
     public static Popup CreatePopup(UIElement child)
     {
-        Popup popup = new Popup { Child = child };
+        Popup popup = new() { Child = child };
 
 #if WinUI
         popup.XamlRoot = Window.Content.XamlRoot;
@@ -88,7 +88,7 @@ public static class TestUtilities
     /// </summary>
     public static Task RunOnUIThreadAsync(Func<Task> action)
     {
-        TaskCompletionSource<object> completion = new TaskCompletionSource<object>(TaskCreationOptions.RunContinuationsAsynchronously);
+        TaskCompletionSource<object> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
 #if WinUI
         bool enqueued = UITestMethodAttribute.DispatcherQueue.TryEnqueue(async () =>

@@ -177,7 +177,7 @@ public class LoadedDependentBehaviorTest
     /// </summary>
     private sealed class Stage
     {
-        private readonly Border _border = new Border();
+        private readonly Border _border = new();
         private readonly Popup _popup;
 
         public Stage()
@@ -266,10 +266,10 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -302,9 +302,9 @@ public class LoadedDependentBehaviorTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -334,9 +334,9 @@ public class LoadedDependentBehaviorTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -371,10 +371,10 @@ public class LoadedDependentBehaviorTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
-            Stage otherStage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
+            Stage otherStage = new();
 
             try
             {
@@ -387,7 +387,7 @@ public class LoadedDependentBehaviorTest
                 // This checks that the element does not get the event again, which would run the hooks again.
                 for (int i = 0; i < 3; i++)
                 {
-                    Button other = new Button();
+                    Button other = new();
                     int otherLoaded = 0;
                     other.Loaded += (sender, args) => otherLoaded++;
                     otherStage.Add(other);
@@ -413,9 +413,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -446,12 +446,12 @@ public class LoadedDependentBehaviorTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
+            Button element = new();
 
             // The event is only pending for an element that has a handler for it
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -481,9 +481,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -523,9 +523,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
             bool attachedInHook = false;
             behavior.UnloadedAction = b => attachedInHook = b.AssociatedObject != null;
 
@@ -560,10 +560,10 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -588,9 +588,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -617,10 +617,10 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
+            Button element = new();
+            RecordingBehavior behavior = new();
             Interaction.GetBehaviors(element).Add(behavior);
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
@@ -661,10 +661,10 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -691,9 +691,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            LoadedDependentMarkupPage page = new LoadedDependentMarkupPage();
+            LoadedDependentMarkupPage page = new();
             RecordingBehavior behavior = (RecordingBehavior)page.FindName("Recorder");
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
@@ -730,10 +730,10 @@ public class LoadedDependentBehaviorTest
     {
         await TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             if (useInteraction)
             {
@@ -805,10 +805,10 @@ public class LoadedDependentBehaviorTest
     {
         await TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             if (useInteraction)
             {
@@ -865,9 +865,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Border element = new Border();
-            ButtonOnlyBehavior behavior = new ButtonOnlyBehavior();
-            Stage stage = new Stage();
+            Border element = new();
+            ButtonOnlyBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -896,10 +896,10 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior { ThrowOnLoaded = true };
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new() { ThrowOnLoaded = true };
+            Stage stage = new();
 
             try
             {
@@ -930,9 +930,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior { ThrowOnUnloaded = true };
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new() { ThrowOnUnloaded = true };
+            Stage stage = new();
 
             try
             {
@@ -970,10 +970,10 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior { LoadedAction = b => b.Detach() };
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new() { LoadedAction = b => b.Detach() };
+            Stage stage = new();
 
             try
             {
@@ -1002,9 +1002,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
             bool detach = true;
             behavior.LoadedAction = b =>
             {
@@ -1015,7 +1015,7 @@ public class LoadedDependentBehaviorTest
                 }
             };
 
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
@@ -1049,9 +1049,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior { LoadedAction = b => b.Detach() };
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new() { LoadedAction = b => b.Detach() };
+            Stage stage = new();
 
             try
             {
@@ -1081,9 +1081,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior { UnloadedAction = b => b.Detach() };
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new() { UnloadedAction = b => b.Detach() };
+            Stage stage = new();
 
             try
             {
@@ -1112,8 +1112,8 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
+            Button element = new();
+            RecordingBehavior behavior = new();
             behavior.UnloadedAction = b =>
             {
                 // The behavior is still attached to the element, so this does nothing
@@ -1121,7 +1121,7 @@ public class LoadedDependentBehaviorTest
                 b.Detach();
             };
 
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
@@ -1146,8 +1146,8 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
+            Button element = new();
+            RecordingBehavior behavior = new();
             int loaded = 0;
 
             // The Loaded event is raised from a snapshot of the handlers, so the behavior still gets it after this handler detaches it
@@ -1157,7 +1157,7 @@ public class LoadedDependentBehaviorTest
                 behavior.Detach();
             };
 
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
@@ -1181,9 +1181,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            Button other = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
+            Button element = new();
+            Button other = new();
+            RecordingBehavior behavior = new();
             int loaded = 0;
 
             element.Loaded += (sender, args) =>
@@ -1193,7 +1193,7 @@ public class LoadedDependentBehaviorTest
                 behavior.Attach(other);
             };
 
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
@@ -1218,9 +1218,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            Stage stage = new Stage();
-            RecordingBehavior behavior = new RecordingBehavior { LoadedAction = b => stage.RemoveFromParent() };
+            Button element = new();
+            Stage stage = new();
+            RecordingBehavior behavior = new() { LoadedAction = b => stage.RemoveFromParent() };
 
             try
             {
@@ -1243,9 +1243,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
             int reattached = 0;
             behavior.UnloadedAction = b =>
             {
@@ -1258,7 +1258,7 @@ public class LoadedDependentBehaviorTest
                 }
             };
 
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
@@ -1294,9 +1294,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LoadedOnlyBehavior behavior = new LoadedOnlyBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            LoadedOnlyBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -1327,9 +1327,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            UnloadedOnlyBehavior behavior = new UnloadedOnlyBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            UnloadedOnlyBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
