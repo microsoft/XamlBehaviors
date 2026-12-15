@@ -12,13 +12,11 @@ using WinRT;
 #if WinUI
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using MediaPlayerElement = Microsoft.UI.Xaml.Controls.MediaPlayerElement;
 using Microsoft.UI.Xaml.Controls.Primitives;
 #else
 using Windows.System;
 using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
 using MediaPlayerElement = Windows.UI.Xaml.Controls.MediaPlayerElement;
 using Windows.UI.Xaml.Controls.Primitives;
 #endif

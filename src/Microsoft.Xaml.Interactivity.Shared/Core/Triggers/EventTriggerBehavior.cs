@@ -2,7 +2,9 @@
 // Licensed under the MIT License.
 
 using System;
+#if NET8_0_OR_GREATER
 using System.Diagnostics.CodeAnalysis;
+#endif
 using System.Reflection;
 #if NET8_0_OR_GREATER
 using WinRT;
