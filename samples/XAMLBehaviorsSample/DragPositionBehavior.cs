@@ -40,7 +40,10 @@ public class DragPositionBehavior : DependencyObject, IBehavior
         parent = (UIElement)fe.Parent;
 
         if (!(fe.RenderTransform is TranslateTransform))
+        {
             fe.RenderTransform = new TranslateTransform();
+        }
+
         prevPoint = e.GetCurrentPoint(parent).Position;
         parent.PointerMoved += move;
         pointerId = (int)e.Pointer.PointerId;
@@ -49,7 +52,9 @@ public class DragPositionBehavior : DependencyObject, IBehavior
     private void move(object o, PointerRoutedEventArgs args)
     {
         if (args.Pointer.PointerId != pointerId)
+        {
             return;
+        }
 
         FrameworkElement fe = AssociatedObject as FrameworkElement;
         Point pos = args.GetCurrentPoint(parent).Position;
@@ -62,7 +67,10 @@ public class DragPositionBehavior : DependencyObject, IBehavior
     {
         FrameworkElement fe = AssociatedObject as FrameworkElement;
         if (e.Pointer.PointerId != pointerId)
+        {
             return;
+        }
+
         parent.PointerMoved -= move;
         pointerId = -1;
     }
