@@ -357,7 +357,7 @@ public class InteractionTest
         IEnumerable<object> result = Interaction.ExecuteActions(null, null, null);
 
         Assert.IsNotNull(result);
-        Assert.AreEqual(0, result.Count(), "Calling ExecuteActions with a null ActionCollection should return an empty enumerable.");
+        Assert.IsEmpty(result, "Calling ExecuteActions with a null ActionCollection should return an empty enumerable.");
     }
 
     [UITestMethod]
@@ -392,7 +392,7 @@ public class InteractionTest
 
         List<object> results = [.. Interaction.ExecuteActions(null, actions, null)];
 
-        Assert.AreEqual(expectedReturnValues.Length, results.Count, "Should have the same number of results as IActions.");
+        Assert.HasCount(expectedReturnValues.Length, results, "Should have the same number of results as IActions.");
 
         for (int resultIndex = 0; resultIndex < results.Count; resultIndex++)
         {

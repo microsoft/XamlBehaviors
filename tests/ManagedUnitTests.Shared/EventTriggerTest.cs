@@ -25,9 +25,9 @@ public class EventTriggerTest
 
         trigger.Attach(source);
 
-        Assert.AreEqual(1, trigger.Registered.Count);
+        Assert.HasCount(1, trigger.Registered);
         Assert.AreSame(source, trigger.Registered[0]);
-        Assert.AreEqual(0, trigger.Unregistered.Count);
+        Assert.IsEmpty(trigger.Unregistered);
     }
 
     [UITestMethod]
@@ -42,7 +42,7 @@ public class EventTriggerTest
         trigger.Detach();
         trigger.Detach();
 
-        Assert.AreEqual(1, trigger.Unregistered.Count);
+        Assert.HasCount(1, trigger.Unregistered);
         Assert.AreSame(source, trigger.Unregistered[0]);
 
         source.FireStubEvent();
@@ -89,11 +89,11 @@ public class EventTriggerTest
 
         TestUtilities.AssertThrowsInvalidOperationException(() => trigger.Attach(new Border()));
 
-        Assert.AreEqual(0, trigger.Registered.Count);
+        Assert.IsEmpty(trigger.Registered);
 
         trigger.Detach();
 
-        Assert.AreEqual(0, trigger.Unregistered.Count);
+        Assert.IsEmpty(trigger.Unregistered);
     }
 
     [UITestMethod]
@@ -103,11 +103,11 @@ public class EventTriggerTest
 
         TestUtilities.AssertThrowsInvalidOperationException(() => trigger.Attach(new EventObjectStub()));
 
-        Assert.AreEqual(1, trigger.Registered.Count);
+        Assert.HasCount(1, trigger.Registered);
 
         trigger.Detach();
 
-        Assert.AreEqual(0, trigger.Unregistered.Count);
+        Assert.IsEmpty(trigger.Unregistered);
     }
 
     [UITestMethod]
@@ -121,8 +121,8 @@ public class EventTriggerTest
         trigger.Attach(source);
 
         Assert.IsNull(trigger.AssociatedObject);
-        Assert.AreEqual(1, trigger.Registered.Count);
-        Assert.AreEqual(1, trigger.Unregistered.Count, "The registration made while the trigger was detached should be undone.");
+        Assert.HasCount(1, trigger.Registered);
+        Assert.HasCount(1, trigger.Unregistered, "The registration made while the trigger was detached should be undone.");
 
         source.FireStubEvent();
 
@@ -130,7 +130,7 @@ public class EventTriggerTest
 
         trigger.Detach();
 
-        Assert.AreEqual(1, trigger.Unregistered.Count);
+        Assert.HasCount(1, trigger.Unregistered);
     }
 
     [UITestMethod]
@@ -154,8 +154,8 @@ public class EventTriggerTest
         trigger.Attach(source);
 
         Assert.AreSame(source, trigger.AssociatedObject);
-        Assert.AreEqual(2, trigger.Registered.Count);
-        Assert.AreEqual(1, trigger.Unregistered.Count, "The outer registration was made before the trigger was attached again, so it is undone.");
+        Assert.HasCount(2, trigger.Registered);
+        Assert.HasCount(1, trigger.Unregistered, "The outer registration was made before the trigger was attached again, so it is undone.");
 
         source.FireStubEvent();
 
@@ -164,7 +164,7 @@ public class EventTriggerTest
         trigger.Detach();
         source.FireStubEvent();
 
-        Assert.AreEqual(2, trigger.Unregistered.Count);
+        Assert.HasCount(2, trigger.Unregistered);
         Assert.AreEqual(1, action.ExecuteCount);
     }
 

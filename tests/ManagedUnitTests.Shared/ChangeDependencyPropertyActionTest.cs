@@ -197,7 +197,7 @@ public class ChangeDependencyPropertyActionTest
         action.Value = true;
 
         Assert.IsTrue((bool)action.Execute(target, null));
-        Assert.AreEqual(true, target.IsChecked);
+        Assert.IsTrue(target.IsChecked);
     }
 
     [UITestMethod]
