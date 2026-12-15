@@ -706,7 +706,7 @@ public class BehaviorCollectionTest
         Button button = new();
         behaviorCollection.Attach(button);
 
-        InvalidOperationException exception = Assert.ThrowsExactly<InvalidOperationException>(() => behaviorCollection.Detach());
+        InvalidOperationException exception = Assert.ThrowsExactly<InvalidOperationException>(behaviorCollection.Detach);
 
         Assert.AreEqual("detaching", exception.Message);
         Assert.AreSame(button, behaviorCollection.AssociatedObject, "A detach that threw leaves the collection attached, as it always did.");
@@ -798,7 +798,7 @@ public class BehaviorCollectionTest
         Button button = new();
         behaviorCollection.Attach(button);
 
-        TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection.Clear());
+        TestUtilities.AssertThrowsInvalidOperationException(behaviorCollection.Clear);
 
         // The exception came from the hook, not from the validation of an item
         Assert.AreEqual(1, thrower.OnDetachingCount);
