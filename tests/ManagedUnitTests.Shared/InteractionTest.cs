@@ -390,7 +390,7 @@ public class InteractionTest
             actions.Add(new StubAction(returnValue));
         }
 
-        List<object> results = Interaction.ExecuteActions(null, actions, null).ToList();
+        List<object> results = [.. Interaction.ExecuteActions(null, actions, null)];
 
         Assert.AreEqual(expectedReturnValues.Length, results.Count, "Should have the same number of results as IActions.");
 
