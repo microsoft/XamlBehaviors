@@ -39,7 +39,7 @@ public class DragPositionBehavior : DependencyObject, IBehavior
         FrameworkElement fe = AssociatedObject as FrameworkElement;
         parent = (UIElement)fe.Parent;
 
-        if (!(fe.RenderTransform is TranslateTransform))
+        if (fe.RenderTransform is not TranslateTransform)
         {
             fe.RenderTransform = new TranslateTransform();
         }
