@@ -1017,10 +1017,10 @@ public class BehaviorCollectionTest
     {
         while (behaviorCollection.Count > 0)
         {
-            IBehavior removed = behaviorCollection[0] as IBehavior;
+            DependencyObject first = behaviorCollection[0];
             behaviorCollection.RemoveAt(0);
 
-            if (removed != null)
+            if (first is IBehavior removed)
             {
                 Assert.IsNull(removed.AssociatedObject, "The removed behavior should be detached.");
             }
