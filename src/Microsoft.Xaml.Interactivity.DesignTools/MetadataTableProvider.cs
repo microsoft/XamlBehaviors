@@ -249,7 +249,7 @@ partial class MetadataTableProvider : IProvideAttributeTable
                 new CategoryAttribute(Resources.Category_Common_Properties));
 
             AddAttributes(Targets.CallMethodAction, "MethodName",
-                new PropertyOrderAttribute(order = PropertyOrder.CreateAfter(order)),
+                new PropertyOrderAttribute(PropertyOrder.CreateAfter(order)),
                 new DescriptionAttribute(Resources.Description_CallMethodAction_MethodName),
                 new CategoryAttribute(Resources.Category_Common_Properties));
             #endregion
