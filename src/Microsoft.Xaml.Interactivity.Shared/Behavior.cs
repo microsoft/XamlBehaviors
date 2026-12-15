@@ -2,7 +2,6 @@
 // Licensed under the MIT License.
 
 using System;
-using System.Diagnostics;
 using System.Globalization;
 
 #if WinUI
@@ -27,7 +26,6 @@ public abstract class Behavior : DependencyObject, IBehavior
     /// Attaches the behavior to the specified <see cref="DependencyObject"/>.
     /// </summary>
     /// <param name="associatedObject">The <see cref="DependencyObject"/> to which to attach.</param>
-    /// <exception cref="global::System.ArgumentNullException"><paramref name="associatedObject"/> is null.</exception>
     public void Attach(DependencyObject associatedObject)
     {
         if (associatedObject == AssociatedObject || global::Windows.ApplicationModel.DesignMode.DesignModeEnabled)
@@ -44,8 +42,7 @@ public abstract class Behavior : DependencyObject, IBehavior
                 AssociatedObject));
         }
 
-        Debug.Assert(associatedObject != null, "Cannot attach the behavior to a null object.");
-        AssociatedObject = associatedObject ?? throw new ArgumentNullException(nameof(associatedObject));
+        AssociatedObject = associatedObject;
         OnAttached();
     }
 
