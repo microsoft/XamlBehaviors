@@ -492,12 +492,12 @@ public class LoadedDependentBehaviorTest
                 for (int i = 0; i < 3; i++)
                 {
                     stage.Add(element);
-                    await WaitForCallsAsync(behavior, i * 2 + 1);
+                    await WaitForCallsAsync(behavior, (i * 2) + 1);
 
                     Assert.IsTrue(behavior.ReportedLoaded);
 
                     stage.RemoveFromParent();
-                    await WaitForCallsAsync(behavior, i * 2 + 2);
+                    await WaitForCallsAsync(behavior, (i * 2) + 2);
 
                     Assert.IsFalse(behavior.ReportedLoaded);
                 }
