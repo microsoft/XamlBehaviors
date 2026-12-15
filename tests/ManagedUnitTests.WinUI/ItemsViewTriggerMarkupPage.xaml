@@ -1,0 +1,19 @@
+﻿<Page
+    x:Class="ManagedUnitTests.ItemsViewTriggerMarkupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="using:Microsoft.Xaml.Interactivity"
+    xmlns:local="using:ManagedUnitTests">
+
+    <!--
+        ItemsView only exists in the Windows App SDK, so its trigger can't be declared in TriggerMarkupPage, which the UWP test apps share.
+        This page is only part of the WinUI test app, and it checks that the XAML compiler can create the trigger (also with Native AOT).
+    -->
+    <ItemsView x:Name="ItemsViewHost">
+        <i:Interaction.Behaviors>
+            <i:ItemInvokedTriggerBehavior UseInvokedItem="True">
+                <local:StubAction />
+            </i:ItemInvokedTriggerBehavior>
+        </i:Interaction.Behaviors>
+    </ItemsView>
+</Page>

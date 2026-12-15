@@ -30,6 +30,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\GotFocusTriggerBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\ImageFailedTriggerBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\ImageOpenedTriggerBehavior.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\ItemClickTriggerBehavior.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\ItemInvokedTriggerBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\KeyboardAcceleratorInvokedTriggerBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\LoadedTriggerBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\LostFocusTriggerBehavior.cs" />
@@ -41,8 +43,10 @@
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\PointerExitedTriggerBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\PointerMovedTriggerBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\PointerPressedTriggerBehavior.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\QuerySubmittedTriggerBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\SelectionChangedTriggerBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\SizeChangedTriggerBehavior.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\SuggestionChosenTriggerBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\TappedTriggerBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\UncheckedTriggerBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Core\Triggers\UnloadedTriggerBehavior.cs" />

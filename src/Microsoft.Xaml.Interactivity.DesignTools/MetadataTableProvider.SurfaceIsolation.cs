@@ -43,6 +43,7 @@ partial class MetadataTableProvider
         internal const string GotFocusTriggerBehavior                   = rootNamespace + "GotFocusTriggerBehavior";
         internal const string ImageFailedTriggerBehavior                = rootNamespace + "ImageFailedTriggerBehavior";
         internal const string ImageOpenedTriggerBehavior                = rootNamespace + "ImageOpenedTriggerBehavior";
+        internal const string ItemClickTriggerBehavior                  = rootNamespace + "ItemClickTriggerBehavior";
         internal const string KeyboardAcceleratorInvokedTriggerBehavior = rootNamespace + "KeyboardAcceleratorInvokedTriggerBehavior";
         internal const string LoadedTriggerBehavior                     = rootNamespace + "LoadedTriggerBehavior";
         internal const string LostFocusTriggerBehavior                  = rootNamespace + "LostFocusTriggerBehavior";
@@ -54,8 +55,10 @@ partial class MetadataTableProvider
         internal const string PointerExitedTriggerBehavior              = rootNamespace + "PointerExitedTriggerBehavior";
         internal const string PointerMovedTriggerBehavior               = rootNamespace + "PointerMovedTriggerBehavior";
         internal const string PointerPressedTriggerBehavior             = rootNamespace + "PointerPressedTriggerBehavior";
+        internal const string QuerySubmittedTriggerBehavior             = rootNamespace + "QuerySubmittedTriggerBehavior";
         internal const string SelectionChangedTriggerBehavior           = rootNamespace + "SelectionChangedTriggerBehavior";
         internal const string SizeChangedTriggerBehavior                = rootNamespace + "SizeChangedTriggerBehavior";
+        internal const string SuggestionChosenTriggerBehavior           = rootNamespace + "SuggestionChosenTriggerBehavior";
         internal const string TappedTriggerBehavior                     = rootNamespace + "TappedTriggerBehavior";
         internal const string UncheckedTriggerBehavior                  = rootNamespace + "UncheckedTriggerBehavior";
         internal const string UnloadedTriggerBehavior                   = rootNamespace + "UnloadedTriggerBehavior";
