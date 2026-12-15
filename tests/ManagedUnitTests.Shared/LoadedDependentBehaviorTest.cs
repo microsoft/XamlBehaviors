@@ -6,9 +6,6 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Microsoft.Xaml.Interactivity;
-#if NET8_0_OR_GREATER
-using WinRT;
-#endif
 #if WinUI
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;

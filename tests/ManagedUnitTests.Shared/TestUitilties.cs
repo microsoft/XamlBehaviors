@@ -14,7 +14,9 @@ using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.VisualStudio.TestTools.UnitTesting.AppContainer;
 #else
 using Windows.ApplicationModel.Core;
+#if !NET8_0_OR_GREATER
 using Windows.Foundation.Metadata;
+#endif
 using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
