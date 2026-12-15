@@ -367,7 +367,6 @@ public partial class StubCommand : ICommand
     public void Execute(object parameter)
     {
         this.ExecutionCount++;
-        string stringParam = parameter as string;
         this.LastParameter = parameter;
     }
 }
