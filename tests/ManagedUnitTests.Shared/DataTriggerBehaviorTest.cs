@@ -155,7 +155,7 @@ public class DataTriggerBehaviorTest
 
         trigger.Value = "NotAMember";
 
-        Assert.Throws<ArgumentException>(() => trigger.Binding = TestState.Second);
+        _ = Assert.Throws<ArgumentException>(() => trigger.Binding = TestState.Second);
         Assert.AreEqual(0, action.ExecuteCount);
     }
 

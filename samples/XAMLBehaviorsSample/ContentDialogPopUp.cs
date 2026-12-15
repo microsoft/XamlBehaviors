@@ -21,6 +21,6 @@ class ContentDialogPopUp : DependencyObject, IAction
 
     public async void ShowCD()
     {
-        await samplecd.ShowAsync();
+        _ = await samplecd.ShowAsync();
     }
 }

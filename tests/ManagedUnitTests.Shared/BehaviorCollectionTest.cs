@@ -98,7 +98,7 @@ public class BehaviorCollectionTest
 
         StubBehavior behavior = new();
         behaviorCollection.Add(behavior);
-        behaviorCollection.Remove(behavior);
+        _ = behaviorCollection.Remove(behavior);
 
         TestUtilities.AssertNotDetached(behavior);
     }
@@ -111,7 +111,7 @@ public class BehaviorCollectionTest
 
         StubBehavior behavior = new();
         behaviorCollection.Add(behavior);
-        behaviorCollection.Remove(behavior);
+        _ = behaviorCollection.Remove(behavior);
 
         TestUtilities.AssertDetached(behavior);
     }
@@ -267,7 +267,7 @@ public class BehaviorCollectionTest
         behaviorCollection.Detach();
         behaviorCollection.Attach(button);
 
-        behaviorCollection.Remove(behavior);
+        _ = behaviorCollection.Remove(behavior);
 
         Assert.AreEqual(2, behavior.DetachCount, "The behavior should be detached when the collection is detached and when it's removed.");
         Assert.IsNull(behavior.AssociatedObject, "A detached behavior should have a null AssociatedObject.");
@@ -306,7 +306,7 @@ public class BehaviorCollectionTest
 
         StubBehavior added = new();
         behaviorCollection.Add(added);
-        behaviorCollection.Remove(removed);
+        _ = behaviorCollection.Remove(removed);
 
         behaviorCollection.Attach(button);
 
@@ -641,7 +641,7 @@ public class BehaviorCollectionTest
         BehaviorCollection behaviorCollection = [hook, stub];
         hook.AttachedHook = behavior =>
         {
-            behaviorCollection.Remove(stub);
+            _ = behaviorCollection.Remove(stub);
             behaviorCollection.Add(stub);
         };
 
@@ -682,7 +682,7 @@ public class BehaviorCollectionTest
         destination.Attach(destinationButton);
         mover.DetachingHook = behavior =>
         {
-            source.Remove(moved);
+            _ = source.Remove(moved);
             destination.Add(moved);
         };
 

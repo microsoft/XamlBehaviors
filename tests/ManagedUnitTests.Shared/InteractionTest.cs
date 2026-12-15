@@ -368,7 +368,7 @@ public class InteractionTest
         Button sender = new();
         string parameterString = "TestString";
 
-        Interaction.ExecuteActions(sender, actions, parameterString);
+        _ = Interaction.ExecuteActions(sender, actions, parameterString);
 
         foreach (StubAction action in actions)
         {

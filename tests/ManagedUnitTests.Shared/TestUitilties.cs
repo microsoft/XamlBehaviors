@@ -136,12 +136,12 @@ public static class TestUtilities
     /// </summary>
     public static void AssertThrowsInvalidOperationException(Action action)
     {
-        Assert.ThrowsExactly<InvalidOperationException>(action);
+        _ = Assert.ThrowsExactly<InvalidOperationException>(action);
     }
 
     public static void AssertThrowsArgumentException(Action action)
     {
-        Assert.ThrowsExactly<ArgumentException>(action);
+        _ = Assert.ThrowsExactly<ArgumentException>(action);
     }
 
     public static void AssertDetached(StubBehavior behavior)

@@ -79,7 +79,7 @@ public class EventTriggerTest
 
         Assert.AreEqual(1, action.ExecuteCount);
         Assert.AreSame(source, action.Sender);
-        Assert.IsInstanceOfType<EventArgs>(action.Parameter);
+        _ = Assert.IsInstanceOfType<EventArgs>(action.Parameter);
     }
 
     [UITestMethod]

@@ -906,7 +906,7 @@ public class LoadedDependentBehaviorTest
                 stage.Add(element);
                 await TestUtilities.WaitUntilAsync(() => tracker.Loaded == 1, "The element should be loaded.");
 
-                Assert.ThrowsExactly<HookException>(() => behavior.Attach(element));
+                _ = Assert.ThrowsExactly<HookException>(() => behavior.Attach(element));
 
                 // The hook that threw counts as called, so it gets its pair
                 AssertCalls(behavior, HookKind.Loaded);
@@ -940,7 +940,7 @@ public class LoadedDependentBehaviorTest
                 stage.Add(element);
                 await WaitForCallsAsync(behavior, 1);
 
-                Assert.ThrowsExactly<HookException>(() => behavior.Detach());
+                _ = Assert.ThrowsExactly<HookException>(() => behavior.Detach());
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
                 Assert.IsFalse(behavior.ReportedLoaded);
