@@ -66,7 +66,7 @@ public class BehaviorCollectionTest
         behaviorCollection.Add(new StubBehavior());
         behaviorCollection.Add(new StubBehavior());
 
-        foreach (StubBehavior stub in behaviorCollection)
+        foreach (StubBehavior stub in behaviorCollection.Cast<StubBehavior>())
         {
             TestUtilities.AssertAttached(stub, behaviorCollection.AssociatedObject);
         }
@@ -167,7 +167,7 @@ public class BehaviorCollectionTest
 
         Assert.AreEqual(button, behaviorCollection.AssociatedObject, "Attach should set the AssociatedObject to the given parameter.");
 
-        foreach (StubBehavior stub in behaviorCollection)
+        foreach (StubBehavior stub in behaviorCollection.Cast<StubBehavior>())
         {
             TestUtilities.AssertAttached(stub, button);
         }
@@ -185,7 +185,7 @@ public class BehaviorCollectionTest
 
         behaviorCollection.Attach(null);
 
-        foreach (StubBehavior stub in behaviorCollection)
+        foreach (StubBehavior stub in behaviorCollection.Cast<StubBehavior>())
         {
             TestUtilities.AssertNotAttached(stub);
         }
@@ -249,7 +249,7 @@ public class BehaviorCollectionTest
 
         Assert.IsNull(behaviorCollection.AssociatedObject, "The AssociatedObject should be null after Detach.");
 
-        foreach (StubBehavior behavior in behaviorCollection)
+        foreach (StubBehavior behavior in behaviorCollection.Cast<StubBehavior>())
         {
             TestUtilities.AssertDetached(behavior);
         }

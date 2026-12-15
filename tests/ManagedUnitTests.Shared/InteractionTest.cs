@@ -34,7 +34,7 @@ public class InteractionTest
         Button button = new();
         Interaction.SetBehaviors(button, behaviorCollection);
 
-        foreach (StubBehavior behavior in behaviorCollection)
+        foreach (StubBehavior behavior in behaviorCollection.Cast<StubBehavior>())
         {
             Assert.AreEqual(1, behavior.AttachCount, "Should only have called Attach once.");
             Assert.AreEqual(0, behavior.DetachCount, "Should not have called Detach.");
@@ -51,7 +51,7 @@ public class InteractionTest
         Interaction.SetBehaviors(button, behaviorCollection);
         Interaction.SetBehaviors(button, behaviorCollection);
 
-        foreach (StubBehavior behavior in behaviorCollection)
+        foreach (StubBehavior behavior in behaviorCollection.Cast<StubBehavior>())
         {
             Assert.AreEqual(1, behavior.AttachCount, "Should only have called Attach once.");
         }
@@ -66,7 +66,7 @@ public class InteractionTest
         Interaction.SetBehaviors(button, behaviorCollection);
         Interaction.SetBehaviors(button, null);
 
-        foreach (StubBehavior behavior in behaviorCollection)
+        foreach (StubBehavior behavior in behaviorCollection.Cast<StubBehavior>())
         {
             Assert.AreEqual(1, behavior.DetachCount, "Should only have called Detach once.");
             Assert.IsNull(behavior.AssociatedObject, "AssociatedObject should be null after Detach.");
@@ -98,14 +98,14 @@ public class InteractionTest
         Button button = new();
         Interaction.SetBehaviors(button, behaviorCollection);
 
-        foreach (StubBehavior behavior in behaviorCollection)
+        foreach (StubBehavior behavior in behaviorCollection.Cast<StubBehavior>())
         {
             behavior.Detach();
         }
 
         Interaction.SetBehaviors(button, null);
 
-        foreach (StubBehavior behavior in behaviorCollection)
+        foreach (StubBehavior behavior in behaviorCollection.Cast<StubBehavior>())
         {
             Assert.AreEqual(1, behavior.DetachCount, "Setting BehaviorCollection to null should not call Detach on already Detached Behaviors.");
             Assert.IsNull(behavior.AssociatedObject, "AssociatedObject should be null after Detach.");
@@ -370,7 +370,7 @@ public class InteractionTest
 
         _ = Interaction.ExecuteActions(sender, actions, parameterString);
 
-        foreach (StubAction action in actions)
+        foreach (StubAction action in actions.Cast<StubAction>())
         {
             Assert.AreEqual(1, action.ExecuteCount, "Each IAction should be executed once.");
             Assert.AreEqual(sender, action.Sender, "Sender is passed to the actions.");
