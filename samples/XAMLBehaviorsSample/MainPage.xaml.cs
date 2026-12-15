@@ -14,20 +14,20 @@ namespace XAMLBehaviorsSample;
 /// </summary>
 public sealed partial class MainPage : Page
 {
-    DataTriggerControl _datatrigger;
+    readonly DataTriggerControl _datatrigger;
     EventTriggerControl _eventtrigger;
-    IncrementalUpdateControl _incrementaltrigger;
+    readonly IncrementalUpdateControl _incrementaltrigger;
 
-    CallMethodControl _callmethodaction;
-    GoToStateControl _gotostateaction;
-    ChangePropertyControl _changepropertyaction;
-    ControlStoryboardControl _controlstoryboardaction;
-    PlaySoundControl _playsoundaction;
-    NavigateToPageControl _navigatetopageaction;
-    InvokeCommandControl _invokecommandaction;
+    readonly CallMethodControl _callmethodaction;
+    readonly GoToStateControl _gotostateaction;
+    readonly ChangePropertyControl _changepropertyaction;
+    readonly ControlStoryboardControl _controlstoryboardaction;
+    readonly PlaySoundControl _playsoundaction;
+    readonly NavigateToPageControl _navigatetopageaction;
+    readonly InvokeCommandControl _invokecommandaction;
 
-    CustomBehaviorControl _custombehavioraction;
-    CustomActionControl _customactionaction;
+    readonly CustomBehaviorControl _custombehavioraction;
+    readonly CustomActionControl _customactionaction;
 
     public MainPage()
     {
