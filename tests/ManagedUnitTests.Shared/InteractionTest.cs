@@ -381,7 +381,7 @@ public class InteractionTest
     [UITestMethod]
     public void ExecuteActions_ActionsWithResults_ResultsInActionOrder()
     {
-        string[] expectedReturnValues = { "A", "B", "C" };
+        string[] expectedReturnValues = ["A", "B", "C"];
 
         ActionCollection actions = [];
 

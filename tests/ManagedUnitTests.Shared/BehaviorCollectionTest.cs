@@ -119,7 +119,7 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ResetWhileNotAttached_DetachNotCalled()
     {
-        StubBehavior[] behaviorArray = { new StubBehavior(), new StubBehavior(), new StubBehavior() };
+        StubBehavior[] behaviorArray = [new StubBehavior(), new StubBehavior(), new StubBehavior()];
 
         BehaviorCollection behaviorCollection = [.. behaviorArray];
 
@@ -134,7 +134,7 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ResetWhileAttached_AllDetached()
     {
-        StubBehavior[] behaviorArray = { new StubBehavior(), new StubBehavior(), new StubBehavior() };
+        StubBehavior[] behaviorArray = [new StubBehavior(), new StubBehavior(), new StubBehavior()];
 
         BehaviorCollection behaviorCollection = [];
         behaviorCollection.Attach(new Button());
@@ -334,7 +334,7 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ResetAfterDetachAndAttach_AllDetached()
     {
-        StubBehavior[] behaviorArray = { new StubBehavior(), new StubBehavior() };
+        StubBehavior[] behaviorArray = [new StubBehavior(), new StubBehavior()];
 
         BehaviorCollection behaviorCollection = [];
         Button button = new Button();
