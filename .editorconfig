@@ -66,3 +66,8 @@ dotnet_diagnostic.IDE0057.severity = none
 # Note: manual 'if'/'else' statements are easier to read than the ternary expressions the code fixers rewrite them to (for returns and assignments).
 dotnet_diagnostic.IDE0046.severity = none
 dotnet_diagnostic.IDE0045.severity = none
+
+# Throw helpers.
+# Note: the legacy uap10.0 project compiles the same code and has no 'ArgumentNullException.ThrowIfNull' or 'ArgumentOutOfRangeException.ThrowIfNegative' (they come from the newer BCL), so those suggestions can't be applied. Revisit if the legacy target is ever dropped.
+dotnet_diagnostic.CA1510.severity = none
+dotnet_diagnostic.CA1512.severity = none
