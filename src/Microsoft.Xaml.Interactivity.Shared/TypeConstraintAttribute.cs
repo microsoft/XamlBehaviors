@@ -20,7 +20,7 @@ public sealed class TypeConstraintAttribute : Attribute
     /// <param name="constraint">The constraint type.</param>
     public TypeConstraintAttribute(Type constraint)
     {
-        this.Constraint = constraint;
+        Constraint = constraint;
     }
 
     /// <summary>

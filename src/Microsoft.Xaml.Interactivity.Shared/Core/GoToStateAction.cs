@@ -59,8 +59,8 @@ public sealed class GoToStateAction : DependencyObject, IAction
     /// </summary>
     public bool UseTransitions
     {
-        get => (bool)this.GetValue(GoToStateAction.UseTransitionsProperty);
-        set => this.SetValue(GoToStateAction.UseTransitionsProperty, value);
+        get => (bool)GetValue(GoToStateAction.UseTransitionsProperty);
+        set => SetValue(GoToStateAction.UseTransitionsProperty, value);
     }
 
     /// <summary>
@@ -68,8 +68,8 @@ public sealed class GoToStateAction : DependencyObject, IAction
     /// </summary>
     public string StateName
     {
-        get => (string)this.GetValue(GoToStateAction.StateNameProperty);
-        set => this.SetValue(GoToStateAction.StateNameProperty, value);
+        get => (string)GetValue(GoToStateAction.StateNameProperty);
+        set => SetValue(GoToStateAction.StateNameProperty, value);
     }
 
     /// <summary>
@@ -80,8 +80,8 @@ public sealed class GoToStateAction : DependencyObject, IAction
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 #endif
-        get => (FrameworkElement)this.GetValue(GoToStateAction.TargetObjectProperty);
-        set => this.SetValue(GoToStateAction.TargetObjectProperty, value);
+        get => (FrameworkElement)GetValue(GoToStateAction.TargetObjectProperty);
+        set => SetValue(GoToStateAction.TargetObjectProperty, value);
     }
 
     /// <summary>
@@ -96,19 +96,19 @@ public sealed class GoToStateAction : DependencyObject, IAction
 #endif
     public object Execute(object sender, object parameter)
     {
-        if (string.IsNullOrEmpty(this.StateName))
+        if (string.IsNullOrEmpty(StateName))
         {
             return false;
         }
 
-        if (this.ReadLocalValue(GoToStateAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
+        if (ReadLocalValue(GoToStateAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
         {
-            if (this.TargetObject is not Control control)
+            if (TargetObject is not Control control)
             {
                 return false;
             }
 
-            return VisualStateUtilities.GoToState(control, this.StateName, this.UseTransitions);
+            return VisualStateUtilities.GoToState(control, StateName, UseTransitions);
         }
 
         if (sender is not FrameworkElement element || !ElementLoadState.IsInLiveTree(element))
@@ -122,6 +122,6 @@ public sealed class GoToStateAction : DependencyObject, IAction
                 ResourceHelper.GoToStateActionTargetHasNoStateGroups,
                 element.Name));
 
-        return VisualStateUtilities.GoToState(resolvedControl, this.StateName, this.UseTransitions);
+        return VisualStateUtilities.GoToState(resolvedControl, StateName, UseTransitions);
     }
 }

@@ -27,12 +27,12 @@ public sealed class PointerExitedTriggerBehavior : EventTrigger<UIElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(UIElement source)
     {
-        source.PointerExited += this.OnEvent;
+        source.PointerExited += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(UIElement source)
     {
-        source.PointerExited -= this.OnEvent;
+        source.PointerExited -= OnEvent;
     }
 }

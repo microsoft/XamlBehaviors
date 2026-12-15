@@ -83,8 +83,8 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(DependencyProperty))]
 #endif
-        get => this.GetValue(ChangeDependencyPropertyAction.DependencyPropertyProperty) as DependencyProperty;
-        set => this.SetValue(ChangeDependencyPropertyAction.DependencyPropertyProperty, value);
+        get => GetValue(ChangeDependencyPropertyAction.DependencyPropertyProperty) as DependencyProperty;
+        set => SetValue(ChangeDependencyPropertyAction.DependencyPropertyProperty, value);
     }
 
     /// <summary>
@@ -92,8 +92,8 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
     /// </summary>
     public object Value
     {
-        get => this.GetValue(ChangeDependencyPropertyAction.ValueProperty);
-        set => this.SetValue(ChangeDependencyPropertyAction.ValueProperty, value);
+        get => GetValue(ChangeDependencyPropertyAction.ValueProperty);
+        set => SetValue(ChangeDependencyPropertyAction.ValueProperty, value);
     }
 
     /// <summary>
@@ -107,8 +107,8 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
 #endif
-        get => (DependencyObject)this.GetValue(ChangeDependencyPropertyAction.TargetObjectProperty);
-        set => this.SetValue(ChangeDependencyPropertyAction.TargetObjectProperty, value);
+        get => (DependencyObject)GetValue(ChangeDependencyPropertyAction.TargetObjectProperty);
+        set => SetValue(ChangeDependencyPropertyAction.TargetObjectProperty, value);
     }
 
     /// <inheritdoc/>
@@ -123,23 +123,23 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
         DependencyObject targetObject;
 
         // An explicitly set TargetObject wins, even when null (so a failed binding doesn't fall back to the sender)
-        if (this.ReadLocalValue(ChangeDependencyPropertyAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
+        if (ReadLocalValue(ChangeDependencyPropertyAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
         {
-            targetObject = this.TargetObject;
+            targetObject = TargetObject;
         }
         else
         {
             targetObject = sender as DependencyObject;
         }
 
-        DependencyProperty property = this.DependencyProperty;
+        DependencyProperty property = DependencyProperty;
         if (targetObject == null || property == null)
         {
             return false;
         }
 
         // Reject values the framework would silently ignore or crash on
-        object value = this.Value;
+        object value = Value;
         ChangeDependencyPropertyAction.ValidateValue(targetObject, property, value);
 
         targetObject.SetValue(property, value);

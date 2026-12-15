@@ -44,33 +44,33 @@ public abstract class EventTrigger<TSource> : Trigger<TSource> where TSource : D
     {
         base.OnAttached();
 
-        TSource source = this.AssociatedObject;
+        TSource source = AssociatedObject;
 
-        this.RegisterEvent(source);
+        RegisterEvent(source);
 
         // RegisterEvent can run the actions (see LoadedTriggerBehavior), which can detach this trigger, or detach it and attach
         // it again, before it returns. In that case OnDetaching had nothing to unregister yet, and the registration just made
         // is stale, so it is undone here instead of being tracked. The other registration (if any) is the one being tracked.
-        if (this._registeredSource == null && object.ReferenceEquals(this.AssociatedObject, source))
+        if (_registeredSource == null && object.ReferenceEquals(AssociatedObject, source))
         {
-            this._registeredSource = source;
+            _registeredSource = source;
         }
         else
         {
-            this.UnregisterEvent(source);
+            UnregisterEvent(source);
         }
     }
 
     /// <inheritdoc/>
     protected sealed override void OnDetaching()
     {
-        TSource source = this._registeredSource;
+        TSource source = _registeredSource;
 
         if (source != null)
         {
-            this._registeredSource = null;
+            _registeredSource = null;
 
-            this.UnregisterEvent(source);
+            UnregisterEvent(source);
         }
 
         base.OnDetaching();
@@ -99,6 +99,6 @@ public abstract class EventTrigger<TSource> : Trigger<TSource> where TSource : D
     /// </remarks>
     protected void OnEvent(object sender, object args)
     {
-        _ = Interaction.ExecuteActions(sender, this.Actions, args);
+        _ = Interaction.ExecuteActions(sender, Actions, args);
     }
 }

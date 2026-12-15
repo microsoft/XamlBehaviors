@@ -29,12 +29,12 @@ public sealed class KeyboardAcceleratorInvokedTriggerBehavior : EventTrigger<Key
     /// <inheritdoc/>
     protected override void RegisterEvent(KeyboardAccelerator source)
     {
-        source.Invoked += this.OnEvent;
+        source.Invoked += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(KeyboardAccelerator source)
     {
-        source.Invoked -= this.OnEvent;
+        source.Invoked -= OnEvent;
     }
 }

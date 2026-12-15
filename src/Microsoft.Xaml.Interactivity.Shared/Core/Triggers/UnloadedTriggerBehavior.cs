@@ -41,13 +41,13 @@ public sealed class UnloadedTriggerBehavior : EventTrigger<FrameworkElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(FrameworkElement source)
     {
-        source.Unloaded += this.OnUnloaded;
+        source.Unloaded += OnUnloaded;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(FrameworkElement source)
     {
-        source.Unloaded -= this.OnUnloaded;
+        source.Unloaded -= OnUnloaded;
     }
 
 #if NET8_0_OR_GREATER
@@ -57,7 +57,7 @@ public sealed class UnloadedTriggerBehavior : EventTrigger<FrameworkElement>
     {
         if (!ElementLoadState.IsConfirmedLoaded((FrameworkElement)sender))
         {
-            this.OnEvent(sender, e);
+            OnEvent(sender, e);
         }
     }
 }

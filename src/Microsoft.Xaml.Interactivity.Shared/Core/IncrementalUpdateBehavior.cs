@@ -52,8 +52,8 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
     /// </summary>
     public int Phase
     {
-        get => (int)this.GetValue(IncrementalUpdateBehavior.PhaseProperty);
-        set => this.SetValue(IncrementalUpdateBehavior.PhaseProperty, value);
+        get => (int)GetValue(IncrementalUpdateBehavior.PhaseProperty);
+        set => SetValue(IncrementalUpdateBehavior.PhaseProperty, value);
     }
 
     private static void OnPhaseChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
@@ -95,16 +95,16 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 
     private void OnAssociatedObjectLoaded(object sender, RoutedEventArgs e)
     {
-        IncrementalUpdater incrementalUpdater = this.FindUpdater();
+        IncrementalUpdater incrementalUpdater = FindUpdater();
 
-        incrementalUpdater?.CachePhaseElement(this.AssociatedObject, this.Phase);
+        incrementalUpdater?.CachePhaseElement(AssociatedObject, Phase);
     }
 
     private void OnAssociatedObjectUnloaded(object sender, RoutedEventArgs e)
     {
-        this._updater?.UncachePhaseElement(this.AssociatedObject, this.Phase);
+        _updater?.UncachePhaseElement(AssociatedObject, Phase);
 
-        this._updater = null;
+        _updater = null;
     }
 
 #if NET8_0_OR_GREATER
@@ -112,12 +112,12 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 #endif
     private IncrementalUpdater FindUpdater()
     {
-        if (this._updater != null)
+        if (_updater != null)
         {
-            return this._updater;
+            return _updater;
         }
 
-        DependencyObject ancestor = this.AssociatedObject;
+        DependencyObject ancestor = AssociatedObject;
         while (ancestor != null)
         {
             DependencyObject parent = VisualTreeHelper.GetParent(ancestor);
@@ -146,8 +146,8 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
     {
         base.OnAttached();
 
-        this.AssociatedObject.Loaded += this.OnAssociatedObjectLoaded;
-        this.AssociatedObject.Unloaded += this.OnAssociatedObjectUnloaded;
+        AssociatedObject.Loaded += OnAssociatedObjectLoaded;
+        AssociatedObject.Unloaded += OnAssociatedObjectUnloaded;
     }
 
     /// <summary>
@@ -157,8 +157,8 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
     {
         base.OnDetaching();
 
-        this.AssociatedObject.Loaded -= this.OnAssociatedObjectLoaded;
-        this.AssociatedObject.Unloaded -= this.OnAssociatedObjectUnloaded;
+        AssociatedObject.Loaded -= OnAssociatedObjectLoaded;
+        AssociatedObject.Unloaded -= OnAssociatedObjectUnloaded;
         // no need to perform the work that Unloaded would have done - that's just housekeeping on the cache, which is now going away
     }
 
@@ -182,44 +182,44 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 
             public void FreezeAndHide()
             {
-                if (this._isFrozen)
+                if (_isFrozen)
                 {
                     return;
                 }
 
-                this._isFrozen = true;
-                this._localOpacity = FrameworkElement.ReadLocalValue(FrameworkElement.OpacityProperty);
-                this._localDataContext = FrameworkElement.ReadLocalValue(FrameworkElement.DataContextProperty);
+                _isFrozen = true;
+                _localOpacity = FrameworkElement.ReadLocalValue(FrameworkElement.OpacityProperty);
+                _localDataContext = FrameworkElement.ReadLocalValue(FrameworkElement.DataContextProperty);
                 FrameworkElement.Opacity = 0.0;
                 FrameworkElement.DataContext = FrameworkElement.DataContext;
             }
 
             public void ThawAndShow()
             {
-                if (!this._isFrozen)
+                if (!_isFrozen)
                 {
                     return;
                 }
 
-                if (this._localOpacity != DependencyProperty.UnsetValue)
+                if (_localOpacity != DependencyProperty.UnsetValue)
                 {
-                    FrameworkElement.SetValue(FrameworkElement.OpacityProperty, this._localOpacity);
+                    FrameworkElement.SetValue(FrameworkElement.OpacityProperty, _localOpacity);
                 }
                 else
                 {
                     FrameworkElement.ClearValue(FrameworkElement.OpacityProperty);
                 }
 
-                if (this._localDataContext != DependencyProperty.UnsetValue)
+                if (_localDataContext != DependencyProperty.UnsetValue)
                 {
-                    FrameworkElement.SetValue(FrameworkElement.DataContextProperty, this._localDataContext);
+                    FrameworkElement.SetValue(FrameworkElement.DataContextProperty, _localDataContext);
                 }
                 else
                 {
                     FrameworkElement.ClearValue(FrameworkElement.DataContextProperty);
                 }
 
-                this._isFrozen = false;
+                _isFrozen = false;
             }
         }
 
@@ -237,7 +237,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
         {
             UIElement contentTemplateRoot = e.ItemContainer.ContentTemplateRoot;
 
-            if (this._elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
+            if (_elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
             {
                 if (!e.InRecycleQueue)
                 {
@@ -251,7 +251,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 
                     if (elementCacheRecord.Phases.Count > 0)
                     {
-                        e.RegisterUpdateCallback((uint)elementCacheRecord.Phases[0], this.OnContainerContentChangingCallback);
+                        e.RegisterUpdateCallback((uint)elementCacheRecord.Phases[0], OnContainerContentChangingCallback);
                     }
 
                     // set the DataContext manually since we inhibit default operation by setting e.Handled=true
@@ -277,7 +277,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
         {
             UIElement contentTemplateRoot = e.ItemContainer.ContentTemplateRoot;
 
-            if (this._elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
+            if (_elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
             {
                 int phaseIndex = elementCacheRecord.Phases.BinarySearch((int)e.Phase);
 
@@ -299,7 +299,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 
                 if (phaseIndex < elementCacheRecord.Phases.Count)
                 {
-                    e.RegisterUpdateCallback((uint)elementCacheRecord.Phases[phaseIndex], this.OnContainerContentChangingCallback);
+                    e.RegisterUpdateCallback((uint)elementCacheRecord.Phases[phaseIndex], OnContainerContentChangingCallback);
                 }
             }
         }
@@ -340,10 +340,10 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
             if (contentTemplateRoot != null)
             {
                 // get the cache for this element
-                if (!this._elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
+                if (!_elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
                 {
                     elementCacheRecord = new ElementCacheRecord();
-                    this._elementCache.Add(contentTemplateRoot, elementCacheRecord);
+                    _elementCache.Add(contentTemplateRoot, elementCacheRecord);
                 }
 
                 // get the cache for this phase
@@ -384,7 +384,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
             if (contentTemplateRoot != null)
             {
                 // get the cache for this element
-                if (this._elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
+                if (_elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
                 {
                     // get the cache for this phase
                     int phaseIndex = elementCacheRecord.Phases.BinarySearch(phase);
@@ -419,15 +419,15 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 #endif
         public void Attach(DependencyObject dependencyObject)
         {
-            this._associatedListViewBase = dependencyObject as ListViewBase;
+            _associatedListViewBase = dependencyObject as ListViewBase;
 
-            this._associatedListViewBase?.ContainerContentChanging += this.OnContainerContentChanging;
+            _associatedListViewBase?.ContainerContentChanging += OnContainerContentChanging;
         }
 
         public void Detach()
         {
-            this._associatedListViewBase?.ContainerContentChanging -= this.OnContainerContentChanging;
-            this._associatedListViewBase = null;
+            _associatedListViewBase?.ContainerContentChanging -= OnContainerContentChanging;
+            _associatedListViewBase = null;
         }
     }
 }

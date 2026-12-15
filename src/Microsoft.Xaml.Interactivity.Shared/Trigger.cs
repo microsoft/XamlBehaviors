@@ -35,11 +35,11 @@ public abstract class Trigger : Behavior, ITrigger
     {
         get
         {
-            ActionCollection actionCollection = (ActionCollection)this.GetValue(Trigger.ActionsProperty);
+            ActionCollection actionCollection = (ActionCollection)GetValue(Trigger.ActionsProperty);
             if (actionCollection == null)
             {
                 actionCollection = [];
-                this.SetValue(Trigger.ActionsProperty, actionCollection);
+                SetValue(Trigger.ActionsProperty, actionCollection);
             }
 
             return actionCollection;

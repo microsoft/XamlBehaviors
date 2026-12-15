@@ -32,7 +32,7 @@ public abstract class Trigger<T> : Trigger where T : DependencyObject
     {
         base.OnAttached();
 
-        if (this.AssociatedObject == null)
+        if (AssociatedObject == null)
         {
             string actualType = base.AssociatedObject.GetType().FullName;
             string expectedType = typeof(T).FullName;

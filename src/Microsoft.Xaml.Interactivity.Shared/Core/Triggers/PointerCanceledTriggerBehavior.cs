@@ -27,12 +27,12 @@ public sealed class PointerCanceledTriggerBehavior : EventTrigger<UIElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(UIElement source)
     {
-        source.PointerCanceled += this.OnEvent;
+        source.PointerCanceled += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(UIElement source)
     {
-        source.PointerCanceled -= this.OnEvent;
+        source.PointerCanceled -= OnEvent;
     }
 }

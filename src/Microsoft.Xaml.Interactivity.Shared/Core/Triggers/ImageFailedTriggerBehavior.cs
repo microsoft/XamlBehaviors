@@ -27,12 +27,12 @@ public sealed class ImageFailedTriggerBehavior : EventTrigger<Image>
     /// <inheritdoc/>
     protected override void RegisterEvent(Image source)
     {
-        source.ImageFailed += this.OnEvent;
+        source.ImageFailed += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(Image source)
     {
-        source.ImageFailed -= this.OnEvent;
+        source.ImageFailed -= OnEvent;
     }
 }

@@ -27,12 +27,12 @@ public sealed class ImageOpenedTriggerBehavior : EventTrigger<Image>
     /// <inheritdoc/>
     protected override void RegisterEvent(Image source)
     {
-        source.ImageOpened += this.OnEvent;
+        source.ImageOpened += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(Image source)
     {
-        source.ImageOpened -= this.OnEvent;
+        source.ImageOpened -= OnEvent;
     }
 }

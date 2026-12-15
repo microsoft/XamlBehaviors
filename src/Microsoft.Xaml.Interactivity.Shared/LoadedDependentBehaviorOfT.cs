@@ -94,17 +94,17 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
         // This validates the type of the associated object. If it throws, the events are not subscribed, so nothing has to be undone
         base.OnAttached();
 
-        T element = this.AssociatedObject;
+        T element = AssociatedObject;
 
         // The events are subscribed before the hook can run, so that a hook that detaches the behavior unsubscribes them
         // (otherwise they would be left on an element that the behavior is not attached to anymore)
-        element.Loaded += this.OnElementLoaded;
-        element.Unloaded += this.OnElementUnloaded;
+        element.Loaded += OnElementLoaded;
+        element.Unloaded += OnElementUnloaded;
 
         if (ElementLoadState.HasRaisedLoaded(element))
         {
-            this._isLoaded = true;
-            this.OnAssociatedObjectLoaded();
+            _isLoaded = true;
+            OnAssociatedObjectLoaded();
         }
     }
 
@@ -117,17 +117,17 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
         try
         {
             // This is null if the type of the object was invalid, in which case nothing was subscribed or reported
-            T element = this.AssociatedObject;
+            T element = AssociatedObject;
 
             if (element != null)
             {
-                element.Loaded -= this.OnElementLoaded;
-                element.Unloaded -= this.OnElementUnloaded;
+                element.Loaded -= OnElementLoaded;
+                element.Unloaded -= OnElementUnloaded;
 
-                if (this._isLoaded)
+                if (_isLoaded)
                 {
-                    this._isLoaded = false;
-                    this.OnAssociatedObjectUnloaded();
+                    _isLoaded = false;
+                    OnAssociatedObjectUnloaded();
                 }
             }
         }
@@ -141,26 +141,26 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
     // detaches the behavior during the same event). The sender is checked, as the behavior might have been detached or attached to another element.
     private void OnElementLoaded(object sender, RoutedEventArgs e)
     {
-        if (!ReferenceEquals(sender, this.AssociatedObject))
+        if (!ReferenceEquals(sender, AssociatedObject))
         {
             return;
         }
 
-        if (this._isLoaded)
+        if (_isLoaded)
         {
             // The element was removed and added back to the tree in the same tick, so what the behavior got from the tree might have changed
-            this._isLoaded = false;
-            this.OnAssociatedObjectUnloaded();
+            _isLoaded = false;
+            OnAssociatedObjectUnloaded();
 
             // The hook might have detached the behavior, or detached and attached it again, which already reported the element as loaded
-            if (this._isLoaded || !ReferenceEquals(sender, this.AssociatedObject))
+            if (_isLoaded || !ReferenceEquals(sender, AssociatedObject))
             {
                 return;
             }
         }
 
-        this._isLoaded = true;
-        this.OnAssociatedObjectLoaded();
+        _isLoaded = true;
+        OnAssociatedObjectLoaded();
     }
 
     private void OnElementUnloaded(object sender, RoutedEventArgs e)
@@ -168,19 +168,19 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
         // Besides the stale events (see above), this ignores the events that have no matching Loaded: the Unloaded event of an element is raised
         // after the behavior was detached by Interaction in the same event (the hook was already called), and for an element that was added to a
         // Popup and removed in the same tick (it was never reported as loaded).
-        if (!this._isLoaded || !ReferenceEquals(sender, this.AssociatedObject))
+        if (!_isLoaded || !ReferenceEquals(sender, AssociatedObject))
         {
             return;
         }
 
         // The event is raised asynchronously, so the element can be in the tree again by now (and, unless the platform can't tell,
         // that is the actual state: see ElementLoadState)
-        if (ElementLoadState.IsConfirmedLoaded(this.AssociatedObject))
+        if (ElementLoadState.IsConfirmedLoaded(AssociatedObject))
         {
             return;
         }
 
-        this._isLoaded = false;
-        this.OnAssociatedObjectUnloaded();
+        _isLoaded = false;
+        OnAssociatedObjectUnloaded();
     }
 }

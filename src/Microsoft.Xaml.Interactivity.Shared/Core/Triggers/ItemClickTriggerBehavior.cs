@@ -50,25 +50,25 @@ public sealed class ItemClickTriggerBehavior : EventTrigger<ListViewBase>
     /// </summary>
     public bool UseClickedItem
     {
-        get => (bool)this.GetValue(ItemClickTriggerBehavior.UseClickedItemProperty);
-        set => this.SetValue(ItemClickTriggerBehavior.UseClickedItemProperty, value);
+        get => (bool)GetValue(ItemClickTriggerBehavior.UseClickedItemProperty);
+        set => SetValue(ItemClickTriggerBehavior.UseClickedItemProperty, value);
     }
 
     /// <inheritdoc/>
     protected override void RegisterEvent(ListViewBase source)
     {
-        source.ItemClick += this.OnItemClick;
+        source.ItemClick += OnItemClick;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(ListViewBase source)
     {
-        source.ItemClick -= this.OnItemClick;
+        source.ItemClick -= OnItemClick;
     }
 
     /// <summary>Executes the actions with the event arguments, or the clicked item, as the parameter.</summary>
     private void OnItemClick(object sender, ItemClickEventArgs e)
     {
-        this.OnEvent(sender, this.UseClickedItem ? e.ClickedItem : e);
+        OnEvent(sender, UseClickedItem ? e.ClickedItem : e);
     }
 }

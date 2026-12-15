@@ -27,12 +27,12 @@ public sealed class ClickTriggerBehavior : EventTrigger<ButtonBase>
     /// <inheritdoc/>
     protected override void RegisterEvent(ButtonBase source)
     {
-        source.Click += this.OnEvent;
+        source.Click += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(ButtonBase source)
     {
-        source.Click -= this.OnEvent;
+        source.Click -= OnEvent;
     }
 }

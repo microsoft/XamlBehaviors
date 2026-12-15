@@ -27,12 +27,12 @@ public sealed class UncheckedTriggerBehavior : EventTrigger<ToggleButton>
     /// <inheritdoc/>
     protected override void RegisterEvent(ToggleButton source)
     {
-        source.Unchecked += this.OnEvent;
+        source.Unchecked += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(ToggleButton source)
     {
-        source.Unchecked -= this.OnEvent;
+        source.Unchecked -= OnEvent;
     }
 }

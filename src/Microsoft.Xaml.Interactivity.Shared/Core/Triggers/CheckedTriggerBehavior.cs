@@ -27,12 +27,12 @@ public sealed class CheckedTriggerBehavior : EventTrigger<ToggleButton>
     /// <inheritdoc/>
     protected override void RegisterEvent(ToggleButton source)
     {
-        source.Checked += this.OnEvent;
+        source.Checked += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(ToggleButton source)
     {
-        source.Checked -= this.OnEvent;
+        source.Checked -= OnEvent;
     }
 }

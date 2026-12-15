@@ -68,8 +68,8 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public ICommand Command
     {
-        get => (ICommand)this.GetValue(InvokeCommandAction.CommandProperty);
-        set => this.SetValue(InvokeCommandAction.CommandProperty, value);
+        get => (ICommand)GetValue(InvokeCommandAction.CommandProperty);
+        set => SetValue(InvokeCommandAction.CommandProperty, value);
     }
 
     /// <summary>
@@ -79,8 +79,8 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public object CommandParameter
     {
-        get => this.GetValue(InvokeCommandAction.CommandParameterProperty);
-        set => this.SetValue(InvokeCommandAction.CommandParameterProperty, value);
+        get => GetValue(InvokeCommandAction.CommandParameterProperty);
+        set => SetValue(InvokeCommandAction.CommandParameterProperty, value);
     }
 
     /// <summary>
@@ -89,8 +89,8 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public IValueConverter InputConverter
     {
-        get => (IValueConverter)this.GetValue(InvokeCommandAction.InputConverterProperty);
-        set => this.SetValue(InvokeCommandAction.InputConverterProperty, value);
+        get => (IValueConverter)GetValue(InvokeCommandAction.InputConverterProperty);
+        set => SetValue(InvokeCommandAction.InputConverterProperty, value);
     }
 
     /// <summary>
@@ -100,8 +100,8 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public object InputConverterParameter
     {
-        get => this.GetValue(InvokeCommandAction.InputConverterParameterProperty);
-        set => this.SetValue(InvokeCommandAction.InputConverterParameterProperty, value);
+        get => GetValue(InvokeCommandAction.InputConverterParameterProperty);
+        set => SetValue(InvokeCommandAction.InputConverterParameterProperty, value);
     }
 
     /// <summary>
@@ -111,8 +111,8 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public string InputConverterLanguage
     {
-        get => (string)this.GetValue(InvokeCommandAction.InputConverterLanguageProperty);
-        set => this.SetValue(InvokeCommandAction.InputConverterLanguageProperty, value);
+        get => (string)GetValue(InvokeCommandAction.InputConverterLanguageProperty);
+        set => SetValue(InvokeCommandAction.InputConverterLanguageProperty, value);
     }
 
     /// <summary>
@@ -123,35 +123,35 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// <returns>True if the command is successfully executed; else false.</returns>
     public object Execute(object sender, object parameter)
     {
-        if (this.Command == null)
+        if (Command == null)
         {
             return false;
         }
 
         object resolvedParameter;
-        if (this.ReadLocalValue(InvokeCommandAction.CommandParameterProperty) != DependencyProperty.UnsetValue)
+        if (ReadLocalValue(InvokeCommandAction.CommandParameterProperty) != DependencyProperty.UnsetValue)
         {
-            resolvedParameter = this.CommandParameter;
+            resolvedParameter = CommandParameter;
         }
-        else if (this.InputConverter != null)
+        else if (InputConverter != null)
         {
-            resolvedParameter = this.InputConverter.Convert(
+            resolvedParameter = InputConverter.Convert(
                 parameter,
                 typeof(object),
-                this.InputConverterParameter,
-                this.InputConverterLanguage);
+                InputConverterParameter,
+                InputConverterLanguage);
         }
         else
         {
             resolvedParameter = parameter;
         }
 
-        if (!this.Command.CanExecute(resolvedParameter))
+        if (!Command.CanExecute(resolvedParameter))
         {
             return false;
         }
 
-        this.Command.Execute(resolvedParameter);
+        Command.Execute(resolvedParameter);
         return true;
     }
 }

@@ -27,12 +27,12 @@ public sealed class TappedTriggerBehavior : EventTrigger<UIElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(UIElement source)
     {
-        source.Tapped += this.OnEvent;
+        source.Tapped += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(UIElement source)
     {
-        source.Tapped -= this.OnEvent;
+        source.Tapped -= OnEvent;
     }
 }

@@ -25,12 +25,12 @@ public sealed class GotFocusTriggerBehavior : EventTrigger<UIElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(UIElement source)
     {
-        source.GotFocus += this.OnEvent;
+        source.GotFocus += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(UIElement source)
     {
-        source.GotFocus -= this.OnEvent;
+        source.GotFocus -= OnEvent;
     }
 }

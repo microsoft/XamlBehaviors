@@ -46,7 +46,7 @@ public sealed class CustomPropertyValueEditorAttribute : Attribute
     /// <param name="customPropertyValueEditor">The custom property value editor.</param>
     public CustomPropertyValueEditorAttribute(CustomPropertyValueEditor customPropertyValueEditor)
     {
-        this.CustomPropertyValueEditor = customPropertyValueEditor;
+        CustomPropertyValueEditor = customPropertyValueEditor;
     }
 
     /// <summary>

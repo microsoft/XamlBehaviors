@@ -30,12 +30,12 @@ public sealed class ManipulationStartedTriggerBehavior : EventTrigger<UIElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(UIElement source)
     {
-        source.ManipulationStarted += this.OnEvent;
+        source.ManipulationStarted += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(UIElement source)
     {
-        source.ManipulationStarted -= this.OnEvent;
+        source.ManipulationStarted -= OnEvent;
     }
 }

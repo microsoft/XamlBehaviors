@@ -25,12 +25,12 @@ public sealed class SizeChangedTriggerBehavior : EventTrigger<FrameworkElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(FrameworkElement source)
     {
-        source.SizeChanged += this.OnEvent;
+        source.SizeChanged += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(FrameworkElement source)
     {
-        source.SizeChanged -= this.OnEvent;
+        source.SizeChanged -= OnEvent;
     }
 }

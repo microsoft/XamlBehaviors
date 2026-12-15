@@ -27,12 +27,12 @@ public sealed class PointerEnteredTriggerBehavior : EventTrigger<UIElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(UIElement source)
     {
-        source.PointerEntered += this.OnEvent;
+        source.PointerEntered += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(UIElement source)
     {
-        source.PointerEntered -= this.OnEvent;
+        source.PointerEntered -= OnEvent;
     }
 }

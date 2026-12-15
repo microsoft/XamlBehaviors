@@ -27,12 +27,12 @@ public sealed class PointerCaptureLostTriggerBehavior : EventTrigger<UIElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(UIElement source)
     {
-        source.PointerCaptureLost += this.OnEvent;
+        source.PointerCaptureLost += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(UIElement source)
     {
-        source.PointerCaptureLost -= this.OnEvent;
+        source.PointerCaptureLost -= OnEvent;
     }
 }

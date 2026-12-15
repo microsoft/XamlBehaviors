@@ -51,9 +51,9 @@ public sealed class CallMethodAction : DependencyObject, IAction
     /// </summary>
     public string MethodName
     {
-        get => (string)this.GetValue(CallMethodAction.MethodNameProperty);
+        get => (string)GetValue(CallMethodAction.MethodNameProperty);
 
-        set => this.SetValue(CallMethodAction.MethodNameProperty, value);
+        set => SetValue(CallMethodAction.MethodNameProperty, value);
     }
 
     /// <summary>
@@ -61,9 +61,9 @@ public sealed class CallMethodAction : DependencyObject, IAction
     /// </summary>
     public object TargetObject
     {
-        get => this.GetValue(CallMethodAction.TargetObjectProperty);
+        get => GetValue(CallMethodAction.TargetObjectProperty);
 
-        set => this.SetValue(CallMethodAction.TargetObjectProperty, value);
+        set => SetValue(CallMethodAction.TargetObjectProperty, value);
     }
 
     /// <summary>
@@ -75,32 +75,32 @@ public sealed class CallMethodAction : DependencyObject, IAction
     public object Execute(object sender, object parameter)
     {
         object target;
-        if (this.ReadLocalValue(CallMethodAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
+        if (ReadLocalValue(CallMethodAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
         {
-            target = this.TargetObject;
+            target = TargetObject;
         }
         else
         {
             target = sender;
         }
 
-        if (target == null || string.IsNullOrEmpty(this.MethodName))
+        if (target == null || string.IsNullOrEmpty(MethodName))
         {
             return false;
         }
 
-        this.UpdateTargetType(target.GetType());
+        UpdateTargetType(target.GetType());
 
-        MethodDescriptor methodDescriptor = this.FindBestMethod(parameter);
+        MethodDescriptor methodDescriptor = FindBestMethod(parameter);
         if (methodDescriptor == null)
         {
-            if (this.TargetObject != null)
+            if (TargetObject != null)
             {
                 throw new ArgumentException(string.Format(
                     CultureInfo.CurrentCulture,
                     ResourceHelper.CallMethodActionValidMethodNotFoundExceptionMessage,
-                    this.MethodName,
-                    this._targetObjectType));
+                    MethodName,
+                    _targetObjectType));
             }
 
             return false;
@@ -127,13 +127,13 @@ public sealed class CallMethodAction : DependencyObject, IAction
 
         if (parameterTypeInfo == null)
         {
-            return this._cachedMethodDescriptor;
+            return _cachedMethodDescriptor;
         }
 
         MethodDescriptor mostDerivedMethod = null;
 
         // Loop over the methods looking for the one whose type is closest to the type of the given parameter.
-        foreach (MethodDescriptor currentMethod in this._methodDescriptors)
+        foreach (MethodDescriptor currentMethod in _methodDescriptors)
         {
             TypeInfo currentTypeInfo = currentMethod.SecondParameterTypeInfo;
 
@@ -146,36 +146,36 @@ public sealed class CallMethodAction : DependencyObject, IAction
             }
         }
 
-        return mostDerivedMethod ?? this._cachedMethodDescriptor;
+        return mostDerivedMethod ?? _cachedMethodDescriptor;
     }
 
     private void UpdateTargetType(Type newTargetType)
     {
-        if (newTargetType == this._targetObjectType)
+        if (newTargetType == _targetObjectType)
         {
             return;
         }
 
-        this._targetObjectType = newTargetType;
+        _targetObjectType = newTargetType;
 
-        this.UpdateMethodDescriptors();
+        UpdateMethodDescriptors();
     }
 
     private void UpdateMethodDescriptors()
     {
-        this._methodDescriptors.Clear();
-        this._cachedMethodDescriptor = null;
+        _methodDescriptors.Clear();
+        _cachedMethodDescriptor = null;
 
-        if (string.IsNullOrEmpty(this.MethodName) || this._targetObjectType == null)
+        if (string.IsNullOrEmpty(MethodName) || _targetObjectType == null)
         {
             return;
         }
 
         // Find all public methods that match the given name  and have either no parameters,
         // or two parameters where the first is of type Object.
-        foreach (MethodInfo method in this._targetObjectType.GetRuntimeMethods())
+        foreach (MethodInfo method in _targetObjectType.GetRuntimeMethods())
         {
-            if (string.Equals(method.Name, this.MethodName, StringComparison.Ordinal)
+            if (string.Equals(method.Name, MethodName, StringComparison.Ordinal)
                 && method.ReturnType == typeof(void)
                 && method.IsPublic)
             {
@@ -183,11 +183,11 @@ public sealed class CallMethodAction : DependencyObject, IAction
                 if (parameters.Length == 0)
                 {
                     // There can be only one parameterless method of the given name.
-                    this._cachedMethodDescriptor = new MethodDescriptor(method, parameters);
+                    _cachedMethodDescriptor = new MethodDescriptor(method, parameters);
                 }
                 else if (parameters.Length == 2 && parameters[0].ParameterType == typeof(object))
                 {
-                    this._methodDescriptors.Add(new MethodDescriptor(method, parameters));
+                    _methodDescriptors.Add(new MethodDescriptor(method, parameters));
                 }
             }
         }
@@ -195,21 +195,21 @@ public sealed class CallMethodAction : DependencyObject, IAction
         // We didn't find a parameterless method, so we want to find a method that accepts null
         // as a second parameter, but if we have more than one of these it is ambigious which
         // we should call, so we do nothing.
-        if (this._cachedMethodDescriptor == null)
+        if (_cachedMethodDescriptor == null)
         {
-            foreach (MethodDescriptor method in this._methodDescriptors)
+            foreach (MethodDescriptor method in _methodDescriptors)
             {
                 TypeInfo typeInfo = method.SecondParameterTypeInfo;
                 if (!typeInfo.IsValueType || (typeInfo.IsGenericType && typeInfo.GetGenericTypeDefinition() == typeof(Nullable<>)))
                 {
-                    if (this._cachedMethodDescriptor != null)
+                    if (_cachedMethodDescriptor != null)
                     {
-                        this._cachedMethodDescriptor = null;
+                        _cachedMethodDescriptor = null;
                         return;
                     }
                     else
                     {
-                        this._cachedMethodDescriptor = method;
+                        _cachedMethodDescriptor = method;
                     }
                 }
             }
@@ -235,8 +235,8 @@ public sealed class CallMethodAction : DependencyObject, IAction
     {
         public MethodDescriptor(MethodInfo methodInfo, ParameterInfo[] methodParameters)
         {
-            this.MethodInfo = methodInfo;
-            this.Parameters = methodParameters;
+            MethodInfo = methodInfo;
+            Parameters = methodParameters;
         }
 
         public MethodInfo MethodInfo
@@ -251,18 +251,18 @@ public sealed class CallMethodAction : DependencyObject, IAction
             private set;
         }
 
-        public int ParameterCount => this.Parameters.Length;
+        public int ParameterCount => Parameters.Length;
 
         public TypeInfo SecondParameterTypeInfo
         {
             get
             {
-                if (this.ParameterCount < 2)
+                if (ParameterCount < 2)
                 {
                     return null;
                 }
 
-                return this.Parameters[1].ParameterType.GetTypeInfo();
+                return Parameters[1].ParameterType.GetTypeInfo();
             }
         }
     }

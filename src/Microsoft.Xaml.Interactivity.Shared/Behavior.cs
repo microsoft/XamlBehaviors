@@ -30,18 +30,18 @@ public abstract class Behavior : DependencyObject, IBehavior
     /// <exception cref="global::System.ArgumentNullException"><paramref name="associatedObject"/> is null.</exception>
     public void Attach(DependencyObject associatedObject)
     {
-        if (associatedObject == this.AssociatedObject || global::Windows.ApplicationModel.DesignMode.DesignModeEnabled)
+        if (associatedObject == AssociatedObject || global::Windows.ApplicationModel.DesignMode.DesignModeEnabled)
         {
             return;
         }
 
-        if (this.AssociatedObject != null)
+        if (AssociatedObject != null)
         {
             throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 ResourceHelper.CannotAttachBehaviorMultipleTimesExceptionMessage,
                 associatedObject,
-                this.AssociatedObject));
+                AssociatedObject));
         }
 
         Debug.Assert(associatedObject != null, "Cannot attach the behavior to a null object.");

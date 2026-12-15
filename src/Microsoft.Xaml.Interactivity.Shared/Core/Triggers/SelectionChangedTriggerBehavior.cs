@@ -27,12 +27,12 @@ public sealed class SelectionChangedTriggerBehavior : EventTrigger<Selector>
     /// <inheritdoc/>
     protected override void RegisterEvent(Selector source)
     {
-        source.SelectionChanged += this.OnEvent;
+        source.SelectionChanged += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(Selector source)
     {
-        source.SelectionChanged -= this.OnEvent;
+        source.SelectionChanged -= OnEvent;
     }
 }

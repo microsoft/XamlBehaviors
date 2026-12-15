@@ -25,12 +25,12 @@ public sealed class LostFocusTriggerBehavior : EventTrigger<UIElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(UIElement source)
     {
-        source.LostFocus += this.OnEvent;
+        source.LostFocus += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(UIElement source)
     {
-        source.LostFocus -= this.OnEvent;
+        source.LostFocus -= OnEvent;
     }
 }

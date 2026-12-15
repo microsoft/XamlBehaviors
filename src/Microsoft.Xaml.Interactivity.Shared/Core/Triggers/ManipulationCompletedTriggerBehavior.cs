@@ -30,12 +30,12 @@ public sealed class ManipulationCompletedTriggerBehavior : EventTrigger<UIElemen
     /// <inheritdoc/>
     protected override void RegisterEvent(UIElement source)
     {
-        source.ManipulationCompleted += this.OnEvent;
+        source.ManipulationCompleted += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(UIElement source)
     {
-        source.ManipulationCompleted -= this.OnEvent;
+        source.ManipulationCompleted -= OnEvent;
     }
 }

@@ -22,7 +22,7 @@ public sealed partial class ActionCollection : DependencyObjectCollection
     /// </summary>
     public ActionCollection()
     {
-        this.VectorChanged += this.ActionCollection_VectorChanged;
+        VectorChanged += ActionCollection_VectorChanged;
     }
 
     private void ActionCollection_VectorChanged(IObservableVector<DependencyObject> sender, IVectorChangedEventArgs eventArgs)

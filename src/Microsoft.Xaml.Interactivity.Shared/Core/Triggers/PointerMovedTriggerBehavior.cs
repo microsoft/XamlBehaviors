@@ -27,12 +27,12 @@ public sealed class PointerMovedTriggerBehavior : EventTrigger<UIElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(UIElement source)
     {
-        source.PointerMoved += this.OnEvent;
+        source.PointerMoved += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(UIElement source)
     {
-        source.PointerMoved -= this.OnEvent;
+        source.PointerMoved -= OnEvent;
     }
 }

@@ -27,12 +27,12 @@ public sealed class PointerPressedTriggerBehavior : EventTrigger<UIElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(UIElement source)
     {
-        source.PointerPressed += this.OnEvent;
+        source.PointerPressed += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(UIElement source)
     {
-        source.PointerPressed -= this.OnEvent;
+        source.PointerPressed -= OnEvent;
     }
 }

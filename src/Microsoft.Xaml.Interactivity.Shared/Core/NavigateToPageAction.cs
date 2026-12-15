@@ -60,7 +60,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     /// </param>
     internal NavigateToPageAction(IVisualTreeHelper visualTreeHelper)
     {
-        this._visualTreeHelper = visualTreeHelper;
+        _visualTreeHelper = visualTreeHelper;
     }
 
     /// <summary>
@@ -68,8 +68,8 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     /// </summary>
     public string TargetPage
     {
-        get => (string)this.GetValue(NavigateToPageAction.TargetPageProperty);
-        set => this.SetValue(NavigateToPageAction.TargetPageProperty, value);
+        get => (string)GetValue(NavigateToPageAction.TargetPageProperty);
+        set => SetValue(NavigateToPageAction.TargetPageProperty, value);
     }
 
     /// <summary>
@@ -77,8 +77,8 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     /// </summary>
     public object Parameter
     {
-        get => this.GetValue(NavigateToPageAction.ParameterProperty);
-        set => this.SetValue(NavigateToPageAction.ParameterProperty, value);
+        get => GetValue(NavigateToPageAction.ParameterProperty);
+        set => SetValue(NavigateToPageAction.ParameterProperty, value);
     }
 
     /// <summary>
@@ -94,7 +94,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
 #endif
     public object Execute(object sender, object parameter)
     {
-        if (string.IsNullOrEmpty(this.TargetPage))
+        if (string.IsNullOrEmpty(TargetPage))
         {
             return false;
         }
@@ -107,7 +107,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
             return false;
         }
 
-        IXamlType xamlType = metadataProvider.GetXamlType(this.TargetPage);
+        IXamlType xamlType = metadataProvider.GetXamlType(TargetPage);
         if (xamlType == null)
         {
             return false;
@@ -132,7 +132,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
             navigateElement = senderObject as INavigate;
             if (navigateElement == null)
             {
-                senderObject = this._visualTreeHelper.GetParent(senderObject);
+                senderObject = _visualTreeHelper.GetParent(senderObject);
             }
         }
 
@@ -143,7 +143,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
 
         if (navigateElement is Frame frame)
         {
-            return frame.Navigate(xamlType.UnderlyingType, this.Parameter ?? parameter);
+            return frame.Navigate(xamlType.UnderlyingType, Parameter ?? parameter);
         }
         else
         {

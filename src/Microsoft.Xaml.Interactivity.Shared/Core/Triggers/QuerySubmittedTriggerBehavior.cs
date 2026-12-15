@@ -31,12 +31,12 @@ public sealed class QuerySubmittedTriggerBehavior : EventTrigger<AutoSuggestBox>
     /// <inheritdoc/>
     protected override void RegisterEvent(AutoSuggestBox source)
     {
-        source.QuerySubmitted += this.OnEvent;
+        source.QuerySubmitted += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(AutoSuggestBox source)
     {
-        source.QuerySubmitted -= this.OnEvent;
+        source.QuerySubmitted -= OnEvent;
     }
 }
