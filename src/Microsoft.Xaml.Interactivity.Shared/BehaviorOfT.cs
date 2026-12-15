@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Globalization;
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -37,7 +38,11 @@ public abstract class Behavior<T> : Behavior where T : DependencyObject
         {
             string actualType = base.AssociatedObject.GetType().FullName;
             string expectedType = typeof(T).FullName;
-            string message = string.Format(ResourceHelper.GetString("InvalidAssociatedObjectExceptionMessage"), actualType, expectedType);
+            string message = string.Format(
+                CultureInfo.CurrentCulture,
+                ResourceHelper.GetString("InvalidAssociatedObjectExceptionMessage"),
+                actualType,
+                expectedType);
             throw new InvalidOperationException(message);
         }
     }
