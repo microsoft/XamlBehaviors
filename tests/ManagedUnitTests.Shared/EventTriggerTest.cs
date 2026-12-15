@@ -62,8 +62,8 @@ public class EventTriggerTest
         trigger.Attach(second);
         trigger.Detach();
 
-        CollectionAssert.AreEqual(new[] { first, second }, trigger.Registered);
-        CollectionAssert.AreEqual(new[] { first, second }, trigger.Unregistered);
+        Assert.AreSequenceEqual([first, second], trigger.Registered);
+        Assert.AreSequenceEqual([first, second], trigger.Unregistered);
     }
 
     [UITestMethod]
