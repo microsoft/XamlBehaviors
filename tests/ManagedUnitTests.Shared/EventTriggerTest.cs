@@ -180,21 +180,21 @@ public class EventTriggerTest
 
         protected override void RegisterEvent(EventObjectStub source)
         {
-            this.Registered.Add(source);
+            Registered.Add(source);
 
-            if (this.ThrowOnRegister)
+            if (ThrowOnRegister)
             {
                 throw new InvalidOperationException("RegisterEvent failed.");
             }
 
-            source.StubEvent += this.OnEvent;
-            this.RegisterHook?.Invoke(this, source);
+            source.StubEvent += OnEvent;
+            RegisterHook?.Invoke(this, source);
         }
 
         protected override void UnregisterEvent(EventObjectStub source)
         {
-            this.Unregistered.Add(source);
-            source.StubEvent -= this.OnEvent;
+            Unregistered.Add(source);
+            source.StubEvent -= OnEvent;
         }
     }
 }

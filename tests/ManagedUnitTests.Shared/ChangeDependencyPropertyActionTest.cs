@@ -347,6 +347,6 @@ public class ChangeDependencyPropertyActionTest
             typeof(object),
             typeof(CustomDependencyObject),
             new PropertyMetadata(null));
-        public CustomMode Mode => (CustomMode)this.GetValue(CustomDependencyObject.ModeProperty);
+        public CustomMode Mode => (CustomMode)GetValue(CustomDependencyObject.ModeProperty);
     }
 }

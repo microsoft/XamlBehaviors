@@ -9,6 +9,6 @@ public sealed partial class ControlStoryboardControl : UserControl
 {
     public ControlStoryboardControl()
     {
-        this.InitializeComponent();
+        InitializeComponent();
     }
 }

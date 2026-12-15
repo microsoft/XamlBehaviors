@@ -16,10 +16,10 @@ public sealed partial class DataTriggerControl : UserControl
 {
     public DataTriggerControl()
     {
-        this.InitializeComponent();
+        InitializeComponent();
 
         // Items declared in XAML would be plain integers, so the enum values are set from code
-        this.stateSelector.ItemsSource = Enum.GetValues<SampleState>();
-        this.stateSelector.SelectedIndex = 0;
+        stateSelector.ItemsSource = Enum.GetValues<SampleState>();
+        stateSelector.SelectedIndex = 0;
     }
 }

@@ -9,6 +9,6 @@ public sealed partial class CustomBehaviorControl : UserControl
 {
     public CustomBehaviorControl()
     {
-        this.InitializeComponent();
+        InitializeComponent();
     }
 }

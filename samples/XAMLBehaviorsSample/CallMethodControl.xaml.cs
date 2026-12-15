@@ -12,8 +12,8 @@ public sealed partial class CallMethodControl : UserControl, INotifyPropertyChan
 
     public CallMethodControl()
     {
-        this.InitializeComponent();
-        this.DataContext = this;
+        InitializeComponent();
+        DataContext = this;
         Count = 0;
     }
 

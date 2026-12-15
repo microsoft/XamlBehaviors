@@ -21,14 +21,14 @@ internal class TestVisualTreeHelper : IVisualTreeHelper
 
     public void AddChild(DependencyObject parent, DependencyObject child)
     {
-        this._parents[child] = parent;
+        _parents[child] = parent;
     }
 
     #region IVisualTreeHelper implementation
 
     public DependencyObject GetParent(DependencyObject child)
     {
-        _ = this._parents.TryGetValue(child, out DependencyObject parent);
+        _ = _parents.TryGetValue(child, out DependencyObject parent);
         return parent;
     }
 

@@ -21,7 +21,7 @@ public sealed partial class App : Application
     /// </summary>
     public App()
     {
-        this.InitializeComponent();
+        InitializeComponent();
     }
 
     /// <summary>
@@ -34,7 +34,7 @@ public sealed partial class App : Application
 #if DEBUG
         if (System.Diagnostics.Debugger.IsAttached)
         {
-            this.DebugSettings.EnableFrameRateCounter = true;
+            DebugSettings.EnableFrameRateCounter = true;
         }
 #endif
 

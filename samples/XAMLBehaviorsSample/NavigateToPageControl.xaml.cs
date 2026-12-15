@@ -9,6 +9,6 @@ public sealed partial class NavigateToPageControl : UserControl
 {
     public NavigateToPageControl()
     {
-        this.InitializeComponent();
+        InitializeComponent();
     }
 }

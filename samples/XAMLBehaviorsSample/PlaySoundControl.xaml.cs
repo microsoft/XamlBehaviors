@@ -9,6 +9,6 @@ public sealed partial class PlaySoundControl : UserControl
 {
     public PlaySoundControl()
     {
-        this.InitializeComponent();
+        InitializeComponent();
     }
 }

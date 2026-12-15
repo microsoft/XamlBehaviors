@@ -20,7 +20,7 @@ public sealed class SkipOnNativeAotAttribute : ConditionBaseAttribute
     public SkipOnNativeAotAttribute(string reason)
         : base(ConditionMode.Exclude)
     {
-        this.IgnoreMessage = "Not supported on Native AOT: " + reason;
+        IgnoreMessage = "Not supported on Native AOT: " + reason;
     }
 
     public override string GroupName => nameof(SkipOnNativeAotAttribute);

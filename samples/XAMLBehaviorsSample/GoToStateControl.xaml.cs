@@ -9,6 +9,6 @@ public sealed partial class GoToStateControl : UserControl
 {
     public GoToStateControl()
     {
-        this.InitializeComponent();
+        InitializeComponent();
     }
 }

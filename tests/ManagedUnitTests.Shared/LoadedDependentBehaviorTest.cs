@@ -56,15 +56,15 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
     public bool ThrowOnUnloaded { get; set; }
 
     // Whether the recorded hooks leave the behavior loaded, as they are strictly paired
-    public bool ReportedLoaded => this.Calls.Count % 2 == 1;
+    public bool ReportedLoaded => Calls.Count % 2 == 1;
 
     protected override void OnAssociatedObjectLoaded()
     {
-        this.Record(HookKind.Loaded);
+        Record(HookKind.Loaded);
 
-        this.LoadedAction?.Invoke(this);
+        LoadedAction?.Invoke(this);
 
-        if (this.ThrowOnLoaded)
+        if (ThrowOnLoaded)
         {
             throw new HookException();
         }
@@ -72,11 +72,11 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
 
     protected override void OnAssociatedObjectUnloaded()
     {
-        this.Record(HookKind.Unloaded);
+        Record(HookKind.Unloaded);
 
-        this.UnloadedAction?.Invoke(this);
+        UnloadedAction?.Invoke(this);
 
-        if (this.ThrowOnUnloaded)
+        if (ThrowOnUnloaded)
         {
             throw new HookException();
         }
@@ -84,11 +84,11 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
 
     private void Record(HookKind kind)
     {
-        this.Calls.Add(new HookCall
+        Calls.Add(new HookCall
         {
             Kind = kind,
             ThreadId = Environment.CurrentManagedThreadId,
-            HasAssociatedObject = this.AssociatedObject != null
+            HasAssociatedObject = AssociatedObject != null
         });
     }
 }
@@ -99,7 +99,7 @@ public sealed class LoadedOnlyBehavior : LoadedDependentBehavior<FrameworkElemen
 
     protected override void OnAssociatedObjectLoaded()
     {
-        this.LoadedCount++;
+        LoadedCount++;
     }
 }
 
@@ -109,7 +109,7 @@ public sealed class UnloadedOnlyBehavior : LoadedDependentBehavior<FrameworkElem
 
     protected override void OnAssociatedObjectUnloaded()
     {
-        this.UnloadedCount++;
+        UnloadedCount++;
     }
 }
 
@@ -119,12 +119,12 @@ public sealed class ButtonOnlyBehavior : LoadedDependentBehavior<Button>
 
     protected override void OnAssociatedObjectLoaded()
     {
-        this.HookCount++;
+        HookCount++;
     }
 
     protected override void OnAssociatedObjectUnloaded()
     {
-        this.HookCount++;
+        HookCount++;
     }
 }
 
@@ -149,15 +149,15 @@ public class LoadedDependentBehaviorTest
     {
         public LifetimeTracker(FrameworkElement element)
         {
-            element.Loaded += (sender, args) => this.Loaded++;
+            element.Loaded += (sender, args) => Loaded++;
             element.Unloaded += (sender, args) =>
             {
-                this.Unloaded++;
+                Unloaded++;
 
                 // Raised for an element that is in the tree again
                 if (TestUtilities.IsLoadedSupported && element.IsLoaded)
                 {
-                    this.StaleUnloaded++;
+                    StaleUnloaded++;
                 }
             };
         }
@@ -179,39 +179,39 @@ public class LoadedDependentBehaviorTest
 
         public Stage()
         {
-            this._popup = TestUtilities.CreatePopup(this._border);
+            _popup = TestUtilities.CreatePopup(_border);
         }
 
         public void Add(UIElement element)
         {
-            this._border.Child = element;
-            this._popup.IsOpen = true;
+            _border.Child = element;
+            _popup.IsOpen = true;
         }
 
         public void RemoveFromParent()
         {
-            this._border.Child = null;
+            _border.Child = null;
         }
 
         public void Close()
         {
-            this._popup.IsOpen = false;
+            _popup.IsOpen = false;
         }
 
         public void Reopen()
         {
-            this._popup.IsOpen = true;
+            _popup.IsOpen = true;
         }
 
         public void Remove(RemoveMode mode)
         {
             if (mode == RemoveMode.RemoveFromParent)
             {
-                this.RemoveFromParent();
+                RemoveFromParent();
             }
             else
             {
-                this.Close();
+                Close();
             }
         }
 
@@ -219,11 +219,11 @@ public class LoadedDependentBehaviorTest
         {
             if (mode == RemoveMode.RemoveFromParent)
             {
-                this.Add(element);
+                Add(element);
             }
             else
             {
-                this.Reopen();
+                Reopen();
             }
         }
     }
@@ -346,7 +346,7 @@ public class LoadedDependentBehaviorTest
                 behavior.Attach(element);
                 await Task.Delay(2 * QuietPeriodMilliseconds);
 
-                this.TestContext.WriteLine("Hooks: " + string.Join(",", behavior.Calls.ConvertAll(call => call.Kind.ToString())));
+                TestContext.WriteLine("Hooks: " + string.Join(",", behavior.Calls.ConvertAll(call => call.Kind.ToString())));
 
                 AssertWellFormed(behavior);
                 Assert.IsTrue(behavior.ReportedLoaded, "The element is loaded, so the behavior should be.");
@@ -393,7 +393,7 @@ public class LoadedDependentBehaviorTest
                     await Task.Delay(100);
                 }
 
-                this.TestContext.WriteLine("Hooks: " + string.Join(",", behavior.Calls.ConvertAll(call => call.Kind.ToString())));
+                TestContext.WriteLine("Hooks: " + string.Join(",", behavior.Calls.ConvertAll(call => call.Kind.ToString())));
 
                 AssertCalls(behavior, HookKind.Loaded);
             }

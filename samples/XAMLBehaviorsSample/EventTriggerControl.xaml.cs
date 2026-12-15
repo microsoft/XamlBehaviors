@@ -9,6 +9,6 @@ public sealed partial class EventTriggerControl : UserControl
 {
     public EventTriggerControl()
     {
-        this.InitializeComponent();
+        InitializeComponent();
     }
 }

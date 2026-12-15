@@ -31,7 +31,7 @@ public sealed partial class MainPage : Page
 
     public MainPage()
     {
-        this.InitializeComponent();
+        InitializeComponent();
 
         _datatrigger = new DataTriggerControl();
         _eventtrigger = new EventTriggerControl();

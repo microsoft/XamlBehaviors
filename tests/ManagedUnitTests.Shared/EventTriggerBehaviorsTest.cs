@@ -1040,19 +1040,19 @@ public class EventTriggerBehaviorsTest
     {
         public LoadTracker(FrameworkElement element)
         {
-            element.Loaded += (sender, args) => this.LoadedCount++;
+            element.Loaded += (sender, args) => LoadedCount++;
             element.Unloaded += (sender, args) =>
             {
-                this.UnloadedCount++;
+                UnloadedCount++;
 
                 // IsLoaded is still true for a stale Unloaded event, the element is already back in the tree
                 if (TestUtilities.IsLoadedSupported && element.IsLoaded)
                 {
-                    this.StaleUnloadedCount++;
+                    StaleUnloadedCount++;
                 }
                 else
                 {
-                    this.RealUnloadedCount++;
+                    RealUnloadedCount++;
                 }
             };
         }
@@ -1072,10 +1072,10 @@ public class EventTriggerBehaviorsTest
 
         public object Execute(object sender, object parameter)
         {
-            this.ExecuteCount++;
+            ExecuteCount++;
 
             // Only the first call throws, so a trigger that is left subscribed fails the test instead of crashing the app
-            if (this.ExecuteCount == 1)
+            if (ExecuteCount == 1)
             {
                 throw new InvalidOperationException("The action failed.");
             }

@@ -12,6 +12,6 @@ public sealed partial class NavigatePageSample : Page
 {
     public NavigatePageSample()
     {
-        this.InitializeComponent();
+        InitializeComponent();
     }
 }
