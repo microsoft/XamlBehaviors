@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.Testing.Extensions;
 using Windows.ApplicationModel.Activation;
 using Windows.UI.Xaml;

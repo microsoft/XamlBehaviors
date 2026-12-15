@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft. All rights reserved.
+// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System;
@@ -39,7 +39,7 @@ public abstract class Behavior<T> : Behavior where T : DependencyObject
         if (this.AssociatedObject == null)
         {
             string actualType = base.AssociatedObject.GetType().FullName;
-            string expectedType = typeof (T).FullName;
+            string expectedType = typeof(T).FullName;
             string message = string.Format(ResourceHelper.GetString("InvalidAssociatedObjectExceptionMessage"), actualType, expectedType);
             throw new InvalidOperationException(message);
         }

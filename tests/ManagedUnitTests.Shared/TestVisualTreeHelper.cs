@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Microsoft.Xaml.Interactivity.Utility;
 #if WinUI
 using Microsoft.UI.Xaml;

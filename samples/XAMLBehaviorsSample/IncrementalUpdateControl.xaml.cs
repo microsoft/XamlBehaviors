@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Microsoft.UI.Xaml.Controls;
 
 namespace XAMLBehaviorsSample;
@@ -11,7 +11,7 @@ public sealed partial class IncrementalUpdateControl : UserControl
         this.InitializeComponent();
         Items = new List<ItemSample>();
         gridViewSample.ItemsSource = Items;
-        for(int i = 1; i <= 100; i++)
+        for (int i = 1; i <= 100; i++)
         {
             Items.Add(new ItemSample(i));
         }

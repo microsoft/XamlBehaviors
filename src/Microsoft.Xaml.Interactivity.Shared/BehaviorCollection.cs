@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft. All rights reserved.
+// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System;
@@ -46,7 +46,8 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     /// <summary>
     /// Gets the <see cref="DependencyObject"/> to which the <see cref="BehaviorCollection"/> is attached.
     /// </summary>
-    public DependencyObject AssociatedObject {
+    public DependencyObject AssociatedObject
+    {
         get;
         private set;
     }
