@@ -166,18 +166,12 @@ public class EventObjectStub : DependencyObject
 
     public void FireStubEvent()
     {
-        if (this.StubEvent != null)
-        {
-            this.StubEvent.Invoke(this, new EventArgs());
-        }
+        this.StubEvent?.Invoke(this, new EventArgs());
     }
 
     public void FireClickEvent()
     {
-        if (this.Click != null)
-        {
-            this.Click.Invoke(this, new EventArgs());
-        }
+        this.Click?.Invoke(this, new EventArgs());
     }
 
     public void FireStubEvent2()
