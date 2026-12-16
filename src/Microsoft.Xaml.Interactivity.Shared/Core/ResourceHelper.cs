@@ -37,8 +37,6 @@ internal static class ResourceHelper
 
     public static string CannotAttachBehaviorMultipleTimesExceptionMessage => ResourceHelper.GetString("CannotAttachBehaviorMultipleTimesExceptionMessage");
 
-    public static string CannotFindEventNameExceptionMessage => ResourceHelper.GetString("CannotFindEventNameExceptionMessage");
-
     public static string InvalidLeftOperand => ResourceHelper.GetString("InvalidLeftOperand");
 
     public static string InvalidRightOperand => ResourceHelper.GetString("InvalidRightOperand");

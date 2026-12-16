@@ -13,15 +13,11 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="CallMethodActionValidMethodNotFoundExceptionMessage" xml:space="preserve">
-    <value>Неможливо знайти метод з ім'ям {0} в об'єкті типу {1}, який відповідав би очікуваному підпису.</value>
+    <value>Неможливо знайти метод з ім'ям {0} в об'єкті типу {1}, який відповідав би очікуваній сигнатурі.</value>
     <comment>{0} is the name of the method that could not be found. {1} is the name of the type that was searched for the method.</comment>
   </data>
   <data name="CannotAttachBehaviorMultipleTimesExceptionMessage" xml:space="preserve">
     <value>Неможливо прикріпити екземпляр поведінки до декількох об'єктів одночасно.</value>
-  </data>
-  <data name="CannotFindEventNameExceptionMessage" xml:space="preserve">
-    <value>Неможливо знайти подію з ім'ям {0} в типі {1}.</value>
-    <comment>{0} is the EventName property value specified by the user. {1} is the Type we are trying to find an event on.</comment>
   </data>
   <data name="ChangePropertyActionCannotFindPropertyNameExceptionMessage" xml:space="preserve">
     <value>Неможливо знайти властивість з ім'ям {0} в типі {1}.</value>
@@ -31,13 +27,13 @@
     <value>Неможливо призначити значення типу {0} властивості {1} типу {2}. Властивості {1} можна призначити тільки значення типу {2}.</value>
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
-  <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
-    <value>Властивість {0}, яке визначається типом {1}, не надає заданий метод і, отже, не може бути змінено.</value>
-    <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
+  <data name="ChangeDependencyPropertyActionCannotSetValueExceptionMessage" xml:space="preserve">
+    <value>Неможливо призначити значення типу {0} властивості залежності, значення за замовчуванням якої має тип {1}. Значення Value дії не перетворюється, тому воно має бути типу властивості (властивість типу object зі значенням за замовчуванням типу значення приймає тільки цей тип або null). У XAML використовуйте для Value синтаксис типізованого елемента, наприклад &lt;Visibility&gt;Collapsed&lt;/Visibility&gt;, а не рядок Collapsed.</value>
+    <comment>{0} is the type name of the illegal value. {1} is the type of the default value of the property. The text in the angle brackets is XAML markup that must not be translated.</comment>
   </data>
-  <data name="EventNotSupportedExceptionMessage" xml:space="preserve">
-    <value>Подія {0} не підтримується. Для відгуку на дану подію рекомендується реалізувати користувальницьку поведінку IBehavior.</value>
-    <comment>{0} is the name of an event.</comment>
+  <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
+    <value>Властивість {0}, яка визначається типом {1}, не надає метод set і, отже, не може бути змінена.</value>
+    <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
   </data>
   <data name="GoToStateActionTargetHasNoStateGroups" xml:space="preserve">
     <value>Цільовий об'єкт {0} не визначає ніяких груп VisualStateGroups.</value>
@@ -53,15 +49,18 @@
   </data>
   <data name="InvalidRightOperand" xml:space="preserve">
     <value>Властивість значення типу {0} неможливо використовувати з оператором {1}.</value>
-    <comment>{1} is the type of the DataTriggerBehavior.Value property specified by the user. {1} is one of the ComparisonConditionType enum values.</comment>
+    <comment>{0} is the type of the DataTriggerBehavior.Value property specified by the user. {1} is one of the ComparisonConditionType enum values.</comment>
   </data>
   <data name="DuplicateBehaviorInCollectionExceptionMessage" xml:space="preserve">
     <value>Неможливо додати екземпляр поведінки в колекцію BehaviorCollection більше одного разу.</value>
   </data>
+  <data name="InvalidAssociatedObjectExceptionMessage" xml:space="preserve">
+    <value>AssociatedObject має тип {0}, але повинен мати тип {1}.</value>
+  </data>
   <data name="NonActionAddedToActionCollectionExceptionMessage" xml:space="preserve">
-    <value>В колекції ActionCollection підтримуються тільки типи Action.</value>
+    <value>У колекції ActionCollection підтримуються тільки типи IAction.</value>
   </data>
   <data name="NonBehaviorAddedToBehaviorCollectionExceptionMessage" xml:space="preserve">
-    <value>В колекції BehaviorCollection підтримуються тільки типи Behavior.</value>
+    <value>У колекції BehaviorCollection підтримуються тільки типи IBehavior.</value>
   </data>
 </root>

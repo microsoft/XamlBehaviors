@@ -19,10 +19,6 @@
   <data name="CannotAttachBehaviorMultipleTimesExceptionMessage" xml:space="preserve">
     <value>無法一次將行為執行個體附加到多個物件。</value>
   </data>
-  <data name="CannotFindEventNameExceptionMessage" xml:space="preserve">
-    <value>在類型 {1} 上找不到名稱為 {0} 的事件。</value>
-    <comment>{0} is the EventName property value specified by the user. {1} is the Type we are trying to find an event on.</comment>
-  </data>
   <data name="ChangePropertyActionCannotFindPropertyNameExceptionMessage" xml:space="preserve">
     <value>在類型 {1} 上找不到名稱為 {0} 的屬性。</value>
     <comment>{0} is the PropertyName property value specified by the user. {1} is the Type we are trying to find a property on.</comment>
@@ -31,13 +27,13 @@
     <value>無法將類型 {0} 的值指派給類型 {2} 的屬性 {1}。只有類型 {2} 的值能夠指派給 {1} 屬性。</value>
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
+  <data name="ChangeDependencyPropertyActionCannotSetValueExceptionMessage" xml:space="preserve">
+    <value>無法將類型 {0} 的值指派給預設值為類型 {1} 的相依性屬性。動作的 Value 不會轉換，因此必須與屬性的類型相同（預設值為實值型別的 object 類型屬性只接受該類型或 null）。在 XAML 中，請對 Value 使用具類型的項目語法，例如 &lt;Visibility&gt;Collapsed&lt;/Visibility&gt;，而非字串 Collapsed。</value>
+    <comment>{0} is the type name of the illegal value. {1} is the type of the default value of the property. The text in the angle brackets is XAML markup that must not be translated.</comment>
+  </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
     <value>類型 {1} 所定義的屬性 {0} 未公開 set 方法，因此無法修改。</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
-  </data>
-  <data name="EventNotSupportedExceptionMessage" xml:space="preserve">
-    <value>不支援事件 {0}。請考慮實作自訂的 IBehavior 以回應這個事件。</value>
-    <comment>{0} is the name of an event.</comment>
   </data>
   <data name="GoToStateActionTargetHasNoStateGroups" xml:space="preserve">
     <value>目標 {0} 未定義任何 VisualStateGroups。</value>
@@ -53,10 +49,13 @@
   </data>
   <data name="InvalidRightOperand" xml:space="preserve">
     <value>類型 {0} 的 Value 屬性無法搭配運算子 {1} 一起使用。</value>
-    <comment>{1} is the type of the DataTriggerBehavior.Value property specified by the user. {1} is one of the ComparisonConditionType enum values.</comment>
+    <comment>{0} is the type of the DataTriggerBehavior.Value property specified by the user. {1} is one of the ComparisonConditionType enum values.</comment>
   </data>
   <data name="DuplicateBehaviorInCollectionExceptionMessage" xml:space="preserve">
     <value>無法重複將行為執行個體加到 BehaviorCollection。</value>
+  </data>
+  <data name="InvalidAssociatedObjectExceptionMessage" xml:space="preserve">
+    <value>AssociatedObject 的類型為 {0}，但應為類型 {1}。</value>
   </data>
   <data name="NonActionAddedToActionCollectionExceptionMessage" xml:space="preserve">
     <value>ActionCollection 只支援 IAction 類型。</value>

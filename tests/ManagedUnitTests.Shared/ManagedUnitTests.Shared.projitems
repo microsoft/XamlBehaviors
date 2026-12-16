@@ -31,6 +31,7 @@
     </Compile>
     <Compile Include="$(MSBuildThisFileDirectory)ManualTrigger.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)NavigateToPageActionTest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ResourceHelperTest.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SkipOnNativeAotAttribute.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Stubs.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)TestUitilties.cs" />

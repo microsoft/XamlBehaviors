@@ -19,10 +19,6 @@
   <data name="CannotAttachBehaviorMultipleTimesExceptionMessage" xml:space="preserve">
     <value>Impossibile associare l'istanza di un comportamento a più di un oggetto alla volta.</value>
   </data>
-  <data name="CannotFindEventNameExceptionMessage" xml:space="preserve">
-    <value>Impossibile trovare un evento denominato {0} nel tipo {1}.</value>
-    <comment>{0} is the EventName property value specified by the user. {1} is the Type we are trying to find an event on.</comment>
-  </data>
   <data name="ChangePropertyActionCannotFindPropertyNameExceptionMessage" xml:space="preserve">
     <value>Impossibile trovare una proprietà denominata {0} nel tipo {1}.</value>
     <comment>{0} is the PropertyName property value specified by the user. {1} is the Type we are trying to find a property on.</comment>
@@ -31,13 +27,13 @@
     <value>Impossibile assegnare un valore di tipo {0} alla proprietà {1} di tipo {2}. Alla proprietà {1} possono essere assegnati solo valori di tipo {2}.</value>
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
+  <data name="ChangeDependencyPropertyActionCannotSetValueExceptionMessage" xml:space="preserve">
+    <value>Impossibile assegnare un valore di tipo {0} a una proprietà di dipendenza il cui valore predefinito è di tipo {1}. La proprietà Value dell'azione non viene convertita, quindi deve essere del tipo della proprietà (una proprietà di tipo object con un valore predefinito di un tipo valore accetta solo quel tipo o null). In XAML usare la sintassi dell'elemento tipizzato per Value, ad esempio &lt;Visibility&gt;Collapsed&lt;/Visibility&gt; e non la stringa Collapsed.</value>
+    <comment>{0} is the type name of the illegal value. {1} is the type of the default value of the property. The text in the angle brackets is XAML markup that must not be translated.</comment>
+  </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
     <value>La proprietà {0} definita dal tipo {1} non espone un metodo set. Impossibile modificarla.</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
-  </data>
-  <data name="EventNotSupportedExceptionMessage" xml:space="preserve">
-    <value>L'evento {0} non è supportato. Implementare un elemento IBehavior personalizzato per rispondere a questo evento.</value>
-    <comment>{0} is the name of an event.</comment>
   </data>
   <data name="GoToStateActionTargetHasNoStateGroups" xml:space="preserve">
     <value>La destinazione {0} non definisce VisualStateGroups.</value>
@@ -53,10 +49,13 @@
   </data>
   <data name="InvalidRightOperand" xml:space="preserve">
     <value>Impossibile utilizzare la proprietà Value di tipo {0} con l'operatore {1}.</value>
-    <comment>{1} is the type of the DataTriggerBehavior.Value property specified by the user. {1} is one of the ComparisonConditionType enum values.</comment>
+    <comment>{0} is the type of the DataTriggerBehavior.Value property specified by the user. {1} is one of the ComparisonConditionType enum values.</comment>
   </data>
   <data name="DuplicateBehaviorInCollectionExceptionMessage" xml:space="preserve">
     <value>Impossibile aggiungere l'istanza di un comportamento a BehaviorCollection più di una volta.</value>
+  </data>
+  <data name="InvalidAssociatedObjectExceptionMessage" xml:space="preserve">
+    <value>AssociatedObject è di tipo {0} ma deve essere di tipo {1}.</value>
   </data>
   <data name="NonActionAddedToActionCollectionExceptionMessage" xml:space="preserve">
     <value>Solo i tipi IAction sono supportati in ActionCollection.</value>
