@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 // ItemsView only exists in the Windows App SDK
 #if WinUI
@@ -49,32 +49,26 @@ public sealed class ItemInvokedTriggerBehavior : EventTrigger<ItemsView>
     /// </summary>
     public bool UseInvokedItem
     {
-        get
-        {
-            return (bool)this.GetValue(ItemInvokedTriggerBehavior.UseInvokedItemProperty);
-        }
-        set
-        {
-            this.SetValue(ItemInvokedTriggerBehavior.UseInvokedItemProperty, value);
-        }
+        get => (bool)GetValue(ItemInvokedTriggerBehavior.UseInvokedItemProperty);
+        set => SetValue(ItemInvokedTriggerBehavior.UseInvokedItemProperty, value);
     }
 
     /// <inheritdoc/>
     protected override void RegisterEvent(ItemsView source)
     {
-        source.ItemInvoked += this.OnItemInvoked;
+        source.ItemInvoked += OnItemInvoked;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(ItemsView source)
     {
-        source.ItemInvoked -= this.OnItemInvoked;
+        source.ItemInvoked -= OnItemInvoked;
     }
 
     /// <summary>Executes the actions with the event arguments, or the invoked item, as the parameter.</summary>
     private void OnItemInvoked(ItemsView sender, ItemsViewItemInvokedEventArgs args)
     {
-        this.OnEvent(sender, this.UseInvokedItem ? args.InvokedItem : args);
+        OnEvent(sender, UseInvokedItem ? args.InvokedItem : args);
     }
 }
 

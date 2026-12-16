@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.Globalization;
@@ -59,14 +59,8 @@ public sealed class GoToStateAction : DependencyObject, IAction
     /// </summary>
     public bool UseTransitions
     {
-        get
-        {
-            return (bool)this.GetValue(GoToStateAction.UseTransitionsProperty);
-        }
-        set
-        {
-            this.SetValue(GoToStateAction.UseTransitionsProperty, value);
-        }
+        get => (bool)GetValue(GoToStateAction.UseTransitionsProperty);
+        set => SetValue(GoToStateAction.UseTransitionsProperty, value);
     }
 
     /// <summary>
@@ -74,14 +68,8 @@ public sealed class GoToStateAction : DependencyObject, IAction
     /// </summary>
     public string StateName
     {
-        get
-        {
-            return (string)this.GetValue(GoToStateAction.StateNameProperty);
-        }
-        set
-        {
-            this.SetValue(GoToStateAction.StateNameProperty, value);
-        }
+        get => (string)GetValue(GoToStateAction.StateNameProperty);
+        set => SetValue(GoToStateAction.StateNameProperty, value);
     }
 
     /// <summary>
@@ -92,14 +80,8 @@ public sealed class GoToStateAction : DependencyObject, IAction
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 #endif
-        get
-        {
-            return (FrameworkElement)this.GetValue(GoToStateAction.TargetObjectProperty);
-        }
-        set
-        {
-            this.SetValue(GoToStateAction.TargetObjectProperty, value);
-        }
+        get => (FrameworkElement)GetValue(GoToStateAction.TargetObjectProperty);
+        set => SetValue(GoToStateAction.TargetObjectProperty, value);
     }
 
     /// <summary>
@@ -114,37 +96,32 @@ public sealed class GoToStateAction : DependencyObject, IAction
 #endif
     public object Execute(object sender, object parameter)
     {
-        if (string.IsNullOrEmpty(this.StateName))
+        if (string.IsNullOrEmpty(StateName))
         {
             return false;
         }
 
-        if (this.ReadLocalValue(GoToStateAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
+        if (ReadLocalValue(GoToStateAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
         {
-            Control control = this.TargetObject as Control;
-            if (control == null)
+            if (TargetObject is not Control control)
             {
                 return false;
             }
 
-            return VisualStateUtilities.GoToState(control, this.StateName, this.UseTransitions);
+            return VisualStateUtilities.GoToState(control, StateName, UseTransitions);
         }
 
-        FrameworkElement element = sender as FrameworkElement;
-        if (element == null || !ElementLoadState.IsInLiveTree(element))
+        if (sender is not FrameworkElement element || !ElementLoadState.IsInLiveTree(element))
         {
             return false;
         }
 
-        Control resolvedControl = VisualStateUtilities.FindNearestStatefulControl(element);
-        if (resolvedControl == null)
-        {
-            throw new InvalidOperationException(string.Format(
+        Control resolvedControl = VisualStateUtilities.FindNearestStatefulControl(element)
+            ?? throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 ResourceHelper.GoToStateActionTargetHasNoStateGroups,
                 element.Name));
-        }
 
-        return VisualStateUtilities.GoToState(resolvedControl, this.StateName, this.UseTransitions);
+        return VisualStateUtilities.GoToState(resolvedControl, StateName, UseTransitions);
     }
 }

@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -27,12 +27,12 @@ public sealed class ImageFailedTriggerBehavior : EventTrigger<Image>
     /// <inheritdoc/>
     protected override void RegisterEvent(Image source)
     {
-        source.ImageFailed += this.OnEvent;
+        source.ImageFailed += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(Image source)
     {
-        source.ImageFailed -= this.OnEvent;
+        source.ImageFailed -= OnEvent;
     }
 }

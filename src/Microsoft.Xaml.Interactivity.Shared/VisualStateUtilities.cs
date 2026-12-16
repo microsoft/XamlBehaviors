@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.Collections.Generic;
@@ -31,7 +31,7 @@ public static class VisualStateUtilities
     /// <param name="stateName">The state to transition to.</param>
     /// <param name="useTransitions">True to use a <see cref="VisualTransition"/> to transition between states; otherwise, false.</param>
     /// <returns>True if the <paramref name="control"/> is successfully transitioned to the new state; otherwise, false.</returns>
-    /// <exception cref="global::System.ArgumentNullException"><paramref name="control"/> or <paramref name="stateName"/> is null.</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="control"/> or <paramref name="stateName"/> is null.</exception>
     public static bool GoToState(Control control, string stateName, bool useTransitions)
     {
         if (control == null)
@@ -44,7 +44,7 @@ public static class VisualStateUtilities
             throw new ArgumentNullException(nameof(stateName));
         }
 
-        control.ApplyTemplate();
+        _ = control.ApplyTemplate();
         return VisualStateManager.GoToState(control, stateName, useTransitions);
     }
 
@@ -53,7 +53,7 @@ public static class VisualStateUtilities
     /// </summary>
     /// <param name="element">The <see cref="FrameworkElement"/> from which to get the VisualStateManager.VisualStateGroups.</param>
     /// <returns>The list of VisualStateGroups in the given element.</returns>
-    /// <exception cref="global::System.ArgumentNullException"><paramref name="element"/> is null.</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="element"/> is null.</exception>
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 #endif
@@ -71,8 +71,7 @@ public static class VisualStateUtilities
             int childrenCount = VisualTreeHelper.GetChildrenCount(element);
             if (childrenCount > 0)
             {
-                FrameworkElement childElement = VisualTreeHelper.GetChild(element, 0) as FrameworkElement;
-                if (childElement != null)
+                if (VisualTreeHelper.GetChild(element, 0) is FrameworkElement childElement)
                 {
                     visualStateGroups = VisualStateManager.GetVisualStateGroups(childElement);
                 }
@@ -87,7 +86,7 @@ public static class VisualStateUtilities
     /// </summary>
     /// <param name="element">The <see cref="FrameworkElement"/> from which to find the nearest stateful control.</param>
     /// <returns>The nearest <see cref="Control"/> that contains visual states; else null.</returns>
-    /// <exception cref="global::System.ArgumentNullException"><paramref name="element"/> is null.</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="element"/> is null.</exception>
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     [DynamicWindowsRuntimeCast(typeof(Control))]
@@ -113,9 +112,7 @@ public static class VisualStateUtilities
         {
             // Once we've found such an element, use the VisualTreeHelper to get it's parent. For most elements the two are the
             // same, but for children of a ControlElement this will give the control that contains the template.
-            Control templatedParent = VisualTreeHelper.GetParent(element) as Control;
-
-            if (templatedParent != null)
+            if (VisualTreeHelper.GetParent(element) is Control templatedParent)
             {
                 return templatedParent;
             }
@@ -152,8 +149,7 @@ public static class VisualStateUtilities
         else if (element.Parent == null)
         {
             // Stop if parent's parent is null AND parent isn't the template root of a ControlTemplate or DataTemplate.
-            FrameworkElement templatedParent = VisualTreeHelper.GetParent(element) as FrameworkElement;
-            if (templatedParent == null || (!(templatedParent is Control) && !(templatedParent is ContentPresenter)))
+            if (VisualTreeHelper.GetParent(element) is not FrameworkElement templatedParent || (templatedParent is not Control && templatedParent is not ContentPresenter))
             {
                 return false;
             }

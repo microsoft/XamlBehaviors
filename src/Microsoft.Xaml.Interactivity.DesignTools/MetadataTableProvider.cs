@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System.ComponentModel;
 using Microsoft.Xaml.Interactivity.Design.Properties;
@@ -12,7 +12,7 @@ using Editors = Microsoft.VisualStudio.DesignTools.Extensibility.PropertyEditing
 
 namespace Microsoft.Xaml.Interactivity.Design;
 
-partial class MetadataTableProvider : IProvideAttributeTable
+internal partial class MetadataTableProvider : IProvideAttributeTable
 {
     private AttributeTableBuilder _attributeTableBuilder;
 
@@ -20,10 +20,7 @@ partial class MetadataTableProvider : IProvideAttributeTable
     {
         get
         {
-            if (_attributeTableBuilder == null)
-            {
-                _attributeTableBuilder = new AttributeTableBuilder();
-            }
+            _attributeTableBuilder ??= new AttributeTableBuilder();
 
             #region IncrementalUpdateBehavior
             AddAttributes(Targets.IncrementalUpdateBehavior, new DescriptionAttribute(Resources.Description_IncrementalUpdateBehavior));
@@ -249,7 +246,7 @@ partial class MetadataTableProvider : IProvideAttributeTable
                 new CategoryAttribute(Resources.Category_Common_Properties));
 
             AddAttributes(Targets.CallMethodAction, "MethodName",
-                new PropertyOrderAttribute(order = PropertyOrder.CreateAfter(order)),
+                new PropertyOrderAttribute(PropertyOrder.CreateAfter(order)),
                 new DescriptionAttribute(Resources.Description_CallMethodAction_MethodName),
                 new CategoryAttribute(Resources.Category_Common_Properties));
             #endregion

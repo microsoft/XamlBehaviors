@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -40,18 +40,18 @@ public sealed class LoadedTriggerBehavior : EventTrigger<FrameworkElement>
         // The event is subscribed to before the state of the element is checked, so that the order of the two never matters: an element that
         // is not loaded yet always gets the event, and one that already is gets the immediate call below. A handler added while the event is
         // being raised doesn't get that raise, so there are no duplicates.
-        source.Loaded += this.OnEvent;
+        source.Loaded += OnEvent;
 
         if (ElementLoadState.HasRaisedLoaded(source))
         {
             try
             {
-                this.OnEvent(source, null);
+                OnEvent(source, null);
             }
             catch
             {
                 // If RegisterEvent throws, UnregisterEvent is not called, so the subscription can't be left behind
-                source.Loaded -= this.OnEvent;
+                source.Loaded -= OnEvent;
 
                 throw;
             }
@@ -61,6 +61,6 @@ public sealed class LoadedTriggerBehavior : EventTrigger<FrameworkElement>
     /// <inheritdoc/>
     protected override void UnregisterEvent(FrameworkElement source)
     {
-        source.Loaded -= this.OnEvent;
+        source.Loaded -= OnEvent;
     }
 }

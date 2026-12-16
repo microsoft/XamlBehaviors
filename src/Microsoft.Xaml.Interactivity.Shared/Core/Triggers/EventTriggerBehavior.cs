@@ -1,8 +1,10 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
+#if NET8_0_OR_GREATER
 using System.Diagnostics.CodeAnalysis;
+#endif
 using System.Reflection;
 #if NET8_0_OR_GREATER
 using WinRT;
@@ -66,15 +68,9 @@ public sealed class EventTriggerBehavior : Trigger
     /// </summary>
     public string EventName
     {
-        get
-        {
-            return (string)this.GetValue(EventTriggerBehavior.EventNameProperty);
-        }
+        get => (string)GetValue(EventTriggerBehavior.EventNameProperty);
 
-        set
-        {
-            this.SetValue(EventTriggerBehavior.EventNameProperty, value);
-        }
+        set => SetValue(EventTriggerBehavior.EventNameProperty, value);
     }
 
     /// <summary>
@@ -83,15 +79,9 @@ public sealed class EventTriggerBehavior : Trigger
     /// </summary>
     public object SourceObject
     {
-        get
-        {
-            return (object)this.GetValue(EventTriggerBehavior.SourceObjectProperty);
-        }
+        get => GetValue(EventTriggerBehavior.SourceObjectProperty);
 
-        set
-        {
-            this.SetValue(EventTriggerBehavior.SourceObjectProperty, value);
-        }
+        set => SetValue(EventTriggerBehavior.SourceObjectProperty, value);
     }
 
     /// <summary>
@@ -100,7 +90,7 @@ public sealed class EventTriggerBehavior : Trigger
     protected override void OnAttached()
     {
         base.OnAttached();
-        this.SetResolvedSource(this.ComputeResolvedSource());
+        SetResolvedSource(ComputeResolvedSource());
     }
 
     /// <summary>
@@ -109,26 +99,26 @@ public sealed class EventTriggerBehavior : Trigger
     protected override void OnDetaching()
     {
         base.OnDetaching();
-        this.SetResolvedSource(null);
+        SetResolvedSource(null);
     }
 
     private void SetResolvedSource(object newSource)
     {
-        if (this.AssociatedObject == null || this._resolvedSource == newSource)
+        if (AssociatedObject == null || _resolvedSource == newSource)
         {
             return;
         }
 
-        if (this._resolvedSource != null)
+        if (_resolvedSource != null)
         {
-            this.UnregisterEvent(this.EventName);
+            UnregisterEvent(EventName);
         }
 
-        this._resolvedSource = newSource;
+        _resolvedSource = newSource;
 
-        if (this._resolvedSource != null)
+        if (_resolvedSource != null)
         {
-            this.RegisterEvent(this.EventName);
+            RegisterEvent(EventName);
         }
     }
 
@@ -136,12 +126,12 @@ public sealed class EventTriggerBehavior : Trigger
     {
         // If the SourceObject property is set at all, we want to use it. It is possible that it is data
         // bound and bindings haven't been evaluated yet. Plus, this makes the API more predictable.
-        if (this.ReadLocalValue(EventTriggerBehavior.SourceObjectProperty) != DependencyProperty.UnsetValue)
+        if (ReadLocalValue(EventTriggerBehavior.SourceObjectProperty) != DependencyProperty.UnsetValue)
         {
-            return this.SourceObject;
+            return SourceObject;
         }
 
-        return this.AssociatedObject;
+        return AssociatedObject;
     }
 
 #if NET8_0_OR_GREATER
@@ -156,7 +146,7 @@ public sealed class EventTriggerBehavior : Trigger
 
         if (eventName != "Loaded")
         {
-            Type sourceObjectType = this._resolvedSource.GetType();
+            Type sourceObjectType = _resolvedSource.GetType();
             EventInfo info = sourceObjectType.GetRuntimeEvent(eventName);
             if (info == null)
             {
@@ -164,32 +154,31 @@ public sealed class EventTriggerBehavior : Trigger
             }
 
             MethodInfo methodInfo = typeof(EventTriggerBehavior).GetTypeInfo().GetDeclaredMethod("OnEvent");
-            this._eventHandler = methodInfo.CreateDelegate(info.EventHandlerType, this);
+            _eventHandler = methodInfo.CreateDelegate(info.EventHandlerType, this);
 
 #if NET8_0_OR_GREATER
-            info.AddEventHandler(this._resolvedSource, this._eventHandler);
+            info.AddEventHandler(_resolvedSource, _eventHandler);
 #else
-            this._isWindowsRuntimeEvent = EventTriggerBehavior.IsWindowsRuntimeEvent(info);
-            if (this._isWindowsRuntimeEvent)
+            _isWindowsRuntimeEvent = EventTriggerBehavior.IsWindowsRuntimeEvent(info);
+            if (_isWindowsRuntimeEvent)
             {
-                this._addEventHandlerMethod = add => (EventRegistrationToken)info.AddMethod.Invoke(this._resolvedSource, new object[] { add });
-                this._removeEventHandlerMethod = token => info.RemoveMethod.Invoke(this._resolvedSource, new object[] { token });
+                _addEventHandlerMethod = add => (EventRegistrationToken)info.AddMethod.Invoke(_resolvedSource, [add]);
+                _removeEventHandlerMethod = token => info.RemoveMethod.Invoke(_resolvedSource, [token]);
 
-                WindowsRuntimeMarshal.AddEventHandler(this._addEventHandlerMethod, this._removeEventHandlerMethod, this._eventHandler);
+                WindowsRuntimeMarshal.AddEventHandler(_addEventHandlerMethod, _removeEventHandlerMethod, _eventHandler);
             }
             else
             {
-                info.AddEventHandler(this._resolvedSource, this._eventHandler);
+                info.AddEventHandler(_resolvedSource, _eventHandler);
             }
 #endif
         }
-        else if (!this._isLoadedEventRegistered)
+        else if (!_isLoadedEventRegistered)
         {
-            FrameworkElement element = this._resolvedSource as FrameworkElement;
-            if (element != null && !ElementLoadState.HasRaisedLoaded(element))
+            if (_resolvedSource is FrameworkElement element && !ElementLoadState.HasRaisedLoaded(element))
             {
-                this._isLoadedEventRegistered = true;
-                element.Loaded += this.OnEvent;
+                _isLoadedEventRegistered = true;
+                element.Loaded += OnEvent;
             }
         }
     }
@@ -206,38 +195,38 @@ public sealed class EventTriggerBehavior : Trigger
 
         if (eventName != "Loaded")
         {
-            if (this._eventHandler == null)
+            if (_eventHandler == null)
             {
                 return;
             }
 
-            EventInfo info = this._resolvedSource.GetType().GetRuntimeEvent(eventName);
+            EventInfo info = _resolvedSource.GetType().GetRuntimeEvent(eventName);
 #if NET8_0_OR_GREATER
-            info.RemoveEventHandler(this._resolvedSource, this._eventHandler);
+            info.RemoveEventHandler(_resolvedSource, _eventHandler);
 #else
-            if (this._isWindowsRuntimeEvent)
+            if (_isWindowsRuntimeEvent)
             {
-                WindowsRuntimeMarshal.RemoveEventHandler(this._removeEventHandlerMethod, this._eventHandler);
+                WindowsRuntimeMarshal.RemoveEventHandler(_removeEventHandlerMethod, _eventHandler);
             }
             else
             {
-                info.RemoveEventHandler(this._resolvedSource, this._eventHandler);
+                info.RemoveEventHandler(_resolvedSource, _eventHandler);
             }
 #endif
 
-            this._eventHandler = null;
+            _eventHandler = null;
         }
-        else if (this._isLoadedEventRegistered)
+        else if (_isLoadedEventRegistered)
         {
-            this._isLoadedEventRegistered = false;
-            FrameworkElement element = (FrameworkElement)this._resolvedSource;
-            element.Loaded -= this.OnEvent;
+            _isLoadedEventRegistered = false;
+            FrameworkElement element = (FrameworkElement)_resolvedSource;
+            element.Loaded -= OnEvent;
         }
     }
 
     private void OnEvent(object sender, object eventArgs)
     {
-        Interaction.ExecuteActions(this._resolvedSource, this.Actions, eventArgs);
+        _ = Interaction.ExecuteActions(_resolvedSource, Actions, eventArgs);
     }
 
     private static void OnSourceObjectChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)

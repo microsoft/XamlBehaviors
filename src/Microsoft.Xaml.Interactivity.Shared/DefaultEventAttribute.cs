@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.ComponentModel;
@@ -14,9 +14,6 @@ namespace Microsoft.Xaml.Interactivity;
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true)]
 public sealed class DefaultEventAttribute : Attribute
 {
-    private readonly Type _targetType;
-    private readonly string _eventName;
-
     /// <summary>
     /// Initializes a new instance of the <see cref="DefaultEventAttribute"/> class.
     /// </summary>
@@ -24,29 +21,17 @@ public sealed class DefaultEventAttribute : Attribute
     /// <param name="eventName">The event name for the EventTriggerBehavior.</param>
     public DefaultEventAttribute(Type targetType, string eventName)
     {
-        this._targetType = targetType;
-        this._eventName = eventName;
+        TargetType = targetType;
+        EventName = eventName;
     }
 
     /// <summary>
     /// Gets the type that the <see cref="DefaultEventAttribute"/> applies to.
     /// </summary>
-    public Type TargetType
-    {
-        get
-        {
-            return this._targetType;
-        }
-    }
+    public Type TargetType { get; }
 
     /// <summary>
     /// Gets the event name to pass to the EventTriggerBehavior constructor.
     /// </summary>
-    public string EventName
-    {
-        get
-        {
-            return this._eventName;
-        }
-    }
+    public string EventName { get; }
 }

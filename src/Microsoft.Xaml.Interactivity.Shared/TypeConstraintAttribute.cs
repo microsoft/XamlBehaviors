@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.ComponentModel;
@@ -20,7 +20,7 @@ public sealed class TypeConstraintAttribute : Attribute
     /// <param name="constraint">The constraint type.</param>
     public TypeConstraintAttribute(Type constraint)
     {
-        this.Constraint = constraint;
+        Constraint = constraint;
     }
 
     /// <summary>

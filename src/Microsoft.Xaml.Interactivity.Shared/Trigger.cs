@@ -1,7 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
-
-using System;
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -35,11 +33,11 @@ public abstract class Trigger : Behavior, ITrigger
     {
         get
         {
-            ActionCollection actionCollection = (ActionCollection)this.GetValue(Trigger.ActionsProperty);
+            ActionCollection actionCollection = (ActionCollection)GetValue(Trigger.ActionsProperty);
             if (actionCollection == null)
             {
-                actionCollection = new ActionCollection();
-                this.SetValue(Trigger.ActionsProperty, actionCollection);
+                actionCollection = [];
+                SetValue(Trigger.ActionsProperty, actionCollection);
             }
 
             return actionCollection;

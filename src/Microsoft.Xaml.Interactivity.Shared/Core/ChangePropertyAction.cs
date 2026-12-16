@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.Diagnostics.CodeAnalysis;
@@ -63,14 +63,8 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(PropertyPath))]
 #endif
-        get
-        {
-            return (PropertyPath)this.GetValue(ChangePropertyAction.PropertyNameProperty);
-        }
-        set
-        {
-            this.SetValue(ChangePropertyAction.PropertyNameProperty, value);
-        }
+        get => (PropertyPath)GetValue(ChangePropertyAction.PropertyNameProperty);
+        set => SetValue(ChangePropertyAction.PropertyNameProperty, value);
     }
 
     /// <summary>
@@ -79,14 +73,8 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     [SuppressMessage("Microsoft.Naming", "CA1721:PropertyNamesShouldNotMatchGetMethods")]
     public object Value
     {
-        get
-        {
-            return this.GetValue(ChangePropertyAction.ValueProperty);
-        }
-        set
-        {
-            this.SetValue(ChangePropertyAction.ValueProperty, value);
-        }
+        get => GetValue(ChangePropertyAction.ValueProperty);
+        set => SetValue(ChangePropertyAction.ValueProperty, value);
     }
 
     /// <summary>
@@ -95,14 +83,8 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     /// </summary>
     public object TargetObject
     {
-        get
-        {
-            return (object)this.GetValue(ChangePropertyAction.TargetObjectProperty);
-        }
-        set
-        {
-            this.SetValue(ChangePropertyAction.TargetObjectProperty, value);
-        }
+        get => GetValue(ChangePropertyAction.TargetObjectProperty);
+        set => SetValue(ChangePropertyAction.TargetObjectProperty, value);
     }
 
     /// <summary>
@@ -114,29 +96,29 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     public object Execute(object sender, object parameter)
     {
         object targetObject;
-        if (this.ReadLocalValue(ChangePropertyAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
+        if (ReadLocalValue(ChangePropertyAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
         {
-            targetObject = this.TargetObject;
+            targetObject = TargetObject;
         }
         else
         {
             targetObject = sender;
         }
 
-        if (targetObject == null || this.PropertyName == null)
+        if (targetObject == null || PropertyName == null)
         {
             return false;
         }
 
-        this.UpdatePropertyValue(targetObject);
+        UpdatePropertyValue(targetObject);
         return true;
     }
 
     private void UpdatePropertyValue(object targetObject)
     {
         Type targetType = targetObject.GetType();
-        PropertyInfo propertyInfo = targetType.GetRuntimeProperty(this.PropertyName.Path);
-        this.ValidateProperty(targetType.Name, propertyInfo);
+        PropertyInfo propertyInfo = targetType.GetRuntimeProperty(PropertyName.Path);
+        ValidateProperty(targetType.Name, propertyInfo);
 
         Exception innerException = null;
         try
@@ -145,23 +127,23 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
             string valueAsString = null;
             Type propertyType = propertyInfo.PropertyType;
             TypeInfo propertyTypeInfo = propertyType.GetTypeInfo();
-            if (this.Value == null)
+            if (Value == null)
             {
                 // The result can be null if the type is generic (nullable), or the default value of the type in question
                 result = propertyTypeInfo.IsValueType ? Activator.CreateInstance(propertyType) : null;
             }
-            else if (propertyTypeInfo.IsAssignableFrom(this.Value.GetType().GetTypeInfo()))
+            else if (propertyTypeInfo.IsAssignableFrom(Value.GetType().GetTypeInfo()))
             {
-                result = this.Value;
+                result = Value;
             }
             else
             {
-                valueAsString = this.Value.ToString();
+                valueAsString = Value.ToString();
                 result = propertyTypeInfo.IsEnum ? Enum.Parse(propertyType, valueAsString, false) :
                     TypeConverterHelper.Convert(valueAsString, propertyType.FullName);
             }
 
-            propertyInfo.SetValue(targetObject, result, new object[0]);
+            propertyInfo.SetValue(targetObject, result, []);
         }
         catch (FormatException e)
         {
@@ -177,8 +159,8 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
             throw new ArgumentException(string.Format(
                 CultureInfo.CurrentCulture,
                 ResourceHelper.ChangePropertyActionCannotSetValueExceptionMessage,
-                this.Value != null ? this.Value.GetType().Name : "null",
-                this.PropertyName,
+                Value != null ? Value.GetType().Name : "null",
+                PropertyName,
                 propertyInfo.PropertyType.Name),
                 innerException);
         }
@@ -194,7 +176,7 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
             throw new ArgumentException(string.Format(
                 CultureInfo.CurrentCulture,
                 ResourceHelper.ChangePropertyActionCannotFindPropertyNameExceptionMessage,
-                this.PropertyName,
+                PropertyName,
                 targetTypeName));
         }
         else if (!propertyInfo.CanWrite)
@@ -202,7 +184,7 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
             throw new ArgumentException(string.Format(
                 CultureInfo.CurrentCulture,
                 ResourceHelper.ChangePropertyActionPropertyIsReadOnlyExceptionMessage,
-                this.PropertyName,
+                PropertyName,
                 targetTypeName));
         }
     }

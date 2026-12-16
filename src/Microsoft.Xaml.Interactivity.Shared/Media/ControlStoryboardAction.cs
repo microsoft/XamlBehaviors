@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 #if NET8_0_OR_GREATER
 using WinRT;
@@ -57,14 +57,8 @@ public sealed class ControlStoryboardAction : DependencyObject, IAction
 #endif
     public ControlStoryboardOption ControlStoryboardOption
     {
-        get
-        {
-            return (ControlStoryboardOption)this.GetValue(ControlStoryboardAction.ControlStoryboardOptionProperty);
-        }
-        set
-        {
-            this.SetValue(ControlStoryboardAction.ControlStoryboardOptionProperty, value);
-        }
+        get => (ControlStoryboardOption)GetValue(ControlStoryboardAction.ControlStoryboardOptionProperty);
+        set => SetValue(ControlStoryboardAction.ControlStoryboardOptionProperty, value);
     }
 
 #if WinUI
@@ -81,14 +75,8 @@ public sealed class ControlStoryboardAction : DependencyObject, IAction
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(Storyboard))]
 #endif
-        get
-        {
-            return (Storyboard)this.GetValue(ControlStoryboardAction.StoryboardProperty);
-        }
-        set
-        {
-            this.SetValue(ControlStoryboardAction.StoryboardProperty, value);
-        }
+        get => (Storyboard)GetValue(ControlStoryboardAction.StoryboardProperty);
+        set => SetValue(ControlStoryboardAction.StoryboardProperty, value);
     }
 
     /// <summary>
@@ -99,54 +87,54 @@ public sealed class ControlStoryboardAction : DependencyObject, IAction
     /// <returns>True if the specified operation is invoked successfully; else false.</returns>
     public object Execute(object sender, object parameter)
     {
-        if (this.Storyboard == null)
+        if (Storyboard == null)
         {
             return false;
         }
 
-        switch (this.ControlStoryboardOption)
+        switch (ControlStoryboardOption)
         {
             case ControlStoryboardOption.Play:
-                this.Storyboard.Begin();
+                Storyboard.Begin();
                 break;
 
             case ControlStoryboardOption.Stop:
-                this.Storyboard.Stop();
+                Storyboard.Stop();
                 break;
 
             case ControlStoryboardOption.TogglePlayPause:
                 {
-                    ClockState currentState = this.Storyboard.GetCurrentState();
+                    ClockState currentState = Storyboard.GetCurrentState();
 
                     if (currentState == ClockState.Stopped)
                     {
-                        this._isPaused = false;
-                        this.Storyboard.Begin();
+                        _isPaused = false;
+                        Storyboard.Begin();
                     }
-                    else if (this._isPaused)
+                    else if (_isPaused)
                     {
-                        this._isPaused = false;
-                        this.Storyboard.Resume();
+                        _isPaused = false;
+                        Storyboard.Resume();
                     }
                     else
                     {
-                        this._isPaused = true;
-                        this.Storyboard.Pause();
+                        _isPaused = true;
+                        Storyboard.Pause();
                     }
                 }
 
                 break;
 
             case ControlStoryboardOption.Pause:
-                this.Storyboard.Pause();
+                Storyboard.Pause();
                 break;
 
             case ControlStoryboardOption.Resume:
-                this.Storyboard.Resume();
+                Storyboard.Resume();
                 break;
 
             case ControlStoryboardOption.SkipToFill:
-                this.Storyboard.SkipToFill();
+                Storyboard.SkipToFill();
                 break;
 
             default:
@@ -159,9 +147,6 @@ public sealed class ControlStoryboardAction : DependencyObject, IAction
     private static void OnStoryboardChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         ControlStoryboardAction action = sender as ControlStoryboardAction;
-        if (action != null)
-        {
-            action._isPaused = false;
-        }
+        action?._isPaused = false;
     }
 }

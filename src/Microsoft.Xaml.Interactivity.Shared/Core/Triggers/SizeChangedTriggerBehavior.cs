@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -25,12 +25,12 @@ public sealed class SizeChangedTriggerBehavior : EventTrigger<FrameworkElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(FrameworkElement source)
     {
-        source.SizeChanged += this.OnEvent;
+        source.SizeChanged += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(FrameworkElement source)
     {
-        source.SizeChanged -= this.OnEvent;
+        source.SizeChanged -= OnEvent;
     }
 }

@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.Collections.Concurrent;
@@ -24,7 +24,7 @@ namespace Microsoft.Xaml.Interactivity;
 
 internal static class DataBindingHelper
 {
-    private static readonly ConcurrentDictionary<Type, List<DependencyProperty>> DependenciesPropertyCache = new ConcurrentDictionary<Type, List<DependencyProperty>>();
+    private static readonly ConcurrentDictionary<Type, List<DependencyProperty>> DependenciesPropertyCache = new();
 
     /// <summary>
     /// Ensures that all binding expression on actions are up to date.
@@ -62,7 +62,7 @@ internal static class DataBindingHelper
 #endif
         Type type)
     {
-        List<DependencyProperty> propertyList = new List<DependencyProperty>();
+        List<DependencyProperty> propertyList = [];
 
         while (type != null && type != typeof(DependencyObject))
         {
@@ -70,8 +70,7 @@ internal static class DataBindingHelper
             {
                 if (fieldInfo.IsPublic && fieldInfo.FieldType == typeof(DependencyProperty))
                 {
-                    DependencyProperty property = fieldInfo.GetValue(null) as DependencyProperty;
-                    if (property != null)
+                    if (fieldInfo.GetValue(null) is DependencyProperty property)
                     {
                         propertyList.Add(property);
                     }
@@ -89,8 +88,7 @@ internal static class DataBindingHelper
 #endif
     private static void RefreshBinding(DependencyObject target, DependencyProperty property)
     {
-        BindingExpression binding = target.ReadLocalValue(property) as BindingExpression;
-        if (binding != null && binding.ParentBinding != null)
+        if (target.ReadLocalValue(property) is BindingExpression binding && binding.ParentBinding != null)
         {
             BindingOperations.SetBinding(target, property, binding.ParentBinding);
         }

@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.Globalization;
@@ -12,13 +12,11 @@ using WinRT;
 #if WinUI
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using MediaPlayerElement = Microsoft.UI.Xaml.Controls.MediaPlayerElement;
 using Microsoft.UI.Xaml.Controls.Primitives;
 #else
 using Windows.System;
 using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
 using MediaPlayerElement = Windows.UI.Xaml.Controls.MediaPlayerElement;
 using Windows.UI.Xaml.Controls.Primitives;
 #endif
@@ -67,14 +65,8 @@ public sealed class PlaySoundAction : DependencyObject, IAction
     /// </remarks>
     public string Source
     {
-        get
-        {
-            return (string)this.GetValue(SourceProperty);
-        }
-        set
-        {
-            this.SetValue(SourceProperty, value);
-        }
+        get => (string)GetValue(SourceProperty);
+        set => SetValue(SourceProperty, value);
     }
 
     /// <summary>
@@ -85,14 +77,8 @@ public sealed class PlaySoundAction : DependencyObject, IAction
     /// </remarks>
     public double Volume
     {
-        get
-        {
-            return (double)this.GetValue(VolumeProperty);
-        }
-        set
-        {
-            this.SetValue(VolumeProperty, value);
-        }
+        get => (double)GetValue(VolumeProperty);
+        set => SetValue(VolumeProperty, value);
     }
 
     /// <summary>
@@ -106,16 +92,15 @@ public sealed class PlaySoundAction : DependencyObject, IAction
 #endif
     public object Execute(object sender, object parameter)
     {
-        if (string.IsNullOrEmpty(this.Source))
+        if (string.IsNullOrEmpty(Source))
         {
             return false;
         }
 
-        Uri sourceUri;
-        if (!Uri.TryCreate(this.Source, UriKind.Absolute, out sourceUri))
+        if (!Uri.TryCreate(Source, UriKind.Absolute, out Uri sourceUri))
         {
             // Impose ms-appx:// scheme if user has specified a relative URI
-            string absoluteSource = string.Format(CultureInfo.InvariantCulture, MsAppXSchemeFormatString, this.Source);
+            string absoluteSource = string.Format(CultureInfo.InvariantCulture, MsAppXSchemeFormatString, Source);
             if (!Uri.TryCreate(absoluteSource, UriKind.Absolute, out sourceUri))
             {
                 return false;
@@ -128,7 +113,7 @@ public sealed class PlaySoundAction : DependencyObject, IAction
             _popup.XamlRoot = element.XamlRoot;
         }
 
-        MediaPlayerElement mediaElement = new MediaPlayerElement();
+        MediaPlayerElement mediaElement = new();
         _popup.Child = mediaElement;
 
         // It is legal (although not advisable) to provide a video file. By setting visibility to collapsed, only the sound track should play.
@@ -136,11 +121,11 @@ public sealed class PlaySoundAction : DependencyObject, IAction
 
         mediaElement.Source = MediaSource.CreateFromUri(sourceUri);
         mediaElement.AutoPlay = true;
-        mediaElement.MediaPlayer.Volume = this.Volume;
-        mediaElement.MediaPlayer.MediaEnded += this.MediaElement_MediaEnded;
-        mediaElement.MediaPlayer.MediaFailed += this.MediaPlayer_MediaFailed;
+        mediaElement.MediaPlayer.Volume = Volume;
+        mediaElement.MediaPlayer.MediaEnded += MediaElement_MediaEnded;
+        mediaElement.MediaPlayer.MediaFailed += MediaPlayer_MediaFailed;
 
-        this._popup.IsOpen = true;
+        _popup.IsOpen = true;
         return true;
     }
 
@@ -159,11 +144,11 @@ public sealed class PlaySoundAction : DependencyObject, IAction
     {
         void closePopupImpl()
         {
-            if (this._popup != null)
+            if (_popup != null)
             {
-                this._popup.IsOpen = false;
-                this._popup.Child = null;
-                this._popup = null;
+                _popup.IsOpen = false;
+                _popup.Child = null;
+                _popup = null;
             }
         }
 
@@ -174,7 +159,7 @@ public sealed class PlaySoundAction : DependencyObject, IAction
         else
         {
             // In WinUI3 the Media events are called on a background thread, so ensure we're on the UI thread to modify our popup container.
-            _queue.TryEnqueue(DispatcherQueuePriority.Normal, closePopupImpl);
+            _ = _queue.TryEnqueue(DispatcherQueuePriority.Normal, closePopupImpl);
         }
     }
 }

@@ -1,7 +1,8 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
+using System.Globalization;
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -20,10 +21,7 @@ public abstract class Trigger<T> : Trigger where T : DependencyObject
     /// <summary>
     /// Gets the object to which this behavior is attached.
     /// </summary>
-    public new T AssociatedObject
-    {
-        get { return base.AssociatedObject as T; }
-    }
+    public new T AssociatedObject => base.AssociatedObject as T;
 
     /// <summary>
     /// Called after the behavior is attached to the <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>.
@@ -35,11 +33,15 @@ public abstract class Trigger<T> : Trigger where T : DependencyObject
     {
         base.OnAttached();
 
-        if (this.AssociatedObject == null)
+        if (AssociatedObject == null)
         {
             string actualType = base.AssociatedObject.GetType().FullName;
             string expectedType = typeof(T).FullName;
-            string message = string.Format(ResourceHelper.GetString("InvalidAssociatedObjectExceptionMessage"), actualType, expectedType);
+            string message = string.Format(
+                CultureInfo.CurrentCulture,
+                ResourceHelper.GetString("InvalidAssociatedObjectExceptionMessage"),
+                actualType,
+                expectedType);
             throw new InvalidOperationException(message);
         }
     }

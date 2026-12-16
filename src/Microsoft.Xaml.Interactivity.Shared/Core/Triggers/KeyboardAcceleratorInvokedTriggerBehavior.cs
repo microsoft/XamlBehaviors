@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 #if WinUI
 using Microsoft.UI.Xaml.Input;
@@ -29,12 +29,12 @@ public sealed class KeyboardAcceleratorInvokedTriggerBehavior : EventTrigger<Key
     /// <inheritdoc/>
     protected override void RegisterEvent(KeyboardAccelerator source)
     {
-        source.Invoked += this.OnEvent;
+        source.Invoked += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(KeyboardAccelerator source)
     {
-        source.Invoked -= this.OnEvent;
+        source.Invoked -= OnEvent;
     }
 }

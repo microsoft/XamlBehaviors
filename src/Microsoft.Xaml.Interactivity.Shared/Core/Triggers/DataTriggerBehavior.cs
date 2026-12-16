@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.Diagnostics.CodeAnalysis;
@@ -54,14 +54,8 @@ public sealed class DataTriggerBehavior : Trigger
     /// </summary>
     public object Binding
     {
-        get
-        {
-            return (object)this.GetValue(DataTriggerBehavior.BindingProperty);
-        }
-        set
-        {
-            this.SetValue(DataTriggerBehavior.BindingProperty, value);
-        }
+        get => GetValue(DataTriggerBehavior.BindingProperty);
+        set => SetValue(DataTriggerBehavior.BindingProperty, value);
     }
 
     /// <summary>
@@ -69,14 +63,8 @@ public sealed class DataTriggerBehavior : Trigger
     /// </summary>
     public ComparisonConditionType ComparisonCondition
     {
-        get
-        {
-            return (ComparisonConditionType)this.GetValue(DataTriggerBehavior.ComparisonConditionProperty);
-        }
-        set
-        {
-            this.SetValue(DataTriggerBehavior.ComparisonConditionProperty, value);
-        }
+        get => (ComparisonConditionType)GetValue(DataTriggerBehavior.ComparisonConditionProperty);
+        set => SetValue(DataTriggerBehavior.ComparisonConditionProperty, value);
     }
 
     /// <summary>
@@ -85,14 +73,8 @@ public sealed class DataTriggerBehavior : Trigger
     [SuppressMessage("Microsoft.Naming", "CA1721:PropertyNamesShouldNotMatchGetMethods")]
     public object Value
     {
-        get
-        {
-            return (object)this.GetValue(DataTriggerBehavior.ValueProperty);
-        }
-        set
-        {
-            this.SetValue(DataTriggerBehavior.ValueProperty, value);
-        }
+        get => GetValue(DataTriggerBehavior.ValueProperty);
+        set => SetValue(DataTriggerBehavior.ValueProperty, value);
     }
 
     private static bool Compare(object leftOperand, ComparisonConditionType operatorType, object rightOperand)
@@ -161,9 +143,10 @@ public sealed class DataTriggerBehavior : Trigger
                             operatorType.ToString()));
                     }
                 }
-        }
 
-        return false;
+            default:
+                return false;
+        }
     }
 
     /// <summary>
@@ -191,28 +174,16 @@ public sealed class DataTriggerBehavior : Trigger
         }
 
         int comparison = leftOperand.CompareTo((IComparable)convertedOperand);
-        switch (operatorType)
+        return operatorType switch
         {
-            case ComparisonConditionType.Equal:
-                return comparison == 0;
-
-            case ComparisonConditionType.NotEqual:
-                return comparison != 0;
-
-            case ComparisonConditionType.LessThan:
-                return comparison < 0;
-
-            case ComparisonConditionType.LessThanOrEqual:
-                return comparison <= 0;
-
-            case ComparisonConditionType.GreaterThan:
-                return comparison > 0;
-
-            case ComparisonConditionType.GreaterThanOrEqual:
-                return comparison >= 0;
-        }
-
-        return false;
+            ComparisonConditionType.Equal => comparison == 0,
+            ComparisonConditionType.NotEqual => comparison != 0,
+            ComparisonConditionType.LessThan => comparison < 0,
+            ComparisonConditionType.LessThanOrEqual => comparison <= 0,
+            ComparisonConditionType.GreaterThan => comparison > 0,
+            ComparisonConditionType.GreaterThanOrEqual => comparison >= 0,
+            _ => false,
+        };
     }
 
     private static void OnValueChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
@@ -228,7 +199,7 @@ public sealed class DataTriggerBehavior : Trigger
         // Some value has changed--either the binding value, reference value, or the comparison condition. Re-evaluate the equation.
         if (DataTriggerBehavior.Compare(dataTriggerBehavior.Binding, dataTriggerBehavior.ComparisonCondition, dataTriggerBehavior.Value))
         {
-            Interaction.ExecuteActions(dataTriggerBehavior.AssociatedObject, dataTriggerBehavior.Actions, args);
+            _ = Interaction.ExecuteActions(dataTriggerBehavior.AssociatedObject, dataTriggerBehavior.Actions, args);
         }
     }
 }

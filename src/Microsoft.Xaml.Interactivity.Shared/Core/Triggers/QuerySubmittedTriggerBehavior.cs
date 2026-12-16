@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 #if WinUI
 using Microsoft.UI.Xaml.Controls;
@@ -31,12 +31,12 @@ public sealed class QuerySubmittedTriggerBehavior : EventTrigger<AutoSuggestBox>
     /// <inheritdoc/>
     protected override void RegisterEvent(AutoSuggestBox source)
     {
-        source.QuerySubmitted += this.OnEvent;
+        source.QuerySubmitted += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(AutoSuggestBox source)
     {
-        source.QuerySubmitted -= this.OnEvent;
+        source.QuerySubmitted -= OnEvent;
     }
 }

@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 #if WinUI
 using Microsoft.UI.Xaml.Controls;
@@ -27,12 +27,12 @@ public sealed class SelectionChangedTriggerBehavior : EventTrigger<Selector>
     /// <inheritdoc/>
     protected override void RegisterEvent(Selector source)
     {
-        source.SelectionChanged += this.OnEvent;
+        source.SelectionChanged += OnEvent;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(Selector source)
     {
-        source.SelectionChanged -= this.OnEvent;
+        source.SelectionChanged -= OnEvent;
     }
 }

@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 #if NET8_0_OR_GREATER
 using WinRT;
@@ -41,13 +41,13 @@ public sealed class UnloadedTriggerBehavior : EventTrigger<FrameworkElement>
     /// <inheritdoc/>
     protected override void RegisterEvent(FrameworkElement source)
     {
-        source.Unloaded += this.OnUnloaded;
+        source.Unloaded += OnUnloaded;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(FrameworkElement source)
     {
-        source.Unloaded -= this.OnUnloaded;
+        source.Unloaded -= OnUnloaded;
     }
 
 #if NET8_0_OR_GREATER
@@ -57,7 +57,7 @@ public sealed class UnloadedTriggerBehavior : EventTrigger<FrameworkElement>
     {
         if (!ElementLoadState.IsConfirmedLoaded((FrameworkElement)sender))
         {
-            this.OnEvent(sender, e);
+            OnEvent(sender, e);
         }
     }
 }

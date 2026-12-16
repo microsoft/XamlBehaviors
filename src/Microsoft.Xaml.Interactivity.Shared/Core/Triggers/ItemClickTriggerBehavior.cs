@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -50,31 +50,25 @@ public sealed class ItemClickTriggerBehavior : EventTrigger<ListViewBase>
     /// </summary>
     public bool UseClickedItem
     {
-        get
-        {
-            return (bool)this.GetValue(ItemClickTriggerBehavior.UseClickedItemProperty);
-        }
-        set
-        {
-            this.SetValue(ItemClickTriggerBehavior.UseClickedItemProperty, value);
-        }
+        get => (bool)GetValue(ItemClickTriggerBehavior.UseClickedItemProperty);
+        set => SetValue(ItemClickTriggerBehavior.UseClickedItemProperty, value);
     }
 
     /// <inheritdoc/>
     protected override void RegisterEvent(ListViewBase source)
     {
-        source.ItemClick += this.OnItemClick;
+        source.ItemClick += OnItemClick;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(ListViewBase source)
     {
-        source.ItemClick -= this.OnItemClick;
+        source.ItemClick -= OnItemClick;
     }
 
     /// <summary>Executes the actions with the event arguments, or the clicked item, as the parameter.</summary>
     private void OnItemClick(object sender, ItemClickEventArgs e)
     {
-        this.OnEvent(sender, this.UseClickedItem ? e.ClickedItem : e);
+        OnEvent(sender, UseClickedItem ? e.ClickedItem : e);
     }
 }

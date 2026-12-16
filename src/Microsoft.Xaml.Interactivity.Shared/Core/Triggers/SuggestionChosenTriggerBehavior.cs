@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 #if WinUI
 using Microsoft.UI.Xaml;
@@ -53,31 +53,25 @@ public sealed class SuggestionChosenTriggerBehavior : EventTrigger<AutoSuggestBo
     /// </summary>
     public bool UseSelectedItem
     {
-        get
-        {
-            return (bool)this.GetValue(SuggestionChosenTriggerBehavior.UseSelectedItemProperty);
-        }
-        set
-        {
-            this.SetValue(SuggestionChosenTriggerBehavior.UseSelectedItemProperty, value);
-        }
+        get => (bool)GetValue(SuggestionChosenTriggerBehavior.UseSelectedItemProperty);
+        set => SetValue(SuggestionChosenTriggerBehavior.UseSelectedItemProperty, value);
     }
 
     /// <inheritdoc/>
     protected override void RegisterEvent(AutoSuggestBox source)
     {
-        source.SuggestionChosen += this.OnSuggestionChosen;
+        source.SuggestionChosen += OnSuggestionChosen;
     }
 
     /// <inheritdoc/>
     protected override void UnregisterEvent(AutoSuggestBox source)
     {
-        source.SuggestionChosen -= this.OnSuggestionChosen;
+        source.SuggestionChosen -= OnSuggestionChosen;
     }
 
     /// <summary>Executes the actions with the event arguments, or the selected item, as the parameter.</summary>
     private void OnSuggestionChosen(AutoSuggestBox sender, AutoSuggestBoxSuggestionChosenEventArgs args)
     {
-        this.OnEvent(sender, this.UseSelectedItem ? args.SelectedItem : args);
+        OnEvent(sender, UseSelectedItem ? args.SelectedItem : args);
     }
 }

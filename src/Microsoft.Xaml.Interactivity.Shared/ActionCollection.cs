@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using Windows.Foundation.Collections;
@@ -22,7 +22,7 @@ public sealed partial class ActionCollection : DependencyObjectCollection
     /// </summary>
     public ActionCollection()
     {
-        this.VectorChanged += this.ActionCollection_VectorChanged;
+        VectorChanged += ActionCollection_VectorChanged;
     }
 
     private void ActionCollection_VectorChanged(IObservableVector<DependencyObject> sender, IVectorChangedEventArgs eventArgs)
@@ -36,7 +36,7 @@ public sealed partial class ActionCollection : DependencyObjectCollection
                 ActionCollection.VerifyType(item);
             }
         }
-        else if (collectionChange == CollectionChange.ItemInserted || collectionChange == CollectionChange.ItemChanged)
+        else if (collectionChange is CollectionChange.ItemInserted or CollectionChange.ItemChanged)
         {
             DependencyObject changedItem = this[(int)eventArgs.Index];
             ActionCollection.VerifyType(changedItem);
@@ -45,7 +45,7 @@ public sealed partial class ActionCollection : DependencyObjectCollection
 
     private static void VerifyType(DependencyObject item)
     {
-        if (!(item is IAction))
+        if (item is not IAction)
         {
             throw new InvalidOperationException(ResourceHelper.GetString("NonActionAddedToActionCollectionExceptionMessage"));
         }

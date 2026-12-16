@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System.Windows.Input;
 
@@ -14,7 +14,7 @@ using Windows.UI.Xaml.Data;
 namespace Microsoft.Xaml.Interactivity;
 
 /// <summary>
-/// Executes a specified <see cref="global::System.Windows.Input.ICommand"/> when invoked.
+/// Executes a specified <see cref="ICommand"/> when invoked.
 /// </summary>
 public sealed class InvokeCommandAction : DependencyObject, IAction
 {
@@ -68,31 +68,19 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public ICommand Command
     {
-        get
-        {
-            return (ICommand)this.GetValue(InvokeCommandAction.CommandProperty);
-        }
-        set
-        {
-            this.SetValue(InvokeCommandAction.CommandProperty, value);
-        }
+        get => (ICommand)GetValue(InvokeCommandAction.CommandProperty);
+        set => SetValue(InvokeCommandAction.CommandProperty, value);
     }
 
     /// <summary>
-    /// Gets or sets the parameter that is passed to <see cref="global::System.Windows.Input.ICommand.Execute(object)"/>.
+    /// Gets or sets the parameter that is passed to <see cref="ICommand.Execute(object)"/>.
     /// If this is not set, the parameter from the <seealso cref="Execute(object, object)"/> method will be used.
     /// This is an optional dependency property.
     /// </summary>
     public object CommandParameter
     {
-        get
-        {
-            return this.GetValue(InvokeCommandAction.CommandParameterProperty);
-        }
-        set
-        {
-            this.SetValue(InvokeCommandAction.CommandParameterProperty, value);
-        }
+        get => GetValue(InvokeCommandAction.CommandParameterProperty);
+        set => SetValue(InvokeCommandAction.CommandParameterProperty, value);
     }
 
     /// <summary>
@@ -101,14 +89,8 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public IValueConverter InputConverter
     {
-        get
-        {
-            return (IValueConverter)this.GetValue(InvokeCommandAction.InputConverterProperty);
-        }
-        set
-        {
-            this.SetValue(InvokeCommandAction.InputConverterProperty, value);
-        }
+        get => (IValueConverter)GetValue(InvokeCommandAction.InputConverterProperty);
+        set => SetValue(InvokeCommandAction.InputConverterProperty, value);
     }
 
     /// <summary>
@@ -118,14 +100,8 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public object InputConverterParameter
     {
-        get
-        {
-            return this.GetValue(InvokeCommandAction.InputConverterParameterProperty);
-        }
-        set
-        {
-            this.SetValue(InvokeCommandAction.InputConverterParameterProperty, value);
-        }
+        get => GetValue(InvokeCommandAction.InputConverterParameterProperty);
+        set => SetValue(InvokeCommandAction.InputConverterParameterProperty, value);
     }
 
     /// <summary>
@@ -135,53 +111,47 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// </summary>
     public string InputConverterLanguage
     {
-        get
-        {
-            return (string)this.GetValue(InvokeCommandAction.InputConverterLanguageProperty);
-        }
-        set
-        {
-            this.SetValue(InvokeCommandAction.InputConverterLanguageProperty, value);
-        }
+        get => (string)GetValue(InvokeCommandAction.InputConverterLanguageProperty);
+        set => SetValue(InvokeCommandAction.InputConverterLanguageProperty, value);
     }
 
     /// <summary>
     /// Executes the action.
     /// </summary>
-    /// <param name="sender">The <see cref="global::System.Object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object.</param>
+    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object.</param>
     /// <param name="parameter">The value of this parameter is determined by the caller.</param>
     /// <returns>True if the command is successfully executed; else false.</returns>
     public object Execute(object sender, object parameter)
     {
-        if (this.Command == null)
+        if (Command == null)
         {
             return false;
         }
 
         object resolvedParameter;
-        if (this.ReadLocalValue(InvokeCommandAction.CommandParameterProperty) != DependencyProperty.UnsetValue)
+        if (ReadLocalValue(InvokeCommandAction.CommandParameterProperty) != DependencyProperty.UnsetValue)
         {
-            resolvedParameter = this.CommandParameter;
+            resolvedParameter = CommandParameter;
         }
-        else if (this.InputConverter != null)
+        else if (InputConverter != null)
         {
-            resolvedParameter = this.InputConverter.Convert(
+            resolvedParameter = InputConverter.Convert(
                 parameter,
                 typeof(object),
-                this.InputConverterParameter,
-                this.InputConverterLanguage);
+                InputConverterParameter,
+                InputConverterLanguage);
         }
         else
         {
             resolvedParameter = parameter;
         }
 
-        if (!this.Command.CanExecute(resolvedParameter))
+        if (!Command.CanExecute(resolvedParameter))
         {
             return false;
         }
 
-        this.Command.Execute(resolvedParameter);
+        Command.Execute(resolvedParameter);
         return true;
     }
 }

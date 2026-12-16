@@ -1,6 +1,7 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
+using System;
 using Microsoft.Xaml.Interactivity.Utility;
 #if NET8_0_OR_GREATER
 using WinRT;
@@ -60,7 +61,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     /// </param>
     internal NavigateToPageAction(IVisualTreeHelper visualTreeHelper)
     {
-        this._visualTreeHelper = visualTreeHelper;
+        _visualTreeHelper = visualTreeHelper;
     }
 
     /// <summary>
@@ -68,29 +69,17 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     /// </summary>
     public string TargetPage
     {
-        get
-        {
-            return (string)this.GetValue(NavigateToPageAction.TargetPageProperty);
-        }
-        set
-        {
-            this.SetValue(NavigateToPageAction.TargetPageProperty, value);
-        }
+        get => (string)GetValue(NavigateToPageAction.TargetPageProperty);
+        set => SetValue(NavigateToPageAction.TargetPageProperty, value);
     }
 
     /// <summary>
-    /// Gets or sets the parameter which will be passed to the <see cref="Frame.Navigate(global::System.Type,object)"/> method.
+    /// Gets or sets the parameter which will be passed to the <see cref="Frame.Navigate(Type,object)"/> method.
     /// </summary>
     public object Parameter
     {
-        get
-        {
-            return (object)this.GetValue(NavigateToPageAction.ParameterProperty);
-        }
-        set
-        {
-            this.SetValue(NavigateToPageAction.ParameterProperty, value);
-        }
+        get => GetValue(NavigateToPageAction.ParameterProperty);
+        set => SetValue(NavigateToPageAction.ParameterProperty, value);
     }
 
     /// <summary>
@@ -106,13 +95,12 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
 #endif
     public object Execute(object sender, object parameter)
     {
-        if (string.IsNullOrEmpty(this.TargetPage))
+        if (string.IsNullOrEmpty(TargetPage))
         {
             return false;
         }
 
-        IXamlMetadataProvider metadataProvider = Application.Current as IXamlMetadataProvider;
-        if (metadataProvider == null)
+        if (Application.Current is not IXamlMetadataProvider metadataProvider)
         {
             // This will happen if there are no XAML files in the project other than App.xaml.
             // The markup compiler doesn't bother implementing IXamlMetadataProvider on the app
@@ -120,7 +108,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
             return false;
         }
 
-        IXamlType xamlType = metadataProvider.GetXamlType(this.TargetPage);
+        IXamlType xamlType = metadataProvider.GetXamlType(TargetPage);
         if (xamlType == null)
         {
             return false;
@@ -145,7 +133,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
             navigateElement = senderObject as INavigate;
             if (navigateElement == null)
             {
-                senderObject = this._visualTreeHelper.GetParent(senderObject);
+                senderObject = _visualTreeHelper.GetParent(senderObject);
             }
         }
 
@@ -154,11 +142,9 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
             return false;
         }
 
-        Frame frame = navigateElement as Frame;
-
-        if (frame != null)
+        if (navigateElement is Frame frame)
         {
-            return frame.Navigate(xamlType.UnderlyingType, this.Parameter ?? parameter);
+            return frame.Navigate(xamlType.UnderlyingType, Parameter ?? parameter);
         }
         else
         {

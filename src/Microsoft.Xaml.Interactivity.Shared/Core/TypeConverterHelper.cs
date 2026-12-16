@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.Globalization;
@@ -46,7 +46,7 @@ internal static class TypeConverterHelper
         // Value types in the "System" namespace must be special cased due to a bug in the xaml compiler
         if (string.Equals(scope, "System", StringComparison.Ordinal))
         {
-            if (string.Equals(destinationTypeFullName, (typeof(string).FullName), StringComparison.Ordinal))
+            if (string.Equals(destinationTypeFullName, typeof(string).FullName, StringComparison.Ordinal))
             {
                 return value;
             }
@@ -67,8 +67,7 @@ internal static class TypeConverterHelper
         string type = TypeConverterHelper.GetType(destinationTypeFullName);
         string contentControlXaml = string.Format(CultureInfo.InvariantCulture, TypeConverterHelper.ContentControlFormatString, scope, type, value);
 
-        ContentControl contentControl = XamlReader.Load(contentControlXaml) as ContentControl;
-        if (contentControl != null)
+        if (XamlReader.Load(contentControlXaml) is ContentControl contentControl)
         {
             return contentControl.Content;
         }
