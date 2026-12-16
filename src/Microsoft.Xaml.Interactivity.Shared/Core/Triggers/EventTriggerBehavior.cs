@@ -2,9 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
-#if NET8_0_OR_GREATER
 using System.Diagnostics.CodeAnalysis;
-#endif
 using System.Reflection;
 #if NET8_0_OR_GREATER
 using WinRT;
@@ -261,14 +259,14 @@ public sealed class EventTriggerBehavior : Trigger
     }
 
 #if !NET8_0_OR_GREATER
-    private static bool IsWindowsRuntimeEvent(EventInfo eventInfo)
+    private static bool IsWindowsRuntimeEvent([NotNullWhen(true)] EventInfo? eventInfo)
     {
         return eventInfo != null &&
             EventTriggerBehavior.IsWindowsRuntimeType(eventInfo.EventHandlerType) &&
             EventTriggerBehavior.IsWindowsRuntimeType(eventInfo.DeclaringType);
     }
 
-    private static bool IsWindowsRuntimeType(Type? type)
+    private static bool IsWindowsRuntimeType([NotNullWhen(true)] Type? type)
     {
         if (type != null)
         {

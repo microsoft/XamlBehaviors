@@ -126,7 +126,7 @@ public static class VisualStateUtilities
         return null;
     }
 
-    private static bool HasVisualStateGroupsDefined(FrameworkElement element)
+    private static bool HasVisualStateGroupsDefined([NotNullWhen(true)] FrameworkElement? element)
     {
         return element != null && VisualStateManager.GetVisualStateGroups(element).Count != 0;
     }
