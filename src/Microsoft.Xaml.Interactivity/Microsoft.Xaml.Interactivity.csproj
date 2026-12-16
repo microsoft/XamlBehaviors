@@ -118,7 +118,6 @@
     <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform">
       <Version>6.2.14</Version>
     </PackageReference>
-    <!-- Source generator that provides the nullable attributes that the uap10.0 BCL lacks, only the ones declared above -->
     <PackageReference Include="PolySharp">
       <Version>1.17.1</Version>
       <PrivateAssets>all</PrivateAssets>
