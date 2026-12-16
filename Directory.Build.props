@@ -23,7 +23,7 @@
       (the 'dotnet' CLI, 'msbuild' and Visual Studio all pass it), which is the case for every build that matters: a bare project
       build has no 'Configuration' yet at this point, and it is Debug by default anyway. Note that this covers the warnings of the compiler,
       of the analyzers, and of the tasks that honor it (NuGet, ILLink and the Native AOT compiler); the warnings that MSBuild logs by itself
-      (such as the Multilingual App Toolkit one of the legacy project, or APPX4001) are not affected.
+      (such as APPX4001) are not affected.
       To check a Debug build too: 'dotnet build -p:TreatWarningsAsErrors=true -p:CodeAnalysisTreatWarningsAsErrors=true'.
     -->
     <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
