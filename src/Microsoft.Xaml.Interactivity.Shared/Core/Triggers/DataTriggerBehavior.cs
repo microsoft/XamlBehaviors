@@ -2,7 +2,9 @@
 // Licensed under the MIT License.
 
 using System;
+#if NET8_0_OR_GREATER
 using System.Diagnostics.CodeAnalysis;
+#endif
 using System.Globalization;
 
 #if WinUI
@@ -70,7 +72,6 @@ public sealed class DataTriggerBehavior : Trigger
     /// <summary>
     /// Gets or sets the value to be compared with the value of <see cref="DataTriggerBehavior.Binding"/>. This is a dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Naming", "CA1721:PropertyNamesShouldNotMatchGetMethods")]
     public object? Value
     {
         get => GetValue(DataTriggerBehavior.ValueProperty);

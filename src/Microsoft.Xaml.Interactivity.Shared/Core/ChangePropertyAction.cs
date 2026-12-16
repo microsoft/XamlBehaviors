@@ -70,7 +70,6 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     /// <summary>
     /// Gets or sets the value to set. This is a dependency property.
     /// </summary>
-    [SuppressMessage("Microsoft.Naming", "CA1721:PropertyNamesShouldNotMatchGetMethods")]
     public object? Value
     {
         get => GetValue(ChangePropertyAction.ValueProperty);
