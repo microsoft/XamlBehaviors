@@ -52,7 +52,7 @@ public sealed class DataTriggerBehavior : Trigger
     /// <summary>
     /// Gets or sets the bound object that the <see cref="DataTriggerBehavior"/> will listen to. This is a dependency property.
     /// </summary>
-    public object Binding
+    public object? Binding
     {
         get => GetValue(DataTriggerBehavior.BindingProperty);
         set => SetValue(DataTriggerBehavior.BindingProperty, value);
@@ -71,13 +71,13 @@ public sealed class DataTriggerBehavior : Trigger
     /// Gets or sets the value to be compared with the value of <see cref="DataTriggerBehavior.Binding"/>. This is a dependency property.
     /// </summary>
     [SuppressMessage("Microsoft.Naming", "CA1721:PropertyNamesShouldNotMatchGetMethods")]
-    public object Value
+    public object? Value
     {
         get => GetValue(DataTriggerBehavior.ValueProperty);
         set => SetValue(DataTriggerBehavior.ValueProperty, value);
     }
 
-    private static bool Compare(object leftOperand, ComparisonConditionType operatorType, object rightOperand)
+    private static bool Compare(object? leftOperand, ComparisonConditionType operatorType, object? rightOperand)
     {
         if (leftOperand != null && rightOperand != null)
         {
@@ -88,17 +88,17 @@ public sealed class DataTriggerBehavior : Trigger
                 // XamlReader may not resolve enums declared in the app, so parse the value here. It is already an enum when it comes from x:Bind
                 if (rightOperand.GetType() != leftType)
                 {
-                    rightOperand = Enum.Parse(leftType, rightOperand.ToString(), true);
+                    rightOperand = Enum.Parse(leftType, rightOperand.ToString() ?? string.Empty, true);
                 }
             }
             else
             {
-                rightOperand = TypeConverterHelper.Convert(rightOperand.ToString(), leftType.FullName);
+                rightOperand = TypeConverterHelper.Convert(rightOperand.ToString() ?? string.Empty, leftType.FullName);
             }
         }
 
-        IComparable leftComparableOperand = leftOperand as IComparable;
-        IComparable rightComparableOperand = rightOperand as IComparable;
+        IComparable? leftComparableOperand = leftOperand as IComparable;
+        IComparable? rightComparableOperand = rightOperand as IComparable;
         if ((leftComparableOperand != null) && (rightComparableOperand != null))
         {
             return DataTriggerBehavior.EvaluateComparable(leftComparableOperand, operatorType, rightComparableOperand);
@@ -154,7 +154,7 @@ public sealed class DataTriggerBehavior : Trigger
     /// </summary>
     private static bool EvaluateComparable(IComparable leftOperand, ComparisonConditionType operatorType, IComparable rightOperand)
     {
-        object convertedOperand = null;
+        object? convertedOperand = null;
         try
         {
             convertedOperand = Convert.ChangeType(rightOperand, leftOperand.GetType(), CultureInfo.CurrentCulture);

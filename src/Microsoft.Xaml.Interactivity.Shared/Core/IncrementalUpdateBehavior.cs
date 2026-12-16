@@ -45,7 +45,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
         typeof(IncrementalUpdateBehavior),
         new PropertyMetadata(null, new PropertyChangedCallback(IncrementalUpdateBehavior.OnIncrementalUpdaterChanged)));
 
-    private IncrementalUpdater _updater;
+    private IncrementalUpdater? _updater;
 
     /// <summary>
     /// Gets or sets the relative priority of this incremental update. Lower Phase values are addressed first.
@@ -59,8 +59,8 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
     private static void OnPhaseChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
         IncrementalUpdateBehavior behavior = (IncrementalUpdateBehavior)sender;
-        IncrementalUpdater incrementalUpdater = behavior.FindUpdater();
-        FrameworkElement frameworkElement = behavior.AssociatedObject;
+        IncrementalUpdater? incrementalUpdater = behavior.FindUpdater();
+        FrameworkElement? frameworkElement = behavior.AssociatedObject;
 
         if (incrementalUpdater != null && frameworkElement != null)
         {
@@ -69,9 +69,9 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
         }
     }
 
-    private static IncrementalUpdater GetIncrementalUpdater(DependencyObject dependencyObject)
+    private static IncrementalUpdater? GetIncrementalUpdater(DependencyObject dependencyObject)
     {
-        return (IncrementalUpdater)dependencyObject.GetValue(IncrementalUpdateBehavior.IncrementalUpdaterProperty);
+        return (IncrementalUpdater?)dependencyObject.GetValue(IncrementalUpdateBehavior.IncrementalUpdaterProperty);
     }
 
     private static void SetIncrementalUpdater(DependencyObject dependencyObject, IncrementalUpdater value)
@@ -95,14 +95,21 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 
     private void OnAssociatedObjectLoaded(object sender, RoutedEventArgs e)
     {
-        IncrementalUpdater incrementalUpdater = FindUpdater();
+        IncrementalUpdater? incrementalUpdater = FindUpdater();
 
-        incrementalUpdater?.CachePhaseElement(AssociatedObject, Phase);
+        // The event can still be raised after the behavior was detached, as it is raised from a snapshot of its handlers
+        if (AssociatedObject is { } element)
+        {
+            incrementalUpdater?.CachePhaseElement(element, Phase);
+        }
     }
 
     private void OnAssociatedObjectUnloaded(object sender, RoutedEventArgs e)
     {
-        _updater?.UncachePhaseElement(AssociatedObject, Phase);
+        if (AssociatedObject is { } element)
+        {
+            _updater?.UncachePhaseElement(element, Phase);
+        }
 
         _updater = null;
     }
@@ -110,21 +117,21 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(ListViewBase))]
 #endif
-    private IncrementalUpdater FindUpdater()
+    private IncrementalUpdater? FindUpdater()
     {
         if (_updater != null)
         {
             return _updater;
         }
 
-        DependencyObject ancestor = AssociatedObject;
+        DependencyObject? ancestor = AssociatedObject;
         while (ancestor != null)
         {
-            DependencyObject parent = VisualTreeHelper.GetParent(ancestor);
+            DependencyObject? parent = VisualTreeHelper.GetParent(ancestor);
 
             if (parent is ListViewBase listView)
             {
-                IncrementalUpdater currentUpdater = IncrementalUpdateBehavior.GetIncrementalUpdater(listView);
+                IncrementalUpdater? currentUpdater = IncrementalUpdateBehavior.GetIncrementalUpdater(listView);
                 if (currentUpdater == null)
                 {
                     currentUpdater = new IncrementalUpdater();
@@ -157,20 +164,21 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
     {
         base.OnDetaching();
 
-        AssociatedObject.Loaded -= OnAssociatedObjectLoaded;
-        AssociatedObject.Unloaded -= OnAssociatedObjectUnloaded;
+        // The typed AssociatedObject is null if the behavior was attached to an object of another type, in which case nothing was subscribed
+        AssociatedObject?.Loaded -= OnAssociatedObjectLoaded;
+        AssociatedObject?.Unloaded -= OnAssociatedObjectUnloaded;
         // no need to perform the work that Unloaded would have done - that's just housekeeping on the cache, which is now going away
     }
 
     private class IncrementalUpdater
     {
-        private ListViewBase _associatedListViewBase;
+        private ListViewBase? _associatedListViewBase;
         private readonly Dictionary<UIElement, ElementCacheRecord> _elementCache = [];
 
         private class PhasedElementRecord
         {
-            private object _localOpacity;
-            private object _localDataContext;
+            private object? _localOpacity;
+            private object? _localDataContext;
             private bool _isFrozen;
 
             public PhasedElementRecord(FrameworkElement frameworkElement)
@@ -237,7 +245,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
         {
             UIElement contentTemplateRoot = e.ItemContainer.ContentTemplateRoot;
 
-            if (_elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
+            if (_elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord? elementCacheRecord))
             {
                 if (!e.InRecycleQueue)
                 {
@@ -277,7 +285,7 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
         {
             UIElement contentTemplateRoot = e.ItemContainer.ContentTemplateRoot;
 
-            if (_elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
+            if (_elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord? elementCacheRecord))
             {
                 int phaseIndex = elementCacheRecord.Phases.BinarySearch((int)e.Phase);
 
@@ -307,12 +315,12 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(SelectorItem))]
 #endif
-        private static UIElement FindContentTemplateRoot(FrameworkElement phaseElement)
+        private static UIElement? FindContentTemplateRoot(FrameworkElement phaseElement)
         {
-            DependencyObject ancestor = phaseElement;
+            DependencyObject? ancestor = phaseElement;
             while (ancestor != null)
             {
-                DependencyObject parent = VisualTreeHelper.GetParent(ancestor);
+                DependencyObject? parent = VisualTreeHelper.GetParent(ancestor);
 
                 if (parent is SelectorItem item)
                 {
@@ -336,11 +344,11 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
                 return;
             }
 
-            UIElement contentTemplateRoot = IncrementalUpdater.FindContentTemplateRoot(phaseElement);
+            UIElement? contentTemplateRoot = IncrementalUpdater.FindContentTemplateRoot(phaseElement);
             if (contentTemplateRoot != null)
             {
                 // get the cache for this element
-                if (!_elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
+                if (!_elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord? elementCacheRecord))
                 {
                     elementCacheRecord = new ElementCacheRecord();
                     _elementCache.Add(contentTemplateRoot, elementCacheRecord);
@@ -380,11 +388,11 @@ public sealed class IncrementalUpdateBehavior : Behavior<FrameworkElement>
                 return;
             }
 
-            UIElement contentTemplateRoot = IncrementalUpdater.FindContentTemplateRoot(phaseElement);
+            UIElement? contentTemplateRoot = IncrementalUpdater.FindContentTemplateRoot(phaseElement);
             if (contentTemplateRoot != null)
             {
                 // get the cache for this element
-                if (_elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord elementCacheRecord))
+                if (_elementCache.TryGetValue(contentTemplateRoot, out ElementCacheRecord? elementCacheRecord))
                 {
                     // get the cache for this phase
                     int phaseIndex = elementCacheRecord.Phases.BinarySearch(phase);
