@@ -67,16 +67,16 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     /// <summary>
     /// Gets or sets the fully qualified name of the <see cref="Page"/> to navigate to. This is a dependency property.
     /// </summary>
-    public string TargetPage
+    public string? TargetPage
     {
-        get => (string)GetValue(NavigateToPageAction.TargetPageProperty);
+        get => (string?)GetValue(NavigateToPageAction.TargetPageProperty);
         set => SetValue(NavigateToPageAction.TargetPageProperty, value);
     }
 
     /// <summary>
     /// Gets or sets the parameter which will be passed to the <see cref="Frame.Navigate(Type,object)"/> method.
     /// </summary>
-    public object Parameter
+    public object? Parameter
     {
         get => GetValue(NavigateToPageAction.ParameterProperty);
         set => SetValue(NavigateToPageAction.ParameterProperty, value);
@@ -85,15 +85,15 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     /// <summary>
     /// Executes the action.
     /// </summary>
-    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object.</param>
-    /// <param name="parameter">The value of this parameter is determined by the caller.</param>
+    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object. It can be <see langword="null"/>.</param>
+    /// <param name="parameter">The value of this parameter is determined by the caller. It can be <see langword="null"/>.</param>
     /// <returns>True if the navigation to the specified page is successful; else false.</returns>
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(UIElement))]
     [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
     [DynamicWindowsRuntimeCast(typeof(Frame))]
 #endif
-    public object Execute(object sender, object parameter)
+    public object Execute(object? sender, object? parameter)
     {
         if (string.IsNullOrEmpty(TargetPage))
         {
@@ -114,7 +114,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
             return false;
         }
 
-        INavigate navigateElement;
+        INavigate? navigateElement;
         if (sender is UIElement element && element.XamlRoot != null)
         {
             navigateElement = element.XamlRoot.Content as INavigate;
@@ -124,7 +124,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
             navigateElement = Window.Current?.Content as INavigate;
         }
 
-        DependencyObject senderObject = sender as DependencyObject;
+        DependencyObject? senderObject = sender as DependencyObject;
 
         // If the sender wasn't an INavigate, then keep looking up the tree from the
         // root we were given for another INavigate.

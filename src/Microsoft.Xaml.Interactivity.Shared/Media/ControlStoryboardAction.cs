@@ -70,22 +70,22 @@ public sealed class ControlStoryboardAction : DependencyObject, IAction
     /// Gets or sets the targeted <see cref="Windows.UI.Xaml.Media.Animation.Storyboard"/>. This is a dependency property.
     /// </summary>
 #endif
-    public Storyboard Storyboard
+    public Storyboard? Storyboard
     {
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(Storyboard))]
 #endif
-        get => (Storyboard)GetValue(ControlStoryboardAction.StoryboardProperty);
+        get => (Storyboard?)GetValue(ControlStoryboardAction.StoryboardProperty);
         set => SetValue(ControlStoryboardAction.StoryboardProperty, value);
     }
 
     /// <summary>
     /// Executes the action.
     /// </summary>
-    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object.</param>
-    /// <param name="parameter">The value of this parameter is determined by the caller.</param>
+    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object. It can be <see langword="null"/>.</param>
+    /// <param name="parameter">The value of this parameter is determined by the caller. It can be <see langword="null"/>.</param>
     /// <returns>True if the specified operation is invoked successfully; else false.</returns>
-    public object Execute(object sender, object parameter)
+    public object Execute(object? sender, object? parameter)
     {
         if (Storyboard == null)
         {
@@ -146,7 +146,7 @@ public sealed class ControlStoryboardAction : DependencyObject, IAction
 
     private static void OnStoryboardChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
-        ControlStoryboardAction action = sender as ControlStoryboardAction;
+        ControlStoryboardAction? action = sender as ControlStoryboardAction;
         action?._isPaused = false;
     }
 }

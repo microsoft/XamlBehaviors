@@ -66,37 +66,41 @@ public sealed class GoToStateAction : DependencyObject, IAction
     /// <summary>
     /// Gets or sets the name of the <see cref="VisualState"/>. This is a dependency property.
     /// </summary>
-    public string StateName
+    /// <remarks>
+    /// <see cref="Execute"/> returns <see langword="false"/> if this is <see langword="null"/> or empty.
+    /// </remarks>
+    public string? StateName
     {
-        get => (string)GetValue(GoToStateAction.StateNameProperty);
+        get => (string?)GetValue(GoToStateAction.StateNameProperty);
         set => SetValue(GoToStateAction.StateNameProperty, value);
     }
 
     /// <summary>
     /// Gets or sets the target object. This is a dependency property.
     /// </summary>
-    public FrameworkElement TargetObject
+    public FrameworkElement? TargetObject
     {
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 #endif
-        get => (FrameworkElement)GetValue(GoToStateAction.TargetObjectProperty);
+        get => (FrameworkElement?)GetValue(GoToStateAction.TargetObjectProperty);
         set => SetValue(GoToStateAction.TargetObjectProperty, value);
     }
 
     /// <summary>
     /// Executes the action.
     /// </summary>
-    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object.</param>
-    /// <param name="parameter">The value of this parameter is determined by the caller.</param>
+    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object. It can be <see langword="null"/>.</param>
+    /// <param name="parameter">The value of this parameter is determined by the caller. It can be <see langword="null"/>.</param>
     /// <returns>True if the transition to the specified state succeeds; else false.</returns>
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(Control))]
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 #endif
-    public object Execute(object sender, object parameter)
+    public object Execute(object? sender, object? parameter)
     {
-        if (string.IsNullOrEmpty(StateName))
+        // A pattern is used and not string.IsNullOrEmpty, as the legacy BCL has no annotations that make it narrow the state name
+        if (StateName is not { Length: > 0 } stateName)
         {
             return false;
         }
@@ -108,7 +112,7 @@ public sealed class GoToStateAction : DependencyObject, IAction
                 return false;
             }
 
-            return VisualStateUtilities.GoToState(control, StateName, UseTransitions);
+            return VisualStateUtilities.GoToState(control, stateName, UseTransitions);
         }
 
         if (sender is not FrameworkElement element || !ElementLoadState.IsInLiveTree(element))
@@ -122,6 +126,6 @@ public sealed class GoToStateAction : DependencyObject, IAction
                 ResourceHelper.GoToStateActionTargetHasNoStateGroups,
                 element.Name));
 
-        return VisualStateUtilities.GoToState(resolvedControl, StateName, UseTransitions);
+        return VisualStateUtilities.GoToState(resolvedControl, stateName, UseTransitions);
     }
 }

@@ -78,7 +78,7 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
     /// <remarks>
     /// <see cref="Execute"/> returns <see langword="false"/> if this is not set, or if a binding supplies something that is not a <see cref="DependencyProperty"/>.
     /// </remarks>
-    public DependencyProperty DependencyProperty
+    public DependencyProperty? DependencyProperty
     {
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(DependencyProperty))]
@@ -90,7 +90,7 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
     /// <summary>
     /// Gets or sets the value to set. It is not converted. This is a dependency property.
     /// </summary>
-    public object Value
+    public object? Value
     {
         get => GetValue(ChangeDependencyPropertyAction.ValueProperty);
         set => SetValue(ChangeDependencyPropertyAction.ValueProperty, value);
@@ -102,12 +102,12 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
     /// <remarks>
     /// If <seealso cref="TargetObject"/> is not set, the sender of <seealso cref="Execute"/> will be used.
     /// </remarks>
-    public DependencyObject TargetObject
+    public DependencyObject? TargetObject
     {
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
 #endif
-        get => (DependencyObject)GetValue(ChangeDependencyPropertyAction.TargetObjectProperty);
+        get => (DependencyObject?)GetValue(ChangeDependencyPropertyAction.TargetObjectProperty);
         set => SetValue(ChangeDependencyPropertyAction.TargetObjectProperty, value);
     }
 
@@ -118,9 +118,9 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
 #endif
-    public object Execute(object sender, object parameter)
+    public object Execute(object? sender, object? parameter)
     {
-        DependencyObject targetObject;
+        DependencyObject? targetObject;
 
         // An explicitly set TargetObject wins, even when null (so a failed binding doesn't fall back to the sender)
         if (ReadLocalValue(ChangeDependencyPropertyAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
@@ -132,14 +132,14 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
             targetObject = sender as DependencyObject;
         }
 
-        DependencyProperty property = DependencyProperty;
+        DependencyProperty? property = DependencyProperty;
         if (targetObject == null || property == null)
         {
             return false;
         }
 
         // Reject values the framework would silently ignore or crash on
-        object value = Value;
+        object? value = Value;
         ChangeDependencyPropertyAction.ValidateValue(targetObject, property, value);
 
         targetObject.SetValue(property, value);
@@ -157,10 +157,10 @@ public sealed class ChangeDependencyPropertyAction : DependencyObject, IAction
     /// value is not validated, as it can be valid for a nullable property that has a default value of a non-null type (like
     /// <c>CheckBox.IsChecked</c>).
     /// </remarks>
-    private static void ValidateValue(DependencyObject targetObject, DependencyProperty property, object value)
+    private static void ValidateValue(DependencyObject targetObject, DependencyProperty property, object? value)
     {
         // The property type isn't exposed, so the type of its default value is used instead
-        object defaultValue = property.GetMetadata(targetObject.GetType())?.DefaultValue;
+        object? defaultValue = property.GetMetadata(targetObject.GetType())?.DefaultValue;
         if (defaultValue == null)
         {
             return;
