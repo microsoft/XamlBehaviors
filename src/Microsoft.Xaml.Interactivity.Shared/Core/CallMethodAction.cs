@@ -44,16 +44,19 @@ public sealed class CallMethodAction : DependencyObject, IAction
         typeof(CallMethodAction),
         new PropertyMetadata(null, new PropertyChangedCallback(CallMethodAction.OnTargetObjectChanged)));
 
-    private Type _targetObjectType;
+    private Type? _targetObjectType;
     private readonly List<MethodDescriptor> _methodDescriptors = [];
-    private MethodDescriptor _cachedMethodDescriptor;
+    private MethodDescriptor? _cachedMethodDescriptor;
 
     /// <summary>
     /// Gets or sets the name of the method to invoke. This is a dependency property.
     /// </summary>
-    public string MethodName
+    /// <remarks>
+    /// <see cref="Execute"/> returns <see langword="false"/> if this is <see langword="null"/> or empty.
+    /// </remarks>
+    public string? MethodName
     {
-        get => (string)GetValue(CallMethodAction.MethodNameProperty);
+        get => (string?)GetValue(CallMethodAction.MethodNameProperty);
 
         set => SetValue(CallMethodAction.MethodNameProperty, value);
     }
@@ -61,7 +64,10 @@ public sealed class CallMethodAction : DependencyObject, IAction
     /// <summary>
     /// Gets or sets the object that exposes the method of interest. This is a dependency property.
     /// </summary>
-    public object TargetObject
+    /// <remarks>
+    /// If this is not set, the sender of <see cref="Execute"/> is used instead.
+    /// </remarks>
+    public object? TargetObject
     {
         get => GetValue(CallMethodAction.TargetObjectProperty);
 
@@ -71,12 +77,12 @@ public sealed class CallMethodAction : DependencyObject, IAction
     /// <summary>
     /// Executes the action.
     /// </summary>
-    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object.</param>
-    /// <param name="parameter">The value of this parameter is determined by the caller.</param>
+    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object. It can be <see langword="null"/>.</param>
+    /// <param name="parameter">The value of this parameter is determined by the caller. It can be <see langword="null"/>.</param>
     /// <returns>True if the method is called; else false.</returns>
-    public object Execute(object sender, object parameter)
+    public object Execute(object? sender, object? parameter)
     {
-        object target;
+        object? target;
         if (ReadLocalValue(CallMethodAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
         {
             target = TargetObject;
@@ -93,7 +99,7 @@ public sealed class CallMethodAction : DependencyObject, IAction
 
         UpdateTargetType(target.GetType());
 
-        MethodDescriptor methodDescriptor = FindBestMethod(parameter);
+        MethodDescriptor? methodDescriptor = FindBestMethod(parameter);
         if (methodDescriptor == null)
         {
             if (TargetObject != null)
@@ -123,16 +129,16 @@ public sealed class CallMethodAction : DependencyObject, IAction
         return false;
     }
 
-    private MethodDescriptor FindBestMethod(object parameter)
+    private MethodDescriptor? FindBestMethod(object? parameter)
     {
-        TypeInfo parameterTypeInfo = parameter?.GetType().GetTypeInfo();
+        TypeInfo? parameterTypeInfo = parameter?.GetType().GetTypeInfo();
 
         if (parameterTypeInfo == null)
         {
             return _cachedMethodDescriptor;
         }
 
-        MethodDescriptor mostDerivedMethod = null;
+        MethodDescriptor? mostDerivedMethod = null;
 
         // Loop over the methods looking for the one whose type is closest to the type of the given parameter.
         foreach (MethodDescriptor currentMethod in _methodDescriptors)
@@ -151,7 +157,7 @@ public sealed class CallMethodAction : DependencyObject, IAction
         return mostDerivedMethod ?? _cachedMethodDescriptor;
     }
 
-    private void UpdateTargetType(Type newTargetType)
+    private void UpdateTargetType(Type? newTargetType)
     {
         if (newTargetType == _targetObjectType)
         {
@@ -228,7 +234,7 @@ public sealed class CallMethodAction : DependencyObject, IAction
     {
         CallMethodAction callMethodAction = (CallMethodAction)sender;
 
-        Type newType = args.NewValue?.GetType();
+        Type? newType = args.NewValue?.GetType();
         callMethodAction.UpdateTargetType(newType);
     }
 
@@ -253,19 +259,7 @@ public sealed class CallMethodAction : DependencyObject, IAction
             private set;
         }
 
-        public int ParameterCount => Parameters.Length;
-
-        public TypeInfo SecondParameterTypeInfo
-        {
-            get
-            {
-                if (ParameterCount < 2)
-                {
-                    return null;
-                }
-
-                return Parameters[1].ParameterType.GetTypeInfo();
-            }
-        }
+        // Only the descriptors of the methods with two parameters are asked for this
+        public TypeInfo SecondParameterTypeInfo => Parameters[1].ParameterType.GetTypeInfo();
     }
 }

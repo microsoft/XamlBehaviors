@@ -35,13 +35,14 @@ public static class Interaction
     /// </summary>
     /// <param name="obj">The <see cref="DependencyObject"/> from which to retrieve the <see cref="BehaviorCollection"/>.</param>
     /// <returns>A <see cref="BehaviorCollection"/> containing the behaviors associated with the specified object.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="obj"/> is null.</exception>
     public static BehaviorCollection GetBehaviors(DependencyObject obj)
     {
         if (obj == null)
         {
             throw new ArgumentNullException(nameof(obj));
         }
-        BehaviorCollection behaviorCollection = (BehaviorCollection)obj.GetValue(BehaviorsProperty);
+        BehaviorCollection? behaviorCollection = (BehaviorCollection?)obj.GetValue(BehaviorsProperty);
         if (behaviorCollection == null)
         {
             // The Loaded and Unloaded handlers are registered when the property changes
@@ -56,8 +57,9 @@ public static class Interaction
     /// Sets the <see cref="BehaviorCollection"/> associated with a specified object.
     /// </summary>
     /// <param name="obj">The <see cref="DependencyObject"/> on which to set the <see cref="BehaviorCollection"/>.</param>
-    /// <param name="value">The <see cref="BehaviorCollection"/> associated with the object.</param>
-    public static void SetBehaviors(DependencyObject obj, BehaviorCollection value)
+    /// <param name="value">The <see cref="BehaviorCollection"/> associated with the object, or <see langword="null"/> to clear it.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="obj"/> is null.</exception>
+    public static void SetBehaviors(DependencyObject obj, BehaviorCollection? value)
     {
         if (obj == null)
         {
@@ -69,13 +71,13 @@ public static class Interaction
     /// <summary>
     /// Executes all actions in the <see cref="ActionCollection"/> and returns their results.
     /// </summary>
-    /// <param name="sender">The <see cref="object"/> which will be passed on to the action.</param>
-    /// <param name="actions">The set of actions to execute.</param>
-    /// <param name="parameter">The value of this parameter is determined by the calling behavior.</param>
+    /// <param name="sender">The <see cref="object"/> which will be passed on to the action. It can be <see langword="null"/>.</param>
+    /// <param name="actions">The set of actions to execute. If this is <see langword="null"/>, no action is executed.</param>
+    /// <param name="parameter">The value of this parameter is determined by the calling behavior. It can be <see langword="null"/>.</param>
     /// <returns>Returns the results of the actions.</returns>
-    public static IEnumerable<object> ExecuteActions(object sender, ActionCollection actions, object parameter)
+    public static IEnumerable<object?> ExecuteActions(object? sender, ActionCollection? actions, object? parameter)
     {
-        List<object> results = [];
+        List<object?> results = [];
 
         if (actions == null || DesignMode.DesignModeEnabled)
         {
@@ -96,8 +98,8 @@ public static class Interaction
 #endif
     private static void OnBehaviorsChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
     {
-        BehaviorCollection oldCollection = (BehaviorCollection)args.OldValue;
-        BehaviorCollection newCollection = (BehaviorCollection)args.NewValue;
+        BehaviorCollection? oldCollection = (BehaviorCollection?)args.OldValue;
+        BehaviorCollection? newCollection = (BehaviorCollection?)args.NewValue;
 
         if (oldCollection == newCollection)
         {

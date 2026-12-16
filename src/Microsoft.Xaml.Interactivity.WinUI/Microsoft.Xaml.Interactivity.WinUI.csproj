@@ -10,6 +10,7 @@
     <DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>
     <CsWinRTGenerateProjection>false</CsWinRTGenerateProjection>
     <CsWinRTAotWarningLevel>3</CsWinRTAotWarningLevel>
+    <Nullable>enable</Nullable>
 
     <!-- Temporary workaround for a WebView2 bugs -->
     <WebView2EnableCsWinRTProjectionExcludeCoreRef>true</WebView2EnableCsWinRTProjectionExcludeCoreRef>

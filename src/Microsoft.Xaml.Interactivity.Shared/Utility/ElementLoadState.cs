@@ -90,7 +90,7 @@ internal static class ElementLoadState
             return true;
         }
 
-        UIElement rootContent;
+        UIElement? rootContent;
 
 #if NET8_0_OR_GREATER
         rootContent = element.XamlRoot?.Content;

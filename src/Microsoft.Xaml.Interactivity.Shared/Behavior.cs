@@ -19,9 +19,9 @@ namespace Microsoft.Xaml.Interactivity;
 public abstract class Behavior : DependencyObject, IBehavior
 {
     /// <summary>
-    /// Gets the <see cref="DependencyObject"/> to which the behavior is attached.
+    /// Gets the <see cref="DependencyObject"/> to which the behavior is attached, or <see langword="null"/> while it is detached.
     /// </summary>
-    public DependencyObject AssociatedObject { get; private set; }
+    public DependencyObject? AssociatedObject { get; private set; }
 
     /// <summary>
     /// Attaches the behavior to the specified <see cref="DependencyObject"/>.

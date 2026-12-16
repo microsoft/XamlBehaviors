@@ -54,18 +54,18 @@ public sealed class PlaySoundAction : DependencyObject, IAction
         typeof(PlaySoundAction),
         new PropertyMetadata(0.5));
 
-    private Popup _popup;
+    private Popup? _popup;
 
     /// <summary>
     /// Gets or sets the location of the sound file. This is used to set the source property of a <see cref="MediaPlayerElement"/>. This is a dependency property.
     /// </summary>
     /// <remarks>
     /// The sound can be any file format supported by <see cref="MediaPlayerElement"/>. In the case of a video, it will play only the
-    /// audio portion.
+    /// audio portion. <see cref="Execute"/> returns <see langword="false"/> if this is <see langword="null"/> or empty.
     /// </remarks>
-    public string Source
+    public string? Source
     {
-        get => (string)GetValue(SourceProperty);
+        get => (string?)GetValue(SourceProperty);
         set => SetValue(SourceProperty, value);
     }
 
@@ -84,20 +84,20 @@ public sealed class PlaySoundAction : DependencyObject, IAction
     /// <summary>
     /// Executes the action.
     /// </summary>
-    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="IBehavior.AssociatedObject"/> or a target object.</param>
-    /// <param name="parameter">The value of this parameter is determined by the caller.</param>
+    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="IBehavior.AssociatedObject"/> or a target object. It can be <see langword="null"/>.</param>
+    /// <param name="parameter">The value of this parameter is determined by the caller. It can be <see langword="null"/>.</param>
     /// <returns>True if <see cref="MediaPlayerElement.Source"/> is set successfully; else false.</returns>
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(UIElement))]
 #endif
-    public object Execute(object sender, object parameter)
+    public object Execute(object? sender, object? parameter)
     {
         if (string.IsNullOrEmpty(Source))
         {
             return false;
         }
 
-        if (!Uri.TryCreate(Source, UriKind.Absolute, out Uri sourceUri))
+        if (!Uri.TryCreate(Source, UriKind.Absolute, out Uri? sourceUri))
         {
             // Impose ms-appx:// scheme if user has specified a relative URI
             string absoluteSource = string.Format(CultureInfo.InvariantCulture, MsAppXSchemeFormatString, Source);

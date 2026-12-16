@@ -14,14 +14,12 @@ namespace Microsoft.Xaml.Interactivity.Design;
 
 internal partial class MetadataTableProvider : IProvideAttributeTable
 {
-    private AttributeTableBuilder _attributeTableBuilder;
+    private readonly AttributeTableBuilder _attributeTableBuilder = new();
 
     public AttributeTable AttributeTable
     {
         get
         {
-            _attributeTableBuilder ??= new AttributeTableBuilder();
-
             #region IncrementalUpdateBehavior
             AddAttributes(Targets.IncrementalUpdateBehavior, new DescriptionAttribute(Resources.Description_IncrementalUpdateBehavior));
 

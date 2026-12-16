@@ -66,9 +66,9 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// <summary>
     /// Gets or sets the command this action should invoke. This is a dependency property.
     /// </summary>
-    public ICommand Command
+    public ICommand? Command
     {
-        get => (ICommand)GetValue(InvokeCommandAction.CommandProperty);
+        get => (ICommand?)GetValue(InvokeCommandAction.CommandProperty);
         set => SetValue(InvokeCommandAction.CommandProperty, value);
     }
 
@@ -77,7 +77,7 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// If this is not set, the parameter from the <seealso cref="Execute(object, object)"/> method will be used.
     /// This is an optional dependency property.
     /// </summary>
-    public object CommandParameter
+    public object? CommandParameter
     {
         get => GetValue(InvokeCommandAction.CommandParameterProperty);
         set => SetValue(InvokeCommandAction.CommandParameterProperty, value);
@@ -87,9 +87,9 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// Gets or sets the converter that is run on the parameter from the <seealso cref="Execute(object, object)"/> method.
     /// This is an optional dependency property.
     /// </summary>
-    public IValueConverter InputConverter
+    public IValueConverter? InputConverter
     {
-        get => (IValueConverter)GetValue(InvokeCommandAction.InputConverterProperty);
+        get => (IValueConverter?)GetValue(InvokeCommandAction.InputConverterProperty);
         set => SetValue(InvokeCommandAction.InputConverterProperty, value);
     }
 
@@ -98,7 +98,7 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// method of <see cref="InputConverter"/>.
     /// This is an optional dependency property.
     /// </summary>
-    public object InputConverterParameter
+    public object? InputConverterParameter
     {
         get => GetValue(InvokeCommandAction.InputConverterParameterProperty);
         set => SetValue(InvokeCommandAction.InputConverterParameterProperty, value);
@@ -118,17 +118,17 @@ public sealed class InvokeCommandAction : DependencyObject, IAction
     /// <summary>
     /// Executes the action.
     /// </summary>
-    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object.</param>
-    /// <param name="parameter">The value of this parameter is determined by the caller.</param>
+    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object. It can be <see langword="null"/>.</param>
+    /// <param name="parameter">The value of this parameter is determined by the caller. It can be <see langword="null"/>.</param>
     /// <returns>True if the command is successfully executed; else false.</returns>
-    public object Execute(object sender, object parameter)
+    public object Execute(object? sender, object? parameter)
     {
         if (Command == null)
         {
             return false;
         }
 
-        object resolvedParameter;
+        object? resolvedParameter;
         if (ReadLocalValue(InvokeCommandAction.CommandParameterProperty) != DependencyProperty.UnsetValue)
         {
             resolvedParameter = CommandParameter;

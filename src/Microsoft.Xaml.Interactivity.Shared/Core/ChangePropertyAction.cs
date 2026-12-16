@@ -58,12 +58,12 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     /// <summary>
     /// Gets or sets the name of the property to change. This is a dependency property.
     /// </summary>
-    public PropertyPath PropertyName
+    public PropertyPath? PropertyName
     {
 #if NET8_0_OR_GREATER
         [DynamicWindowsRuntimeCast(typeof(PropertyPath))]
 #endif
-        get => (PropertyPath)GetValue(ChangePropertyAction.PropertyNameProperty);
+        get => (PropertyPath?)GetValue(ChangePropertyAction.PropertyNameProperty);
         set => SetValue(ChangePropertyAction.PropertyNameProperty, value);
     }
 
@@ -71,7 +71,7 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     /// Gets or sets the value to set. This is a dependency property.
     /// </summary>
     [SuppressMessage("Microsoft.Naming", "CA1721:PropertyNamesShouldNotMatchGetMethods")]
-    public object Value
+    public object? Value
     {
         get => GetValue(ChangePropertyAction.ValueProperty);
         set => SetValue(ChangePropertyAction.ValueProperty, value);
@@ -81,7 +81,7 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     /// Gets or sets the object whose property will be changed.
     /// If <seealso cref="TargetObject"/> is not set or cannot be resolved, the sender of <seealso cref="Execute"/> will be used. This is a dependency property.
     /// </summary>
-    public object TargetObject
+    public object? TargetObject
     {
         get => GetValue(ChangePropertyAction.TargetObjectProperty);
         set => SetValue(ChangePropertyAction.TargetObjectProperty, value);
@@ -90,12 +90,12 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     /// <summary>
     /// Executes the action.
     /// </summary>
-    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object.</param>
-    /// <param name="parameter">The value of this parameter is determined by the caller.</param>
+    /// <param name="sender">The <see cref="object"/> that is passed to the action by the behavior. Generally this is <seealso cref="Microsoft.Xaml.Interactivity.IBehavior.AssociatedObject"/> or a target object. It can be <see langword="null"/>.</param>
+    /// <param name="parameter">The value of this parameter is determined by the caller. It can be <see langword="null"/>.</param>
     /// <returns>True if updating the property value succeeds; else false.</returns>
-    public object Execute(object sender, object parameter)
+    public object Execute(object? sender, object? parameter)
     {
-        object targetObject;
+        object? targetObject;
         if (ReadLocalValue(ChangePropertyAction.TargetObjectProperty) != DependencyProperty.UnsetValue)
         {
             targetObject = TargetObject;
@@ -105,26 +105,27 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
             targetObject = sender;
         }
 
-        if (targetObject == null || PropertyName == null)
+        PropertyPath? propertyName = PropertyName;
+
+        if (targetObject == null || propertyName == null)
         {
             return false;
         }
 
-        UpdatePropertyValue(targetObject);
+        UpdatePropertyValue(targetObject, propertyName);
         return true;
     }
 
-    private void UpdatePropertyValue(object targetObject)
+    private void UpdatePropertyValue(object targetObject, PropertyPath propertyName)
     {
         Type targetType = targetObject.GetType();
-        PropertyInfo propertyInfo = targetType.GetRuntimeProperty(PropertyName.Path);
+        PropertyInfo? propertyInfo = targetType.GetRuntimeProperty(propertyName.Path);
         ValidateProperty(targetType.Name, propertyInfo);
 
-        Exception innerException = null;
+        Exception? innerException = null;
         try
         {
-            object result = null;
-            string valueAsString = null;
+            object? result = null;
             Type propertyType = propertyInfo.PropertyType;
             TypeInfo propertyTypeInfo = propertyType.GetTypeInfo();
             if (Value == null)
@@ -138,7 +139,8 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
             }
             else
             {
-                valueAsString = Value.ToString();
+                // ToString is not supposed to return null for a non-null value
+                string valueAsString = Value.ToString() ?? string.Empty;
                 result = propertyTypeInfo.IsEnum ? Enum.Parse(propertyType, valueAsString, false) :
                     TypeConverterHelper.Convert(valueAsString, propertyType.FullName);
             }
@@ -169,7 +171,7 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
     /// <summary>
     /// Ensures the property is not null and can be written to.
     /// </summary>
-    private void ValidateProperty(string targetTypeName, PropertyInfo propertyInfo)
+    private void ValidateProperty(string targetTypeName, [NotNull] PropertyInfo? propertyInfo)
     {
         if (propertyInfo == null)
         {

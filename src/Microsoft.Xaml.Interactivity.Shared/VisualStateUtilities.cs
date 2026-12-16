@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 #if NET8_0_OR_GREATER
 using WinRT;
 #endif
@@ -52,19 +53,19 @@ public static class VisualStateUtilities
     /// Gets the value of the VisualStateManager.VisualStateGroups attached property.
     /// </summary>
     /// <param name="element">The <see cref="FrameworkElement"/> from which to get the VisualStateManager.VisualStateGroups.</param>
-    /// <returns>The list of VisualStateGroups in the given element.</returns>
+    /// <returns>The list of VisualStateGroups in the given element (or in its first child), which can be empty, or null if the framework returns none.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="element"/> is null.</exception>
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 #endif
-    public static IList<VisualStateGroup> GetVisualStateGroups(FrameworkElement element)
+    public static IList<VisualStateGroup>? GetVisualStateGroups(FrameworkElement element)
     {
         if (element == null)
         {
             throw new ArgumentNullException(nameof(element));
         }
 
-        IList<VisualStateGroup> visualStateGroups = VisualStateManager.GetVisualStateGroups(element);
+        IList<VisualStateGroup>? visualStateGroups = VisualStateManager.GetVisualStateGroups(element);
 
         if (visualStateGroups == null || visualStateGroups.Count == 0)
         {
@@ -91,7 +92,7 @@ public static class VisualStateUtilities
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     [DynamicWindowsRuntimeCast(typeof(Control))]
 #endif
-    public static Control FindNearestStatefulControl(FrameworkElement element)
+    public static Control? FindNearestStatefulControl(FrameworkElement element)
     {
         if (element == null)
         {
@@ -99,7 +100,7 @@ public static class VisualStateUtilities
         }
 
         // Try to find an element which is the immediate child of a UserControl, ControlTemplate or other such "boundary" element
-        FrameworkElement parent = element.Parent as FrameworkElement;
+        FrameworkElement? parent = element.Parent as FrameworkElement;
 
         // bubble up looking for a place to stop
         while (!VisualStateUtilities.HasVisualStateGroupsDefined(element) && VisualStateUtilities.ShouldContinueTreeWalk(parent))
@@ -125,7 +126,7 @@ public static class VisualStateUtilities
         return null;
     }
 
-    private static bool HasVisualStateGroupsDefined(FrameworkElement element)
+    private static bool HasVisualStateGroupsDefined([NotNullWhen(true)] FrameworkElement? element)
     {
         return element != null && VisualStateManager.GetVisualStateGroups(element).Count != 0;
     }
@@ -136,7 +137,7 @@ public static class VisualStateUtilities
     [DynamicWindowsRuntimeCast(typeof(Control))]
     [DynamicWindowsRuntimeCast(typeof(ContentPresenter))]
 #endif
-    private static bool ShouldContinueTreeWalk(FrameworkElement element)
+    private static bool ShouldContinueTreeWalk([NotNullWhen(true)] FrameworkElement? element)
     {
         if (element == null)
         {

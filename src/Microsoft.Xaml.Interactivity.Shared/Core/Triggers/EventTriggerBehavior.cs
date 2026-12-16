@@ -2,9 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
-#if NET8_0_OR_GREATER
 using System.Diagnostics.CodeAnalysis;
-#endif
 using System.Reflection;
 #if NET8_0_OR_GREATER
 using WinRT;
@@ -47,13 +45,13 @@ public sealed class EventTriggerBehavior : Trigger
         typeof(EventTriggerBehavior),
         new PropertyMetadata(null, new PropertyChangedCallback(EventTriggerBehavior.OnSourceObjectChanged)));
 
-    private object _resolvedSource;
-    private Delegate _eventHandler;
+    private object? _resolvedSource;
+    private Delegate? _eventHandler;
     private bool _isLoadedEventRegistered;
 #if !NET8_0_OR_GREATER
     private bool _isWindowsRuntimeEvent;
-    private Func<Delegate, EventRegistrationToken> _addEventHandlerMethod;
-    private Action<EventRegistrationToken> _removeEventHandlerMethod;
+    private Func<Delegate, EventRegistrationToken>? _addEventHandlerMethod;
+    private Action<EventRegistrationToken>? _removeEventHandlerMethod;
 #endif
 
     /// <summary>
@@ -66,9 +64,12 @@ public sealed class EventTriggerBehavior : Trigger
     /// <summary>
     /// Gets or sets the name of the event to listen for. This is a dependency property.
     /// </summary>
-    public string EventName
+    /// <remarks>
+    /// The behavior doesn't listen for any event if this is <see langword="null"/> or empty. The default is <c>Loaded</c>.
+    /// </remarks>
+    public string? EventName
     {
-        get => (string)GetValue(EventTriggerBehavior.EventNameProperty);
+        get => (string?)GetValue(EventTriggerBehavior.EventNameProperty);
 
         set => SetValue(EventTriggerBehavior.EventNameProperty, value);
     }
@@ -77,7 +78,7 @@ public sealed class EventTriggerBehavior : Trigger
     /// Gets or sets the source object from which this behavior listens for events.
     /// If <seealso cref="SourceObject"/> is not set, the source will default to <seealso cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>. This is a dependency property.
     /// </summary>
-    public object SourceObject
+    public object? SourceObject
     {
         get => GetValue(EventTriggerBehavior.SourceObjectProperty);
 
@@ -102,7 +103,7 @@ public sealed class EventTriggerBehavior : Trigger
         SetResolvedSource(null);
     }
 
-    private void SetResolvedSource(object newSource)
+    private void SetResolvedSource(object? newSource)
     {
         if (AssociatedObject == null || _resolvedSource == newSource)
         {
@@ -111,18 +112,18 @@ public sealed class EventTriggerBehavior : Trigger
 
         if (_resolvedSource != null)
         {
-            UnregisterEvent(EventName);
+            UnregisterEvent(_resolvedSource, EventName);
         }
 
         _resolvedSource = newSource;
 
-        if (_resolvedSource != null)
+        if (newSource != null)
         {
-            RegisterEvent(EventName);
+            RegisterEvent(newSource, EventName);
         }
     }
 
-    private object ComputeResolvedSource()
+    private object? ComputeResolvedSource()
     {
         // If the SourceObject property is set at all, we want to use it. It is possible that it is data
         // bound and bindings haven't been evaluated yet. Plus, this makes the API more predictable.
@@ -137,27 +138,31 @@ public sealed class EventTriggerBehavior : Trigger
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 #endif
-    private void RegisterEvent(string eventName)
+    private void RegisterEvent(object source, string? eventName)
     {
-        if (string.IsNullOrEmpty(eventName))
+        // A pattern is used and not string.IsNullOrEmpty, as the legacy BCL has no annotations that make it narrow the name
+        if (eventName is null or "")
         {
             return;
         }
 
         if (eventName != "Loaded")
         {
-            Type sourceObjectType = _resolvedSource.GetType();
-            EventInfo info = sourceObjectType.GetRuntimeEvent(eventName);
+            Type sourceObjectType = source.GetType();
+            EventInfo? info = sourceObjectType.GetRuntimeEvent(eventName);
             if (info == null)
             {
                 return;
             }
 
-            MethodInfo methodInfo = typeof(EventTriggerBehavior).GetTypeInfo().GetDeclaredMethod("OnEvent");
-            _eventHandler = methodInfo.CreateDelegate(info.EventHandlerType, this);
+            // OnEvent is declared in this type
+            MethodInfo methodInfo = typeof(EventTriggerBehavior).GetTypeInfo().GetDeclaredMethod("OnEvent")!;
+
+            // The handler type of an event is never null, the property is just declared as nullable
+            _eventHandler = methodInfo.CreateDelegate(info.EventHandlerType!, this);
 
 #if NET8_0_OR_GREATER
-            info.AddEventHandler(_resolvedSource, _eventHandler);
+            info.AddEventHandler(source, _eventHandler);
 #else
             _isWindowsRuntimeEvent = EventTriggerBehavior.IsWindowsRuntimeEvent(info);
             if (_isWindowsRuntimeEvent)
@@ -169,13 +174,13 @@ public sealed class EventTriggerBehavior : Trigger
             }
             else
             {
-                info.AddEventHandler(_resolvedSource, _eventHandler);
+                info.AddEventHandler(source, _eventHandler);
             }
 #endif
         }
         else if (!_isLoadedEventRegistered)
         {
-            if (_resolvedSource is FrameworkElement element && !ElementLoadState.HasRaisedLoaded(element))
+            if (source is FrameworkElement element && !ElementLoadState.HasRaisedLoaded(element))
             {
                 _isLoadedEventRegistered = true;
                 element.Loaded += OnEvent;
@@ -186,9 +191,10 @@ public sealed class EventTriggerBehavior : Trigger
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 #endif
-    private void UnregisterEvent(string eventName)
+    private void UnregisterEvent(object source, string? eventName)
     {
-        if (string.IsNullOrEmpty(eventName))
+        // A pattern is used and not string.IsNullOrEmpty, as the legacy BCL has no annotations that make it narrow the name
+        if (eventName is null or "")
         {
             return;
         }
@@ -200,9 +206,10 @@ public sealed class EventTriggerBehavior : Trigger
                 return;
             }
 
-            EventInfo info = _resolvedSource.GetType().GetRuntimeEvent(eventName);
+            // The handler is only set when the event was found, and the name hasn't changed since
+            EventInfo info = source.GetType().GetRuntimeEvent(eventName)!;
 #if NET8_0_OR_GREATER
-            info.RemoveEventHandler(_resolvedSource, _eventHandler);
+            info.RemoveEventHandler(source, _eventHandler);
 #else
             if (_isWindowsRuntimeEvent)
             {
@@ -210,7 +217,7 @@ public sealed class EventTriggerBehavior : Trigger
             }
             else
             {
-                info.RemoveEventHandler(_resolvedSource, _eventHandler);
+                info.RemoveEventHandler(source, _eventHandler);
             }
 #endif
 
@@ -219,12 +226,12 @@ public sealed class EventTriggerBehavior : Trigger
         else if (_isLoadedEventRegistered)
         {
             _isLoadedEventRegistered = false;
-            FrameworkElement element = (FrameworkElement)_resolvedSource;
+            FrameworkElement element = (FrameworkElement)source;
             element.Loaded -= OnEvent;
         }
     }
 
-    private void OnEvent(object sender, object eventArgs)
+    private void OnEvent(object? sender, object? eventArgs)
     {
         _ = Interaction.ExecuteActions(_resolvedSource, Actions, eventArgs);
     }
@@ -238,27 +245,28 @@ public sealed class EventTriggerBehavior : Trigger
     private static void OnEventNameChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
     {
         EventTriggerBehavior behavior = (EventTriggerBehavior)dependencyObject;
-        if (behavior.AssociatedObject == null || behavior._resolvedSource == null)
+        object? source = behavior._resolvedSource;
+        if (behavior.AssociatedObject == null || source == null)
         {
             return;
         }
 
-        string oldEventName = (string)args.OldValue;
-        string newEventName = (string)args.NewValue;
+        string? oldEventName = (string?)args.OldValue;
+        string? newEventName = (string?)args.NewValue;
 
-        behavior.UnregisterEvent(oldEventName);
-        behavior.RegisterEvent(newEventName);
+        behavior.UnregisterEvent(source, oldEventName);
+        behavior.RegisterEvent(source, newEventName);
     }
 
 #if !NET8_0_OR_GREATER
-    private static bool IsWindowsRuntimeEvent(EventInfo eventInfo)
+    private static bool IsWindowsRuntimeEvent([NotNullWhen(true)] EventInfo? eventInfo)
     {
         return eventInfo != null &&
             EventTriggerBehavior.IsWindowsRuntimeType(eventInfo.EventHandlerType) &&
             EventTriggerBehavior.IsWindowsRuntimeType(eventInfo.DeclaringType);
     }
 
-    private static bool IsWindowsRuntimeType(Type type)
+    private static bool IsWindowsRuntimeType([NotNullWhen(true)] Type? type)
     {
         if (type != null)
         {

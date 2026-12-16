@@ -18,7 +18,7 @@ internal class UwpVisualTreeHelper : IVisualTreeHelper
 {
     #region IVisualTreeHelper implementation
 
-    public DependencyObject GetParent(DependencyObject reference)
+    public DependencyObject? GetParent(DependencyObject reference)
     {
         return VisualTreeHelper.GetParent(reference);
     }
