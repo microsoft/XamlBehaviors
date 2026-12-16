@@ -2,6 +2,9 @@
 // Licensed under the MIT License.
 
 using System;
+#if NET8_0_OR_GREATER
+using System.Diagnostics.CodeAnalysis;
+#endif
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Microsoft.VisualStudio.TestTools.UnitTesting.AppContainer;
 using Microsoft.Xaml.Interactivity;
@@ -205,6 +208,9 @@ public class DataTriggerBehaviorTest
         Assert.AreEqual(1, action.ExecuteCount);
     }
 
+#if NET8_0_OR_GREATER
+    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The tests that use this are not run on Native AOT.")]
+#endif
     private static StubAction CreateTrigger(out DataTriggerBehavior trigger)
     {
         StubAction action = new();
