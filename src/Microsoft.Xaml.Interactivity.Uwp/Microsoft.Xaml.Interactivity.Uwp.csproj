@@ -16,7 +16,6 @@
     <CsWinRTAotWarningLevel>3</CsWinRTAotWarningLevel>
     <EnableXamlCompilerTargetsForUwpApps>false</EnableXamlCompilerTargetsForUwpApps>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
-    <Nullable>enable</Nullable>
 
     <!-- The PDB is embedded in the assembly, so there is no separate .pdb file (and the nuspec doesn't pack one) -->
     <DebugType>embedded</DebugType>

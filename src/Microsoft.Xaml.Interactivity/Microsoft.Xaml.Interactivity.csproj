@@ -19,7 +19,6 @@
     <AppxBundlePlatforms>x86|x64</AppxBundlePlatforms>
     <RuntimeIdentifiers>win10-x86;win10-x86-aot;win10-x64;win10-x64-aot</RuntimeIdentifiers>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
-    <Nullable>enable</Nullable>
 
     <!-- The nullable attributes that the shared source uses and the uap10.0 BCL lacks. Only these are generated, as internal types (see PolySharp) -->
     <PolySharpIncludeGeneratedTypes>

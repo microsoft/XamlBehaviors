@@ -15,6 +15,9 @@
       is not a library, so its public types don't need XML documentation, and the missing comments warning is ignored.
     -->
     <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <!-- Temporary: nullable reference types are enabled for the sample by one of the next commits -->
+    <Nullable>disable</Nullable>
   </PropertyGroup>
   <ItemGroup>
     <Content Include="Assets\Cheer.mp3" />
