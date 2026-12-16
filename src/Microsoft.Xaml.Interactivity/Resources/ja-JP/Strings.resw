@@ -27,6 +27,10 @@
     <value>型 {0} の値をプロパティ {1} (型 {2}) に割り当てることができません。{1} プロパティには、型 {2} の値のみを割り当てることができます。</value>
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
+  <data name="ChangeDependencyPropertyActionCannotSetValueExceptionMessage" xml:space="preserve">
+    <value>型 {0} の値を、既定値の型が {1} である依存関係プロパティに割り当てることはできません。アクションの Value は変換されないため、プロパティの型と同じ型である必要があります (既定値が値型である object 型のプロパティは、その型または null のみを受け入れます)。XAML では、Value に文字列 Collapsed ではなく、型指定された要素構文 (たとえば &lt;Visibility&gt;Collapsed&lt;/Visibility&gt;) を使用してください。</value>
+    <comment>{0} is the type name of the illegal value. {1} is the type of the default value of the property. The text in the angle brackets is XAML markup that must not be translated.</comment>
+  </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
     <value>プロパティ {0} (型 {1} で定義) は、set メソッドを公開していないため、変更できません。</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
@@ -49,6 +53,9 @@
   </data>
   <data name="DuplicateBehaviorInCollectionExceptionMessage" xml:space="preserve">
     <value>ビヘイビアーのインスタンスを BehaviorCollection に複数回追加することはできません。</value>
+  </data>
+  <data name="InvalidAssociatedObjectExceptionMessage" xml:space="preserve">
+    <value>AssociatedObject の型は {0} ですが、{1} である必要があります。</value>
   </data>
   <data name="NonActionAddedToActionCollectionExceptionMessage" xml:space="preserve">
     <value>ActionCollection では IAction 型のみサポートされます。</value>

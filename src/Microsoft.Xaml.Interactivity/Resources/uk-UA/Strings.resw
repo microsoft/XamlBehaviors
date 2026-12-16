@@ -27,6 +27,10 @@
     <value>Неможливо призначити значення типу {0} властивості {1} типу {2}. Властивості {1} можна призначити тільки значення типу {2}.</value>
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
+  <data name="ChangeDependencyPropertyActionCannotSetValueExceptionMessage" xml:space="preserve">
+    <value>Неможливо призначити значення типу {0} властивості залежності, значення за замовчуванням якої має тип {1}. Значення Value дії не перетворюється, тому воно має бути типу властивості (властивість типу object зі значенням за замовчуванням типу значення приймає тільки цей тип або null). У XAML використовуйте для Value синтаксис типізованого елемента, наприклад &lt;Visibility&gt;Collapsed&lt;/Visibility&gt;, а не рядок Collapsed.</value>
+    <comment>{0} is the type name of the illegal value. {1} is the type of the default value of the property. The text in the angle brackets is XAML markup that must not be translated.</comment>
+  </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
     <value>Властивість {0}, яка визначається типом {1}, не надає метод set і, отже, не може бути змінена.</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
@@ -49,6 +53,9 @@
   </data>
   <data name="DuplicateBehaviorInCollectionExceptionMessage" xml:space="preserve">
     <value>Неможливо додати екземпляр поведінки в колекцію BehaviorCollection більше одного разу.</value>
+  </data>
+  <data name="InvalidAssociatedObjectExceptionMessage" xml:space="preserve">
+    <value>AssociatedObject має тип {0}, але повинен мати тип {1}.</value>
   </data>
   <data name="NonActionAddedToActionCollectionExceptionMessage" xml:space="preserve">
     <value>У колекції ActionCollection підтримуються тільки типи IAction.</value>

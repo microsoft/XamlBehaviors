@@ -27,6 +27,10 @@
     <value>Não é possível atribuir um valor do tipo {0} à propriedade {1} de tipo {2}. A propriedade {1} pode receber somente valores do tipo {2}.</value>
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
+  <data name="ChangeDependencyPropertyActionCannotSetValueExceptionMessage" xml:space="preserve">
+    <value>Não é possível atribuir um valor do tipo {0} a uma propriedade de dependência cujo valor padrão é do tipo {1}. O Value da ação não é convertido, portanto deve ser do tipo da propriedade (uma propriedade do tipo object com valor padrão de um tipo de valor aceita somente esse tipo ou null). Em XAML, use a sintaxe de elemento tipado para Value, por exemplo &lt;Visibility&gt;Collapsed&lt;/Visibility&gt; e não a cadeia de caracteres Collapsed.</value>
+    <comment>{0} is the type name of the illegal value. {1} is the type of the default value of the property. The text in the angle brackets is XAML markup that must not be translated.</comment>
+  </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
     <value>A propriedade {0} definida pelo tipo {1} não expõe um método set e, portanto, não pode ser modificada.</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
@@ -49,6 +53,9 @@
   </data>
   <data name="DuplicateBehaviorInCollectionExceptionMessage" xml:space="preserve">
     <value>Não é possível adicionar uma instância de Behavior a um BehaviorCollection mais de uma vez.</value>
+  </data>
+  <data name="InvalidAssociatedObjectExceptionMessage" xml:space="preserve">
+    <value>AssociatedObject é do tipo {0}, mas deveria ser do tipo {1}.</value>
   </data>
   <data name="NonActionAddedToActionCollectionExceptionMessage" xml:space="preserve">
     <value>Somente tipos de IAction são suportados em um ActionCollection.</value>

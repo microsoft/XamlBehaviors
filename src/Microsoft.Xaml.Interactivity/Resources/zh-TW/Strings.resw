@@ -27,6 +27,10 @@
     <value>無法將類型 {0} 的值指派給類型 {2} 的屬性 {1}。只有類型 {2} 的值能夠指派給 {1} 屬性。</value>
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
+  <data name="ChangeDependencyPropertyActionCannotSetValueExceptionMessage" xml:space="preserve">
+    <value>無法將類型 {0} 的值指派給預設值為類型 {1} 的相依性屬性。動作的 Value 不會轉換，因此必須與屬性的類型相同（預設值為實值型別的 object 類型屬性只接受該類型或 null）。在 XAML 中，請對 Value 使用具類型的項目語法，例如 &lt;Visibility&gt;Collapsed&lt;/Visibility&gt;，而非字串 Collapsed。</value>
+    <comment>{0} is the type name of the illegal value. {1} is the type of the default value of the property. The text in the angle brackets is XAML markup that must not be translated.</comment>
+  </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
     <value>類型 {1} 所定義的屬性 {0} 未公開 set 方法，因此無法修改。</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
@@ -49,6 +53,9 @@
   </data>
   <data name="DuplicateBehaviorInCollectionExceptionMessage" xml:space="preserve">
     <value>無法重複將行為執行個體加到 BehaviorCollection。</value>
+  </data>
+  <data name="InvalidAssociatedObjectExceptionMessage" xml:space="preserve">
+    <value>AssociatedObject 的類型為 {0}，但應為類型 {1}。</value>
   </data>
   <data name="NonActionAddedToActionCollectionExceptionMessage" xml:space="preserve">
     <value>ActionCollection 只支援 IAction 類型。</value>

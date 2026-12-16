@@ -27,6 +27,10 @@
     <value>{0} 형식의 값을 {2} 형식의 속성 {1}에 할당할 수 없습니다. {1} 속성에는 {2} 형식의 값만 할당할 수 있습니다.</value>
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
+  <data name="ChangeDependencyPropertyActionCannotSetValueExceptionMessage" xml:space="preserve">
+    <value>{0} 형식의 값을 기본값이 {1} 형식인 종속성 속성에 할당할 수 없습니다. 작업의 Value는 변환되지 않으므로 속성의 형식과 같은 형식이어야 합니다(기본값이 값 형식인 object 형식의 속성은 해당 형식 또는 null만 허용합니다). XAML에서는 Collapsed 문자열이 아니라 Value에 형식이 지정된 요소 구문(예: &lt;Visibility&gt;Collapsed&lt;/Visibility&gt;)을 사용하세요.</value>
+    <comment>{0} is the type name of the illegal value. {1} is the type of the default value of the property. The text in the angle brackets is XAML markup that must not be translated.</comment>
+  </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
     <value>{1} 형식으로 정의된 {0} 속성이 set 메서드를 노출하지 않으므로 수정할 수 없습니다.</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
@@ -49,6 +53,9 @@
   </data>
   <data name="DuplicateBehaviorInCollectionExceptionMessage" xml:space="preserve">
     <value>동작의 인스턴스 하나를 BehaviorCollection에 두 번 이상 추가할 수 없습니다.</value>
+  </data>
+  <data name="InvalidAssociatedObjectExceptionMessage" xml:space="preserve">
+    <value>AssociatedObject은(는) {0} 형식이지만 {1} 형식이어야 합니다.</value>
   </data>
   <data name="NonActionAddedToActionCollectionExceptionMessage" xml:space="preserve">
     <value>ActionCollection에서 IAction 형식만 지원됩니다.</value>

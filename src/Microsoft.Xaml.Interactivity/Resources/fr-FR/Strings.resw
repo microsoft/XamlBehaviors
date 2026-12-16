@@ -27,6 +27,10 @@
     <value>Impossible d'attribuer une valeur de type {0} à la propriété {1} de type {2}. Seules des valeurs de type {2} peuvent être attribuées à la propriété {1}.</value>
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
+  <data name="ChangeDependencyPropertyActionCannotSetValueExceptionMessage" xml:space="preserve">
+    <value>Impossible d'attribuer une valeur de type {0} à une propriété de dépendance dont la valeur par défaut est de type {1}. La propriété Value de l'action n'est pas convertie : elle doit donc être du type de la propriété (une propriété de type object dont la valeur par défaut est d'un type valeur n'accepte que ce type ou null). Dans XAML, utilisez la syntaxe d'élément typé pour Value, par exemple &lt;Visibility&gt;Collapsed&lt;/Visibility&gt; et non la chaîne Collapsed.</value>
+    <comment>{0} is the type name of the illegal value. {1} is the type of the default value of the property. The text in the angle brackets is XAML markup that must not be translated.</comment>
+  </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
     <value>La propriété {0} définie par le type {1} n'expose pas une méthode set et ne peut, par conséquent, pas être modifiée.</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
@@ -49,6 +53,9 @@
   </data>
   <data name="DuplicateBehaviorInCollectionExceptionMessage" xml:space="preserve">
     <value>Impossible d'ajouter à plusieurs reprises une instance de Behavior à une BehaviorCollection.</value>
+  </data>
+  <data name="InvalidAssociatedObjectExceptionMessage" xml:space="preserve">
+    <value>AssociatedObject est de type {0} mais doit être de type {1}.</value>
   </data>
   <data name="NonActionAddedToActionCollectionExceptionMessage" xml:space="preserve">
     <value>Seuls les types IAction sont pris en charge dans une ActionCollection.</value>

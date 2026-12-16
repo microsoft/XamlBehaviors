@@ -27,6 +27,10 @@
     <value>无法将 {0} 类型的值赋予 {2} 类型的属性 {1}。{1} 属性只可接受 {2} 类型的赋值。</value>
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
+  <data name="ChangeDependencyPropertyActionCannotSetValueExceptionMessage" xml:space="preserve">
+    <value>无法将 {0} 类型的值赋予默认值为 {1} 类型的依赖项属性。操作的 Value 不会被转换，因此它必须与属性的类型相同（默认值为值类型的 object 类型属性只接受该类型或 null）。在 XAML 中，请对 Value 使用类型化元素语法，例如 &lt;Visibility&gt;Collapsed&lt;/Visibility&gt;，而不是字符串 Collapsed。</value>
+    <comment>{0} is the type name of the illegal value. {1} is the type of the default value of the property. The text in the angle brackets is XAML markup that must not be translated.</comment>
+  </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
     <value>类型 {1} 定义的属性 {0} 未公开 set 方法，因此不可修改。</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
@@ -49,6 +53,9 @@
   </data>
   <data name="DuplicateBehaviorInCollectionExceptionMessage" xml:space="preserve">
     <value>不能多次将行为的实例添加到 BehaviorCollection。</value>
+  </data>
+  <data name="InvalidAssociatedObjectExceptionMessage" xml:space="preserve">
+    <value>AssociatedObject 的类型为 {0}，但应为 {1} 类型。</value>
   </data>
   <data name="NonActionAddedToActionCollectionExceptionMessage" xml:space="preserve">
     <value>在 ActionCollection 中只支持 IAction 类型。</value>
