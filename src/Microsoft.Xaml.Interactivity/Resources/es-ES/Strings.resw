@@ -19,10 +19,6 @@
   <data name="CannotAttachBehaviorMultipleTimesExceptionMessage" xml:space="preserve">
     <value>No se puede adjuntar una instancia de Behavior a más de un objeto simultáneamente.</value>
   </data>
-  <data name="CannotFindEventNameExceptionMessage" xml:space="preserve">
-    <value>No se puede encontrar un evento con el nombre {0} en el tipo {1}.</value>
-    <comment>{0} is the EventName property value specified by the user. {1} is the Type we are trying to find an event on.</comment>
-  </data>
   <data name="ChangePropertyActionCannotFindPropertyNameExceptionMessage" xml:space="preserve">
     <value>No se puede encontrar una propiedad con el nombre {0} en el tipo {1}.</value>
     <comment>{0} is the PropertyName property value specified by the user. {1} is the Type we are trying to find a property on.</comment>
@@ -34,10 +30,6 @@
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
     <value>La propiedad {0} definida por el tipo {1} no expone un método establecido y, por lo tanto, no se puede modificar.</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
-  </data>
-  <data name="EventNotSupportedExceptionMessage" xml:space="preserve">
-    <value>No se admite el evento {0}. Considere implementar un IBehavior personalizado para responder a este evento.</value>
-    <comment>{0} is the name of an event.</comment>
   </data>
   <data name="GoToStateActionTargetHasNoStateGroups" xml:space="preserve">
     <value>El destino {0} no define ningún objeto VisualStateGroup.</value>

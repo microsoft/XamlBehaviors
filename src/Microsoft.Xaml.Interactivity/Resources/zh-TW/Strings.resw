@@ -19,10 +19,6 @@
   <data name="CannotAttachBehaviorMultipleTimesExceptionMessage" xml:space="preserve">
     <value>無法一次將行為執行個體附加到多個物件。</value>
   </data>
-  <data name="CannotFindEventNameExceptionMessage" xml:space="preserve">
-    <value>在類型 {1} 上找不到名稱為 {0} 的事件。</value>
-    <comment>{0} is the EventName property value specified by the user. {1} is the Type we are trying to find an event on.</comment>
-  </data>
   <data name="ChangePropertyActionCannotFindPropertyNameExceptionMessage" xml:space="preserve">
     <value>在類型 {1} 上找不到名稱為 {0} 的屬性。</value>
     <comment>{0} is the PropertyName property value specified by the user. {1} is the Type we are trying to find a property on.</comment>
@@ -34,10 +30,6 @@
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
     <value>類型 {1} 所定義的屬性 {0} 未公開 set 方法，因此無法修改。</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
-  </data>
-  <data name="EventNotSupportedExceptionMessage" xml:space="preserve">
-    <value>不支援事件 {0}。請考慮實作自訂的 IBehavior 以回應這個事件。</value>
-    <comment>{0} is the name of an event.</comment>
   </data>
   <data name="GoToStateActionTargetHasNoStateGroups" xml:space="preserve">
     <value>目標 {0} 未定義任何 VisualStateGroups。</value>

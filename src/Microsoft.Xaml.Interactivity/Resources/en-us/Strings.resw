@@ -136,10 +136,6 @@
   <data name="NonBehaviorAddedToBehaviorCollectionExceptionMessage" xml:space="preserve">
     <value>Only IBehavior types are supported in a BehaviorCollection.</value>
   </data>
-  <data name="CannotFindEventNameExceptionMessage" xml:space="preserve">
-    <value>Cannot find an event named {0} on type {1}.</value>
-    <comment>{0} is the EventName property value specified by the user. {1} is the Type we are trying to find an event on.</comment>
-  </data>
   <data name="ChangePropertyActionCannotFindPropertyNameExceptionMessage" xml:space="preserve">
     <value>Cannot find a property named {0} on type {1}.</value>
     <comment>{0} is the PropertyName property value specified by the user. {1} is the Type we are trying to find a property on.</comment>
@@ -155,10 +151,6 @@
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
     <value>Property {0} defined by type {1} does not expose a set method and therefore cannot be modified.</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
-  </data>
-  <data name="EventNotSupportedExceptionMessage" xml:space="preserve">
-    <value>Event {0} is not supported. Consider implementing a custom IBehavior to respond to this event.</value>
-    <comment>{0} is the name of an event.</comment>
   </data>
   <data name="GoToStateActionTargetHasNoStateGroups" xml:space="preserve">
     <value>Target {0} does not define any VisualStateGroups.</value>
