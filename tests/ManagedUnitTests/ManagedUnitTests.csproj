@@ -30,6 +30,16 @@
     <DefineConstants>$(DefineConstants);NETFX_CORE;WINDOWS_UWP</DefineConstants>
   </PropertyGroup>
 
+  <!--
+    The Microsoft.Testing.Extensions.PackagedApp.MSBuild package adds a source file to this app (ClassicUwpMtpBootstrap.cs, from the NuGet
+    cache, as it is a uap project) that breaks two of the code style rules enforced in the build (IDE0008 and IDE0300). It is not ours and
+    is outside of the repo, so the .editorconfig can't reach it: these two rules are turned off for this app until it is fixed upstream,
+    see https://github.com/microsoft/testfx/issues/12999. The other test apps analyze the same shared tests with them.
+  -->
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);IDE0008;IDE0300</NoWarn>
+  </PropertyGroup>
+
   <ItemGroup>
     <ApplicationDefinition Include="UnitTestApp.xaml">
       <Generator>MSBuild:Compile</Generator>

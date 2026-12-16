@@ -23,6 +23,17 @@
     <AnalysisLevel>latest</AnalysisLevel>
 
     <!--
+      Enable all IDExxxx code-style rules and enforce them during build, for every project (the shipped ones, the tests and the sample).
+      The severity set in the .editorconfig file wins over this, so that is where the rules that don't apply to this repo are turned off
+      (with a comment explaining why). The analyzers only run in the SDK-style projects (the Uwp and WinUI libraries, the WinUI and modern UWP test
+      apps, the sample) and in the legacy UWP test app (it uses MSBuild.Sdk.Extras). The legacy uap10.0 library and DesignTools are old-style projects
+      that don't get them: the shared code they compile is analyzed through the Uwp and WinUI projects.
+      Unlike CsWinRT, this is not limited to the shipped projects: the tests and the sample are at 0 warnings too, so they are enforced as well.
+    -->
+    <AnalysisLevelStyle>latest-all</AnalysisLevelStyle>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!--
       Enable the compiler strict mode (see https://www.meziantou.net/csharp-compiler-strict-mode.htm).
       This (poorly documented) mode enables additional warnings for incorrect usages of some features.
       For instance, this will warn when using the == operator to compare a struct with a null literal.
