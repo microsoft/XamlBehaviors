@@ -60,7 +60,7 @@ internal static class DataBindingHelper
 #if NET8_0_OR_GREATER
         [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)]
 #endif
-        Type type)
+        Type? type)
     {
         List<DependencyProperty> propertyList = [];
 

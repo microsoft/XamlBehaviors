@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 #if NET8_0_OR_GREATER
 using WinRT;
@@ -34,9 +35,10 @@ internal static class TypeConverterHelper
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(ContentControl))]
 #endif
-    public static Object Convert(string value, string destinationTypeFullName)
+    public static Object? Convert(string value, [NotNull] string? destinationTypeFullName)
     {
-        if (string.IsNullOrEmpty(destinationTypeFullName))
+        // A pattern is used and not string.IsNullOrEmpty, as the legacy BCL has no annotations that make it narrow the name
+        if (destinationTypeFullName is null or "")
         {
             throw new ArgumentNullException(nameof(destinationTypeFullName));
         }

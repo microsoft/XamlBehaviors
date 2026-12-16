@@ -22,10 +22,10 @@ internal interface IVisualTreeHelper
     /// The object for which to get the parent object.
     /// </param>
     /// <returns>
-    /// The parent object of the reference object in the visual tree.
+    /// The parent object of the reference object in the visual tree, or <see langword="null"/> if it has none.
     /// </returns>
     /// <remarks>
     /// THREAD SAFETY: This method should be called on the object's Dispatcher thread.
     /// </remarks>
-    DependencyObject GetParent(DependencyObject reference);
+    DependencyObject? GetParent(DependencyObject reference);
 }
