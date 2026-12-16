@@ -47,9 +47,9 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
 {
     public List<HookCall> Calls { get; } = [];
 
-    public Action<RecordingBehavior> LoadedAction { get; set; }
+    public Action<RecordingBehavior>? LoadedAction { get; set; }
 
-    public Action<RecordingBehavior> UnloadedAction { get; set; }
+    public Action<RecordingBehavior>? UnloadedAction { get; set; }
 
     public bool ThrowOnLoaded { get; set; }
 

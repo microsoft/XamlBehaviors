@@ -40,7 +40,7 @@ public class StubBehavior : DependencyObject, IBehavior
         Actions = [];
     }
 
-    public DependencyObject AssociatedObject
+    public DependencyObject? AssociatedObject
     {
         get;
         private set;
@@ -58,7 +58,7 @@ public class StubBehavior : DependencyObject, IBehavior
         DetachCount++;
     }
 
-    public IEnumerable<object> Execute(object sender, object parameter)
+    public IEnumerable<object?> Execute(object? sender, object? parameter)
     {
         return Interaction.ExecuteActions(sender, Actions, parameter);
     }
@@ -66,13 +66,13 @@ public class StubBehavior : DependencyObject, IBehavior
 
 public class HookBehavior : Behavior
 {
-    public Action<HookBehavior> AttachedHook
+    public Action<HookBehavior>? AttachedHook
     {
         get;
         set;
     }
 
-    public Action<HookBehavior> DetachingHook
+    public Action<HookBehavior>? DetachingHook
     {
         get;
         set;
@@ -105,25 +105,25 @@ public class HookBehavior : Behavior
 
 public class StubAction : DependencyObject, IAction
 {
-    private readonly object _returnValue;
+    private readonly object? _returnValue;
 
     public StubAction()
     {
         _returnValue = null;
     }
 
-    public StubAction(object returnValue)
+    public StubAction(object? returnValue)
     {
         _returnValue = returnValue;
     }
 
-    public object Sender
+    public object? Sender
     {
         get;
         private set;
     }
 
-    public object Parameter
+    public object? Parameter
     {
         get;
         private set;
@@ -135,7 +135,7 @@ public class StubAction : DependencyObject, IAction
         private set;
     }
 
-    public object Execute(object sender, object parameter)
+    public object? Execute(object? sender, object? parameter)
     {
         ExecuteCount++;
         Sender = sender;
@@ -146,11 +146,11 @@ public class StubAction : DependencyObject, IAction
 
 public class EventObjectStub : DependencyObject
 {
-    public string Name;
+    public string? Name;
 
-    public event EventHandler StubEvent;
+    public event EventHandler? StubEvent;
 
-    public EventObjectStub(string name = null)
+    public EventObjectStub(string? name = null)
     {
         Name = name;
     }
@@ -163,7 +163,7 @@ public class EventObjectStub : DependencyObject
 
 public partial class StubCommand : ICommand
 {
-    public event EventHandler CanExecuteChanged;
+    public event EventHandler? CanExecuteChanged;
 
     protected virtual void OnCanExecuteChanged(EventArgs e)
     {
@@ -176,18 +176,18 @@ public partial class StubCommand : ICommand
         private set;
     }
 
-    public object LastParameter
+    public object? LastParameter
     {
         get;
         private set;
     }
 
-    public bool CanExecute(object parameter)
+    public bool CanExecute(object? parameter)
     {
         return true;
     }
 
-    public void Execute(object parameter)
+    public void Execute(object? parameter)
     {
         ExecutionCount++;
         LastParameter = parameter;
@@ -196,7 +196,7 @@ public partial class StubCommand : ICommand
 
 public partial class NavigableStub : DependencyObject, INavigate
 {
-    public string NavigatedTypeFullName
+    public string? NavigatedTypeFullName
     {
         get;
         private set;

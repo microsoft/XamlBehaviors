@@ -158,25 +158,27 @@ public class EventTriggerBehaviorsTest
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(ItemClickEventArgs))]
 #endif
-    private static object GetClickedItem(object args)
+    private static object GetClickedItem(object? args)
     {
+        Assert.IsNotNull(args, "The parameter should be the event arguments.");
+
         return ((ItemClickEventArgs)args).ClickedItem;
     }
 
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(UIElement))]
 #endif
-    private static UIElement GetContainer(ListViewBase list, int index)
+    private static UIElement? GetContainer(ListViewBase list, int index)
     {
-        return (UIElement)list.ContainerFromIndex(index);
+        return (UIElement?)list.ContainerFromIndex(index);
     }
 
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(ListView))]
 #endif
-    private static ListView FindSuggestionsList(AutoSuggestBox box)
+    private static ListView? FindSuggestionsList(AutoSuggestBox box)
     {
-        return (ListView)FindByName(box, "SuggestionsList");
+        return (ListView?)FindByName(box, "SuggestionsList");
     }
 
     // Finds an element in the template of a control, including the content of its popups (the visual tree doesn't go through those)
@@ -184,7 +186,7 @@ public class EventTriggerBehaviorsTest
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     [DynamicWindowsRuntimeCast(typeof(Popup))]
 #endif
-    private static DependencyObject FindByName(DependencyObject root, string name)
+    private static DependencyObject? FindByName(DependencyObject root, string name)
     {
         if (root is FrameworkElement element && element.Name == name)
         {
@@ -193,7 +195,7 @@ public class EventTriggerBehaviorsTest
 
         if (root is Popup popup && popup.Child != null)
         {
-            DependencyObject fromPopup = FindByName(popup.Child, name);
+            DependencyObject? fromPopup = FindByName(popup.Child, name);
 
             if (fromPopup != null)
             {
@@ -203,7 +205,7 @@ public class EventTriggerBehaviorsTest
 
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
         {
-            DependencyObject found = FindByName(VisualTreeHelper.GetChild(root, i), name);
+            DependencyObject? found = FindByName(VisualTreeHelper.GetChild(root, i), name);
 
             if (found != null)
             {
@@ -251,7 +253,9 @@ public class EventTriggerBehaviorsTest
 
                 box.IsSuggestionListOpen = true;
 
-                ListView list = FindSuggestionsList(box);
+                ListView? list = FindSuggestionsList(box);
+
+                Assert.IsNotNull(list, "The suggestions list should be created.");
 
                 await TestUtilities.WaitUntilAsync(() => GetContainer(list, 1) != null, "The suggestions should be realized.");
 
@@ -286,8 +290,10 @@ public class EventTriggerBehaviorsTest
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(AutoSuggestBoxSuggestionChosenEventArgs))]
 #endif
-    private static object GetSelectedItem(object args)
+    private static object GetSelectedItem(object? args)
     {
+        Assert.IsNotNull(args, "The parameter should be the event arguments.");
+
         return ((AutoSuggestBoxSuggestionChosenEventArgs)args).SelectedItem;
     }
 
@@ -331,14 +337,20 @@ public class EventTriggerBehaviorsTest
 #endif
     private static UIElement GetQueryButton(AutoSuggestBox box)
     {
-        return (UIElement)FindByName(box, "QueryButton");
+        DependencyObject? button = FindByName(box, "QueryButton");
+
+        Assert.IsNotNull(button, "The query button should be created.");
+
+        return (UIElement)button;
     }
 
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(AutoSuggestBoxQuerySubmittedEventArgs))]
 #endif
-    private static string GetQueryText(object args)
+    private static string GetQueryText(object? args)
     {
+        Assert.IsNotNull(args, "The parameter should be the event arguments.");
+
         return ((AutoSuggestBoxQuerySubmittedEventArgs)args).QueryText;
     }
 
@@ -808,8 +820,10 @@ public class EventTriggerBehaviorsTest
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(ItemsViewItemInvokedEventArgs))]
 #endif
-    private static object GetInvokedItem(object args)
+    private static object GetInvokedItem(object? args)
     {
+        Assert.IsNotNull(args, "The parameter should be the event arguments.");
+
         return ((ItemsViewItemInvokedEventArgs)args).InvokedItem;
     }
 
@@ -817,7 +831,7 @@ public class EventTriggerBehaviorsTest
 #if NET8_0_OR_GREATER
     [DynamicWindowsRuntimeCast(typeof(ItemContainer))]
 #endif
-    private static UIElement FindContainer(DependencyObject root, object item)
+    private static UIElement? FindContainer(DependencyObject root, object item)
     {
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
         {
@@ -828,7 +842,7 @@ public class EventTriggerBehaviorsTest
                 return container;
             }
 
-            UIElement nested = FindContainer(child, item);
+            UIElement? nested = FindContainer(child, item);
 
             if (nested != null)
             {
@@ -1073,7 +1087,7 @@ public class EventTriggerBehaviorsTest
     {
         public int ExecuteCount { get; private set; }
 
-        public object Execute(object sender, object parameter)
+        public object? Execute(object? sender, object? parameter)
         {
             ExecuteCount++;
 

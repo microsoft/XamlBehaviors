@@ -177,7 +177,7 @@ public class EventTriggerTest
 
         public bool ThrowOnRegister { get; set; }
 
-        public Action<RecordingEventTrigger, EventObjectStub> RegisterHook { get; set; }
+        public Action<RecordingEventTrigger, EventObjectStub>? RegisterHook { get; set; }
 
         protected override void RegisterEvent(EventObjectStub source)
         {

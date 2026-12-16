@@ -16,7 +16,7 @@ namespace ManagedUnitTests;
 [OSCondition(OperatingSystems.Windows)]
 public class NavigateToPageActionTest
 {
-    private static readonly string TestPageName = typeof(BlankPage).FullName;
+    private static readonly string? TestPageName = typeof(BlankPage).FullName;
 
     [UITestMethod]
     public void Execute_SenderImplementsINavigate_NavigatesToSender()

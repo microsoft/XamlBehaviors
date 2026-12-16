@@ -9,9 +9,11 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Microsoft.VisualStudio.TestTools.UnitTesting.AppContainer;
 using Microsoft.Xaml.Interactivity;
 #if WinUI
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 #else
+using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Controls.Primitives;
 #endif
@@ -120,11 +122,11 @@ public class InteractionTest
         Button button = new();
         Interaction.SetBehaviors(button, [behavior]);
 
-        Interaction.FrameworkElement_Unloaded(button, null);
+        Interaction.FrameworkElement_Unloaded(button, new RoutedEventArgs());
 
         TestUtilities.AssertDetached(behavior);
 
-        Interaction.FrameworkElement_Loaded(button, null);
+        Interaction.FrameworkElement_Loaded(button, new RoutedEventArgs());
 
         Assert.AreEqual(2, behavior.AttachCount, "The behavior should be attached again when the element is loaded.");
         Assert.AreEqual(button, behavior.AssociatedObject, "The behavior should be attached to the element.");
@@ -135,8 +137,8 @@ public class InteractionTest
     {
         Button button = new();
 
-        Interaction.FrameworkElement_Loaded(button, null);
-        Interaction.FrameworkElement_Unloaded(button, null);
+        Interaction.FrameworkElement_Loaded(button, new RoutedEventArgs());
+        Interaction.FrameworkElement_Unloaded(button, new RoutedEventArgs());
 
         Assert.IsNull(button.GetValue(Interaction.BehaviorsProperty), "The Loaded and Unloaded handlers should not create a BehaviorCollection.");
     }
@@ -154,7 +156,7 @@ public class InteractionTest
         TestUtilities.AssertThrowsInvalidOperationException(() => Interaction.SetBehaviors(other, behaviorCollection));
         Assert.AreSame(behaviorCollection, other.GetValue(Interaction.BehaviorsProperty), "The failed assignment should leave the collection set on the second element.");
 
-        Interaction.FrameworkElement_Unloaded(other, null);
+        Interaction.FrameworkElement_Unloaded(other, new RoutedEventArgs());
 
         Assert.AreEqual(owner, behaviorCollection.AssociatedObject, "An element should not detach a collection that is attached to another element.");
         TestUtilities.AssertAttached(behavior, owner);
@@ -172,7 +174,7 @@ public class InteractionTest
         TestUtilities.AssertThrowsInvalidOperationException(() => Interaction.SetBehaviors(other, behaviorCollection));
         Assert.AreSame(behaviorCollection, other.GetValue(Interaction.BehaviorsProperty), "The failed assignment should leave the collection set on the second element.");
 
-        Interaction.FrameworkElement_Loaded(other, null);
+        Interaction.FrameworkElement_Loaded(other, new RoutedEventArgs());
 
         Assert.AreEqual(owner, behaviorCollection.AssociatedObject, "An element should not take over a collection that is attached to another element.");
         TestUtilities.AssertAttached(behavior, owner);
@@ -339,7 +341,7 @@ public class InteractionTest
                 await TestUtilities.WaitUntilAsync(() => loaded && button.IsLoaded, "The element should be loaded.");
 
                 // Simulate an Unloaded event that is raised after the element is already loaded again
-                Interaction.FrameworkElement_Unloaded(button, null);
+                Interaction.FrameworkElement_Unloaded(button, new RoutedEventArgs());
 
                 Assert.AreEqual(0, behavior.DetachCount, "A stale Unloaded event should not detach the behaviors.");
                 Assert.IsNotNull(behavior.AssociatedObject, "The behavior should still be attached.");
@@ -355,7 +357,7 @@ public class InteractionTest
     public void ExecuteActions_NullParameters_ReturnsEmptyEnumerable()
     {
         // Mostly just want to test that this doesn't throw any exceptions.
-        IEnumerable<object> result = Interaction.ExecuteActions(null, null, null);
+        IEnumerable<object?> result = Interaction.ExecuteActions(null, null, null);
 
         Assert.IsNotNull(result);
         Assert.IsEmpty(result, "Calling ExecuteActions with a null ActionCollection should return an empty enumerable.");
@@ -391,7 +393,7 @@ public class InteractionTest
             actions.Add(new StubAction(returnValue));
         }
 
-        List<object> results = [.. Interaction.ExecuteActions(null, actions, null)];
+        List<object?> results = [.. Interaction.ExecuteActions(null, actions, null)];
 
         Assert.HasCount(expectedReturnValues.Length, results, "Should have the same number of results as IActions.");
 

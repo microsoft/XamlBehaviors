@@ -9,18 +9,16 @@ namespace XAMLBehaviorsSample;
 
 internal class ContentDialogPopUp : DependencyObject, IAction
 {
-    private ContentDialogSample samplecd;
-
-    public object Execute(object sender, object parameter)
+    public object? Execute(object? sender, object? parameter)
     {
         // Content dialogs in WinUI 3 must be explicitly associated to a XamlRoot
-        samplecd = new ContentDialogSample { XamlRoot = (sender as UIElement)?.XamlRoot };
-        ShowCD();
+        ContentDialogSample dialog = new() { XamlRoot = (sender as UIElement)?.XamlRoot };
+        ShowCD(dialog);
         return null;
     }
 
-    public async void ShowCD()
+    private static async void ShowCD(ContentDialogSample dialog)
     {
-        _ = await samplecd.ShowAsync();
+        _ = await dialog.ShowAsync();
     }
 }

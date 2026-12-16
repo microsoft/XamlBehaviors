@@ -17,7 +17,7 @@ public sealed partial class CallMethodControl : UserControl, INotifyPropertyChan
         Count = 0;
     }
 
-    public event PropertyChangedEventHandler PropertyChanged;
+    public event PropertyChangedEventHandler? PropertyChanged;
 
     public void IncrementCount()
     {

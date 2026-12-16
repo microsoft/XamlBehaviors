@@ -14,8 +14,6 @@ namespace ManagedUnitTests;
 /// </summary>
 public partial class UnitTestApp : Application
 {
-    private Window _window;
-
     public UnitTestApp()
     {
         this.InitializeComponent();
@@ -29,13 +27,13 @@ public partial class UnitTestApp : Application
         TaskCompletionSource loaded = new();
         content.Loaded += (sender, e) => loaded.TrySetResult();
 
-        _window = new Window { Content = content };
-        _window.Activate();
+        Window window = new() { Content = content };
+        window.Activate();
 
         // This process has already started the application, so the dispatcher for [UITestMethod] has to be set here.
         // Don't use [assembly: WinUITestTarget] in a test app that is its own host, as it would start a second application.
-        UITestMethodAttribute.DispatcherQueue = _window.DispatcherQueue;
-        TestUtilities.Window = _window;
+        UITestMethodAttribute.DispatcherQueue = window.DispatcherQueue;
+        TestUtilities.Window = window;
 
         try
         {
@@ -52,7 +50,7 @@ public partial class UnitTestApp : Application
         finally
         {
             // Closing the window lets the process exit once the tests are done
-            _window.Close();
+            window.Close();
             Exit();
         }
     }
