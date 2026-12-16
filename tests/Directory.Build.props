@@ -21,6 +21,14 @@
       are not a library, so their public types don't need XML documentation, and the missing comments warning is ignored.
     -->
     <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <!--
+      Publishing the tests with Native AOT (PublishAot) reports IL2104 for the assemblies of the MSTest packages (the adapter and the
+      framework extensions), which produce trim warnings themselves. Fixed in testfx main (microsoft/testfx#12792, microsoft/testfx#12844),
+      but not released yet (4.5.3 is the latest): remove this once the MSTest version is bumped to one that includes it. Exactly that warning
+      stays a warning, while any other trimming warning (such as IL2026 for the code of the tests) still fails the Release builds.
+    -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2104</WarningsNotAsErrors>
   </PropertyGroup>
 
 </Project>

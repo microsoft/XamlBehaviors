@@ -17,11 +17,47 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
     <!--
+      Treat all warnings as errors, only in release configurations. This allows the dev inner loop to remain convenient, without errors
+      while testing things out and prototyping things, while still ensuring that all CI runs and official builds (including from PRs)
+      will fail if any warnings are not addressed. This is evaluated here, so it relies on 'Configuration' being a global property
+      (the 'dotnet' CLI, 'msbuild' and Visual Studio all pass it), which is the case for every build that matters: a bare project
+      build has no 'Configuration' yet at this point, and it is Debug by default anyway. Note that this covers the warnings of the compiler,
+      of the analyzers, and of the tasks that honor it (NuGet, ILLink and the Native AOT compiler); the warnings that MSBuild logs by itself
+      (such as the Multilingual App Toolkit one of the legacy project, or APPX4001) are not affected.
+      To check a Debug build too: 'dotnet build -p:TreatWarningsAsErrors=true -p:CodeAnalysisTreatWarningsAsErrors=true'.
+    -->
+    <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
+    <CodeAnalysisTreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</CodeAnalysisTreatWarningsAsErrors>
+
+    <!--
+      NU1900 is the NuGet audit failing to get the vulnerability data (an unreachable feed, as with the network isolation of the official
+      pipeline), which doesn't say anything about the code, so it stays a warning. The advisories themselves (NU1901 to NU1904) still fail the build.
+    -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1900</WarningsNotAsErrors>
+
+    <!--
+      Enable the latest warning wave, which shows additional warnings for invalid language features that are disabled by default.
+      For additional info, see https://docs.microsoft.com/dotnet/csharp/language-reference/compiler-messages/warning-waves.
+    -->
+    <AnalysisLevel>latest</AnalysisLevel>
+
+    <!--
+      Enable all IDExxxx code-style rules and enforce them during build, for every project (the shipped ones, the tests and the sample).
+      The severity set in the .editorconfig file wins over this, so that is where the rules that don't apply to this repo are turned off
+      (with a comment explaining why). The analyzers only run in the SDK-style projects (the Uwp and WinUI libraries, the WinUI and modern UWP test
+      apps, the sample) and in the legacy UWP test app (it uses MSBuild.Sdk.Extras). The legacy uap10.0 library and DesignTools are old-style projects
+      that don't get them: the shared code they compile is analyzed through the Uwp and WinUI projects.
+      Unlike CsWinRT, this is not limited to the shipped projects: the tests and the sample are at 0 warnings too, so they are enforced as well.
+    -->
+    <AnalysisLevelStyle>latest-all</AnalysisLevelStyle>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!--
       Enable the compiler strict mode (see https://www.meziantou.net/csharp-compiler-strict-mode.htm).
       This (poorly documented) mode enables additional warnings for incorrect usages of some features.
       For instance, this will warn when using the == operator to compare a struct with a null literal.
     -->
-    <Features>strict</Features>
+    <Features>$(Features);strict</Features>
 
     <!--
       Generate documentation files. In theory this should only be abled for published, non source generator projects.

@@ -10,7 +10,7 @@
         <description>Easily add interactivity to your WinUI 3 apps using XAML Behaviors. Behaviors encapsulate reusable functionalities for elements that can be easily added to your XAML without the need for more imperative code. This is the managed version for C# WinUI 3 (Windows App SDK) projects.</description>
         <license type="expression">MIT</license>
         <projectUrl>http://go.microsoft.com/fwlink/?LinkID=651678</projectUrl>
-        <iconUrl>http://go.microsoft.com/fwlink/?LinkID=708511</iconUrl>
+        <icon>XAMLInteractiveBehaviors_128x.png</icon>
         <copyright>&#169; Microsoft Corporation. All rights reserved.</copyright>
         <tags>Behavior Action Behaviors Actions Blend Managed C# Interaction Interactivity Interactions WinUI</tags>
         <repository type="git" url="http://go.microsoft.com/fwlink/?LinkID=651678" />
@@ -22,6 +22,7 @@
     </metadata>
 
     <files>
+        <file target="" src="..\assets\XAMLInteractiveBehaviors_128x.png" />
         <file target="lib\net10.0-windows10.0.17763.0\Microsoft.Xaml.Interactivity.dll"                     src="..\src\Microsoft.Xaml.Interactivity.WinUI\bin\Release\net10.0-windows10.0.17763.0\Microsoft.Xaml.Interactivity.dll" />
         <file target="lib\net10.0-windows10.0.17763.0\Microsoft.Xaml.Interactivity.xml"                     src="..\src\Microsoft.Xaml.Interactivity.WinUI\bin\Release\net10.0-windows10.0.17763.0\Microsoft.Xaml.Interactivity.xml" />
         <file target="lib\net10.0-windows10.0.17763.0\Microsoft.Xaml.Interactivity.pri"                     src="..\src\Microsoft.Xaml.Interactivity.WinUI\bin\Release\net10.0-windows10.0.17763.0\Microsoft.Xaml.Interactivity.pri" />
