@@ -51,7 +51,7 @@ public sealed partial class MainPage : Page
 
     private bool CheckLastPage(Type desiredPage)
     {
-        PageStackEntry lastPage = Frame.BackStack.LastOrDefault();
+        PageStackEntry? lastPage = Frame.BackStack.LastOrDefault();
         return lastPage != null && lastPage.SourcePageType.Equals(desiredPage);
     }
 

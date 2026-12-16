@@ -13,22 +13,22 @@ namespace XAMLBehaviorsSample;
 public sealed partial class InvokeCommandControl : UserControl, INotifyPropertyChanged
 {
     public int Count { get; set; }
-    public event PropertyChangedEventHandler PropertyChanged;
+    public event PropertyChangedEventHandler? PropertyChanged;
     public SolidColorBrush darkgreybrush;
     public SolidColorBrush pinkbrush;
 
     public partial class SampleCommand : ICommand
     {
-        public event EventHandler CanExecuteChanged;
+        public event EventHandler? CanExecuteChanged;
 
-        public bool CanExecute(object parameter)
+        public bool CanExecute(object? parameter)
         {
             return true;
         }
 
-        public void Execute(object parameter)
+        public void Execute(object? parameter)
         {
-            CanExecuteChanged(null, null);
+            CanExecuteChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 
@@ -58,18 +58,18 @@ public sealed partial class InvokeCommandControl : UserControl, INotifyPropertyC
         };
     }
 
-    private void UpdateCountCommand_CanExecuteChanged(object sender, EventArgs e)
+    private void UpdateCountCommand_CanExecuteChanged(object? sender, EventArgs e)
     {
         Count++;
         OnPropertyChanged(nameof(Count));
     }
 
-    private void UpdateGreyCommand_CanExecuteChanged(object sender, EventArgs e)
+    private void UpdateGreyCommand_CanExecuteChanged(object? sender, EventArgs e)
     {
         border.Background = darkgreybrush;
     }
 
-    private void UpdatePinkCommand_CanExecuteChanged(object sender, EventArgs e)
+    private void UpdatePinkCommand_CanExecuteChanged(object? sender, EventArgs e)
     {
         border.Background = pinkbrush;
     }
