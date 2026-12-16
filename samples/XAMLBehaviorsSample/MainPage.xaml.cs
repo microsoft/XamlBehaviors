@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -56,7 +56,7 @@ public sealed partial class MainPage : Page
     {
         base.OnNavigatedTo(e);
 
-        if(CheckLastPage(typeof (NavigatePageSample)))
+        if (CheckLastPage(typeof(NavigatePageSample)))
         {
             tabView.SelectedIndex = 1;
             ActionsContent.Children.Clear();

@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft. All rights reserved.
+// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System;
@@ -29,11 +29,11 @@ namespace Microsoft.Xaml.Interactivity;
 /// An action that will play a sound to completion.
 /// </summary>
 /// <remarks>
-/// This action is intended for use with short sound effects that don't need to be stopped or controlled. If you are trying 
+/// This action is intended for use with short sound effects that don't need to be stopped or controlled. If you are trying
 /// to create a music player or game, it may not meet your needs.
 /// </remarks>
 public sealed class PlaySoundAction : DependencyObject, IAction
-{        
+{
     private readonly DispatcherQueue _queue = DispatcherQueue.GetForCurrentThread();
 
     private const string MsAppXSchemeFormatString = "ms-appx:///{0}";
@@ -175,6 +175,6 @@ public sealed class PlaySoundAction : DependencyObject, IAction
         {
             // In WinUI3 the Media events are called on a background thread, so ensure we're on the UI thread to modify our popup container.
             _queue.TryEnqueue(DispatcherQueuePriority.Normal, closePopupImpl);
-        }            
-    }        
+        }
+    }
 }

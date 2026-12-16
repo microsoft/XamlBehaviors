@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft. All rights reserved.
+// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using Microsoft.Xaml.Interactivity.Utility;
@@ -44,7 +44,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
         new PropertyMetadata(null));
 
     /// <summary>
-    /// Initializes a new instance of the NavigateToPageAction class. 
+    /// Initializes a new instance of the NavigateToPageAction class.
     /// </summary>
     public NavigateToPageAction()
         : this(new UwpVisualTreeHelper())
@@ -52,7 +52,7 @@ public sealed class NavigateToPageAction : DependencyObject, IAction
     }
 
     /// <summary>
-    /// Initializes a new instance of the NavigateToPageAction class. 
+    /// Initializes a new instance of the NavigateToPageAction class.
     /// </summary>
     /// <param name="visualTreeHelper">
     /// IVisualTreeHelper implementation to use when searching the tree for an

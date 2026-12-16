@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft. All rights reserved.
+// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Windows.Input;
@@ -14,7 +14,7 @@ using Windows.UI.Xaml.Data;
 namespace Microsoft.Xaml.Interactivity;
 
 /// <summary>
-/// Executes a specified <see cref="global::System.Windows.Input.ICommand"/> when invoked. 
+/// Executes a specified <see cref="global::System.Windows.Input.ICommand"/> when invoked.
 /// </summary>
 public sealed class InvokeCommandAction : DependencyObject, IAction
 {

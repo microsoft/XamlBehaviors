@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft. All rights reserved.
+// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System;
@@ -111,7 +111,7 @@ public static class VisualStateUtilities
 
         if (VisualStateUtilities.HasVisualStateGroupsDefined(element))
         {
-            // Once we've found such an element, use the VisualTreeHelper to get it's parent. For most elements the two are the 
+            // Once we've found such an element, use the VisualTreeHelper to get it's parent. For most elements the two are the
             // same, but for children of a ControlElement this will give the control that contains the template.
             Control templatedParent = VisualTreeHelper.GetParent(element) as Control;
 
