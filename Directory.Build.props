@@ -28,7 +28,8 @@
       However, this is always enabled to work around https://github.com/dotnet/roslyn/issues/41640. Until that's fixed,
       source generators will also produce an .xml file with their documentation. Note that this doesn't really impact
       NuGet packages, since the analyzer binaries are packed manually after build, so the .xml files aren't included.
-      The sample project opts out of this in its own .csproj, as it doesn't need documentation for its public types.
+      The tests and the sample ignore the missing documentation warning (CS1591), as they don't need documentation for their
+      public types, but need the file for the compiler to report IDE0005 (unnecessary usings).
       Once that issue is fixed, this should be moved down to the src\ specific .props file again, and otherwise disabled.
     -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

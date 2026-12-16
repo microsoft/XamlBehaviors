@@ -10,8 +10,11 @@
     <UseWinUI>true</UseWinUI>
     <EnableMsixTooling>true</EnableMsixTooling>
 
-    <!-- The sample is not a library, so its public types don't need XML documentation -->
-    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!--
+      The root props generate the documentation file, which the compiler needs to report IDE0005 (unnecessary usings). The sample
+      is not a library, so its public types don't need XML documentation, and the missing comments warning is ignored.
+    -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <Content Include="Assets\Cheer.mp3" />
