@@ -44,7 +44,7 @@
     <comment>{0} is an element name and could be an empty string.</comment>
   </data>
   <data name="InvalidLeftOperand" xml:space="preserve">
-    <value>A propriedade Binding do tipo {0} não pode ser usada com o operador {2}.</value>
+    <value>A propriedade Binding do tipo {0} não pode ser usada com o operador {1}.</value>
     <comment>{0} is the type of the DataTriggerBehavior.Binding property specified by the user. {1} is one of the ComparisonConditionType enum values.</comment>
   </data>
   <data name="InvalidOperands" xml:space="preserve">
