@@ -9,9 +9,6 @@
   -->
   <PropertyGroup>
     <AssemblyName>ManagedUnitTests</AssemblyName>
-
-    <!-- Temporary: nullable reference types are enabled for the tests by one of the next commits -->
-    <Nullable>disable</Nullable>
     <SignAssembly>true</SignAssembly>
     <DelaySign>false</DelaySign>
     <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)..\key\Behaviors.snk</AssemblyOriginatorKeyFile>

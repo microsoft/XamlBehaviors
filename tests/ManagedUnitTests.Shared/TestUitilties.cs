@@ -31,7 +31,11 @@ public static class TestUtilities
     /// <summary>
     /// Gets or sets the test window, whose <see cref="XamlRoot"/> a <see cref="Popup"/> needs to be opened.
     /// </summary>
-    public static Window Window { get; set; }
+    public static Window Window
+    {
+        get => field ?? throw new InvalidOperationException("The test window has not been created yet.");
+        set;
+    }
 #endif
 
     /// <summary>
@@ -47,7 +51,7 @@ public static class TestUtilities
     /// <summary>
     /// Gets a sender to pass to actions that open a popup. A popup in WinUI can only be opened with a <see cref="XamlRoot"/>.
     /// </summary>
-    public static object GetPopupSender()
+    public static object? GetPopupSender()
     {
 #if WinUI
         return Window.Content;
@@ -90,10 +94,10 @@ public static class TestUtilities
     /// </summary>
     public static Task RunOnUIThreadAsync(Func<Task> action)
     {
-        TaskCompletionSource<object> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        TaskCompletionSource<object?> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
 #if WinUI
-        bool enqueued = UITestMethodAttribute.DispatcherQueue.TryEnqueue(async () =>
+        bool enqueued = UITestMethodAttribute.DispatcherQueue is { } dispatcherQueue && dispatcherQueue.TryEnqueue(async () =>
 #else
         _ = CoreApplication.MainView.CoreWindow.Dispatcher.RunAsync(CoreDispatcherPriority.Normal, async () =>
 #endif

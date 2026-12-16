@@ -61,7 +61,8 @@ public class BehaviorCollectionTest
     public void VectorChanged_AddWhileAttached_AllAttached()
     {
         BehaviorCollection behaviorCollection = [];
-        behaviorCollection.Attach(new Button());
+        Button button = new();
+        behaviorCollection.Attach(button);
 
         behaviorCollection.Add(new StubBehavior());
         behaviorCollection.Add(new StubBehavior());
@@ -69,7 +70,7 @@ public class BehaviorCollectionTest
 
         foreach (StubBehavior stub in behaviorCollection.Cast<StubBehavior>())
         {
-            TestUtilities.AssertAttached(stub, behaviorCollection.AssociatedObject);
+            TestUtilities.AssertAttached(stub, button);
         }
     }
 
@@ -77,7 +78,8 @@ public class BehaviorCollectionTest
     public void VectorChanged_ReplaceWhileAttached_OldDetachedNewAttached()
     {
         BehaviorCollection behaviorCollection = [];
-        behaviorCollection.Attach(new Button());
+        Button button = new();
+        behaviorCollection.Attach(button);
 
         StubBehavior first = new();
         behaviorCollection.Add(first);
@@ -88,7 +90,7 @@ public class BehaviorCollectionTest
 
         TestUtilities.AssertDetached(first);
 
-        TestUtilities.AssertAttached(second, behaviorCollection.AssociatedObject);
+        TestUtilities.AssertAttached(second, button);
     }
 
 
@@ -184,7 +186,8 @@ public class BehaviorCollectionTest
             new StubBehavior(),
         ];
 
-        behaviorCollection.Attach(null);
+        // Null is outside of the contract of Attach, but it is still handled (as a no-op while detached), which is what this verifies
+        behaviorCollection.Attach(null!);
 
         foreach (StubBehavior stub in behaviorCollection.Cast<StubBehavior>())
         {
@@ -209,7 +212,8 @@ public class BehaviorCollectionTest
 
         behaviorCollection.Attach(new Button());
 
-        TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection.Attach(null));
+        // Null is outside of the contract of Attach, but it is still rejected when the collection is already attached, which is what this verifies
+        TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection.Attach(null!));
     }
 
     [UITestMethod]
@@ -724,7 +728,7 @@ public class BehaviorCollectionTest
     public void Detach_Attached_CollectionAssociatedObjectAvailableInOnDetaching()
     {
         Button button = new();
-        DependencyObject seen = null;
+        DependencyObject? seen = null;
         HookBehavior behavior = new();
         BehaviorCollection behaviorCollection = [behavior];
         behavior.DetachingHook = _ => seen = behaviorCollection.AssociatedObject;
