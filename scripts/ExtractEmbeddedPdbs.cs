@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 // Extracts the embedded portable PDB of each given assembly into a standalone .pdb next to it, so the official symbol archive
 // (which only picks up .pdb files) can index it. The modern projects use DebugType=embedded and run this after continuous
 // integration builds, from scripts\Microsoft.Xaml.Behaviors.Symbols.targets.

@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 using System;
 using System.Linq;
 using Microsoft.UI.Xaml;
@@ -11,24 +14,24 @@ namespace XAMLBehaviorsSample;
 /// </summary>
 public sealed partial class MainPage : Page
 {
-    DataTriggerControl _datatrigger;
-    EventTriggerControl _eventtrigger;
-    IncrementalUpdateControl _incrementaltrigger;
+    private readonly DataTriggerControl _datatrigger;
+    private EventTriggerControl _eventtrigger;
+    private readonly IncrementalUpdateControl _incrementaltrigger;
 
-    CallMethodControl _callmethodaction;
-    GoToStateControl _gotostateaction;
-    ChangePropertyControl _changepropertyaction;
-    ControlStoryboardControl _controlstoryboardaction;
-    PlaySoundControl _playsoundaction;
-    NavigateToPageControl _navigatetopageaction;
-    InvokeCommandControl _invokecommandaction;
+    private readonly CallMethodControl _callmethodaction;
+    private readonly GoToStateControl _gotostateaction;
+    private readonly ChangePropertyControl _changepropertyaction;
+    private readonly ControlStoryboardControl _controlstoryboardaction;
+    private readonly PlaySoundControl _playsoundaction;
+    private readonly NavigateToPageControl _navigatetopageaction;
+    private readonly InvokeCommandControl _invokecommandaction;
 
-    CustomBehaviorControl _custombehavioraction;
-    CustomActionControl _customactionaction;
+    private readonly CustomBehaviorControl _custombehavioraction;
+    private readonly CustomActionControl _customactionaction;
 
     public MainPage()
     {
-        this.InitializeComponent();
+        InitializeComponent();
 
         _datatrigger = new DataTriggerControl();
         _eventtrigger = new EventTriggerControl();
@@ -48,8 +51,8 @@ public sealed partial class MainPage : Page
 
     private bool CheckLastPage(Type desiredPage)
     {
-        var lastPage = Frame.BackStack.LastOrDefault();
-        return (lastPage != null && lastPage.SourcePageType.Equals(desiredPage)) ? true : false;
+        PageStackEntry lastPage = Frame.BackStack.LastOrDefault();
+        return lastPage != null && lastPage.SourcePageType.Equals(desiredPage);
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)

@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -18,12 +18,13 @@ using Windows.UI.Xaml.Media;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class ElementLoadStateTest
 {
     [UITestMethod]
     public void IsInLiveTree_ElementWithoutParent_False()
     {
-        Button button = new Button();
+        Button button = new();
 
         Assert.IsFalse(ElementLoadState.IsInLiveTree(button));
     }
@@ -31,8 +32,8 @@ public class ElementLoadStateTest
     [UITestMethod]
     public void IsInLiveTree_ChildOfElementNotInLiveTree_False()
     {
-        StackPanel parent = new StackPanel();
-        Button child = new Button();
+        StackPanel parent = new();
+        Button child = new();
         parent.Children.Add(child);
 
         Assert.IsFalse(ElementLoadState.IsInLiveTree(child), "The element is not in the live tree.");
@@ -49,7 +50,7 @@ public class ElementLoadStateTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
+            Button button = new();
             bool loaded = false;
             bool unloaded = false;
             button.Loaded += (sender, args) => loaded = true;
@@ -83,8 +84,8 @@ public class ElementLoadStateTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            StackPanel parent = new StackPanel();
-            Button child = new Button();
+            StackPanel parent = new();
+            Button child = new();
             parent.Children.Add(child);
 
             bool loaded = false;
@@ -123,7 +124,7 @@ public class ElementLoadStateTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
+            Button button = new();
             bool loaded = false;
 
             // The event is only pending for an element that has a handler for it
@@ -159,8 +160,8 @@ public class ElementLoadStateTest
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
             // The panel is not in the live tree, so its children are not either
-            StackPanel panel = new StackPanel();
-            Button child = new Button();
+            StackPanel panel = new();
+            Button child = new();
             panel.Children.Add(child);
 
             Assert.IsNull(child.Parent, "The logical parent is not returned for an element that is not in the live tree.");
@@ -195,8 +196,8 @@ public class ElementLoadStateTest
     [UITestMethod]
     public void HasRaisedLoaded_ChildOfElementNotInLiveTree_False()
     {
-        StackPanel parent = new StackPanel();
-        Button child = new Button();
+        StackPanel parent = new();
+        Button child = new();
         child.Loaded += (sender, args) => { };
         parent.Children.Add(child);
 

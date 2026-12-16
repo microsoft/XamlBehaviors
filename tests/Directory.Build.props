@@ -16,8 +16,11 @@
     <!-- The library is not signed in local builds, which the signed test assemblies warn about -->
     <NoWarn>$(NoWarn);CS8002</NoWarn>
 
-    <!-- The tests are not a library, so their public types don't need XML documentation -->
-    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!--
+      The root props generate the documentation file, which the compiler needs to report IDE0005 (unnecessary usings). The tests
+      are not a library, so their public types don't need XML documentation, and the missing comments warning is ignored.
+    -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
 
 </Project>

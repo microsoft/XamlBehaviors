@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 using System;
 using System.Collections.Generic;
 using System.Windows.Input;
@@ -5,13 +8,9 @@ using Microsoft.Xaml.Interactivity;
 #if WinUI
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Navigation;
 #else
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Data;
-using Windows.UI.Xaml.Navigation;
 #endif
 
 namespace ManagedUnitTests;
@@ -38,7 +37,7 @@ public class StubBehavior : DependencyObject, IBehavior
 
     public StubBehavior()
     {
-        this.Actions = new ActionCollection();
+        Actions = [];
     }
 
     public DependencyObject AssociatedObject
@@ -49,19 +48,19 @@ public class StubBehavior : DependencyObject, IBehavior
 
     public void Attach(DependencyObject dependencyObject)
     {
-        this.AssociatedObject = dependencyObject;
-        this.AttachCount++;
+        AssociatedObject = dependencyObject;
+        AttachCount++;
     }
 
     public void Detach()
     {
-        this.AssociatedObject = null;
-        this.DetachCount++;
+        AssociatedObject = null;
+        DetachCount++;
     }
 
     public IEnumerable<object> Execute(object sender, object parameter)
     {
-        return Interaction.ExecuteActions(sender, this.Actions, parameter);
+        return Interaction.ExecuteActions(sender, Actions, parameter);
     }
 }
 
@@ -93,14 +92,14 @@ public class HookBehavior : Behavior
 
     protected override void OnAttached()
     {
-        this.OnAttachedCount++;
-        this.AttachedHook?.Invoke(this);
+        OnAttachedCount++;
+        AttachedHook?.Invoke(this);
     }
 
     protected override void OnDetaching()
     {
-        this.OnDetachingCount++;
-        this.DetachingHook?.Invoke(this);
+        OnDetachingCount++;
+        DetachingHook?.Invoke(this);
     }
 }
 
@@ -110,12 +109,12 @@ public class StubAction : DependencyObject, IAction
 
     public StubAction()
     {
-        this._returnValue = null;
+        _returnValue = null;
     }
 
     public StubAction(object returnValue)
     {
-        this._returnValue = returnValue;
+        _returnValue = returnValue;
     }
 
     public object Sender
@@ -138,10 +137,10 @@ public class StubAction : DependencyObject, IAction
 
     public object Execute(object sender, object parameter)
     {
-        this.ExecuteCount++;
-        this.Sender = sender;
-        this.Parameter = parameter;
-        return this._returnValue;
+        ExecuteCount++;
+        Sender = sender;
+        Parameter = parameter;
+        return _returnValue;
     }
 }
 
@@ -149,205 +148,17 @@ public class EventObjectStub : DependencyObject
 {
     public string Name;
 
-    public delegate void IntEventHandler(int i);
-
     public event EventHandler StubEvent;
-    public event EventHandler StubEvent2;
-    public event IntEventHandler IntEvent;
-    public event EventHandler Click;
 
     public EventObjectStub(string name = null)
     {
-        this.Name = name;
+        Name = name;
     }
 
     public void FireStubEvent()
     {
-        if (this.StubEvent != null)
-        {
-            this.StubEvent.Invoke(this, new EventArgs());
-        }
+        StubEvent?.Invoke(this, new EventArgs());
     }
-
-    public void FireClickEvent()
-    {
-        if (this.Click != null)
-        {
-            this.Click.Invoke(this, new EventArgs());
-        }
-    }
-
-    public void FireStubEvent2()
-    {
-        if (this.StubEvent2 != null)
-        {
-            this.StubEvent2(this, new EventArgs());
-        }
-    }
-
-    public void FireIntEvent()
-    {
-        if (this.IntEvent != null)
-        {
-            this.IntEvent(0);
-        }
-    }
-}
-
-public class ClrEventClassStub
-{
-    public event EventHandler Event;
-    public static readonly string EventName = "Event";
-
-    public void Fire()
-    {
-        if (this.Event != null)
-        {
-            this.Event(this, EventArgs.Empty);
-        }
-    }
-}
-
-public class ChangePropertyActionTargetStub
-{
-    public const string DoublePropertyName = "DoubleProperty";
-    public const string StringPropertyName = "StringProperty";
-    public const string ObjectPropertyName = "ObjectProperty";
-    public const string AdditivePropertyName = "AdditiveProperty";
-    public const string WriteOnlyPropertyName = "WriteOnlyProperty";
-
-    public double DoubleProperty
-    {
-        get;
-        set;
-    }
-
-    public string StringProperty
-    {
-        get;
-        set;
-    }
-
-    public object ObjectProperty
-    {
-        get;
-        set;
-    }
-
-    public object WriteOnlyProperty
-    {
-        set
-        {
-        }
-    }
-}
-
-public partial class NavigateToPageActionTargetStub : Frame
-{
-    public bool HasNavigated
-    {
-        get;
-        private set;
-    }
-
-    public object LastParameter
-    {
-        get;
-        private set;
-    }
-
-    public new bool Navigate(Type sourcePageType)
-    {
-        this.HasNavigated = true;
-        return true;
-    }
-
-    public new bool Navigate(Type sourcePageType, object parameter)
-    {
-        this.HasNavigated = true;
-        this.LastParameter = parameter;
-
-        return true;
-    }
-}
-
-public class MethodObjectStub : DependencyObject
-{
-    public string LastMethodCalled
-    {
-        get;
-        private set;
-    }
-
-    public MethodObjectStub()
-    {
-        this.LastMethodCalled = "None";
-    }
-
-    public void UniqueMethodWithNoParameters()
-    {
-        this.LastMethodCalled = "UniqueMethodWithNoParameters";
-    }
-
-    public void DuplicatedMethod()
-    {
-        this.LastMethodCalled = "DuplicatedMethodWithNoParameters";
-    }
-
-    public void DuplicatedMethod(object sender, EventArgs args)
-    {
-        this.LastMethodCalled = "DuplicatedMethodWithEventHandlerSignature";
-    }
-
-    public void DuplicatedMethod(object sender, StubEventArgs args)
-    {
-        this.LastMethodCalled = "DuplicatedMethodWithStubEventArgsSignature";
-    }
-
-    private void AnotherDuplicateMethod()
-    {
-        this.LastMethodCalled = "HiddenAnotherDuplicateMethod";
-    }
-
-    public void AnotherDuplicateMethod(object sender, object args)
-    {
-        this.LastMethodCalled = "AnotherDuplicateMethod";
-    }
-
-    public void AnotherDuplicateMethod(object sender, int args)
-    {
-        this.LastMethodCalled = "AnotherDuplicateMethodWithValueType";
-    }
-
-    public void IndistinguishableWithNullMethod(object sender, Nullable<bool> args)
-    {
-        this.LastMethodCalled = "NullableIndistinguishableWithNullMethod";
-    }
-
-    public void IndistinguishableWithNullMethod(object sender, Button args)
-    {
-        this.LastMethodCalled = "ButtonIndistinguishableWithNullMethod";
-    }
-
-    public void IndistinguishableWithNullMethod(object sender, bool args)
-    {
-        this.LastMethodCalled = "BoolIndistinguishableWithNullMethod";
-    }
-
-    public int IncompatibleReturnType()
-    {
-        this.LastMethodCalled = "IncompatibleReturnType";
-        return 0;
-    }
-
-    public void IncompatibleParameters(double d)
-    {
-        this.LastMethodCalled = "IncompatibleParameters";
-    }
-}
-
-public class StubEventArgs : EventArgs
-{
 }
 
 public partial class StubCommand : ICommand
@@ -378,63 +189,9 @@ public partial class StubCommand : ICommand
 
     public void Execute(object parameter)
     {
-        this.ExecutionCount++;
-        string stringParam = parameter as string;
-        this.LastParameter = parameter;
+        ExecutionCount++;
+        LastParameter = parameter;
     }
-}
-
-public partial class BoolToTestParameterConverter : IValueConverter
-{
-    public object Convert(object value, Type targetType, object parameter, string language)
-    {
-        bool boolValue;
-        bool boolParameter;
-        if (value == null ||
-            !bool.TryParse(value.ToString(), out boolValue) ||
-            !bool.TryParse(parameter.ToString(), out boolParameter))
-        {
-            return null;
-        }
-
-        string convertedValue = boolValue && boolParameter ? "TrueParameter" : "FalseParameter";
-        return convertedValue + language;
-    }
-
-    public object ConvertBack(object value, Type targetType, object parameter, string language)
-    {
-        throw new NotImplementedException();
-    }
-}
-
-public partial class StubFrame : Frame
-{
-    public bool NavigatedTo
-    {
-        get;
-        private set;
-    }
-
-    public object Parameter
-    {
-        get;
-        private set;
-    }
-
-    public StubFrame()
-    {
-        this.Navigated += this.OnNavigated;
-    }
-
-    private void OnNavigated(object sender, NavigationEventArgs e)
-    {
-        this.NavigatedTo = true;
-        this.Parameter = e.Parameter;
-    }
-}
-
-public partial class StubPage : Page
-{
 }
 
 public partial class NavigableStub : DependencyObject, INavigate
@@ -447,19 +204,7 @@ public partial class NavigableStub : DependencyObject, INavigate
 
     public bool Navigate(Type sourcePageType)
     {
-        this.NavigatedTypeFullName = sourcePageType.FullName;
+        NavigatedTypeFullName = sourcePageType.FullName;
         return true;
-    }
-}
-
-public static class BehaviorTestHelper
-{
-    public static T CreateNamedElement<T>(string name) where T : FrameworkElement, new()
-    {
-        T frameworkElement = new T()
-        {
-            Name = name
-        };
-        return frameworkElement;
     }
 }

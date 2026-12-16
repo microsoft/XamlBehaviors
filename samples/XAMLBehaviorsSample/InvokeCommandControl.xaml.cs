@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 using System;
 using System.ComponentModel;
 using System.Windows.Input;
@@ -14,7 +17,7 @@ public sealed partial class InvokeCommandControl : UserControl, INotifyPropertyC
     public SolidColorBrush darkgreybrush;
     public SolidColorBrush pinkbrush;
 
-    public class SampleCommand : ICommand
+    public partial class SampleCommand : ICommand
     {
         public event EventHandler CanExecuteChanged;
 
@@ -35,20 +38,24 @@ public sealed partial class InvokeCommandControl : UserControl, INotifyPropertyC
 
     public InvokeCommandControl()
     {
-        this.InitializeComponent();
+        InitializeComponent();
         UpdateCountCommand = new SampleCommand();
         UpdateGreyCommand = new SampleCommand();
         UpdatePinkCommand = new SampleCommand();
 
-        this.UpdateCountCommand.CanExecuteChanged += UpdateCountCommand_CanExecuteChanged;
-        this.UpdateGreyCommand.CanExecuteChanged += UpdateGreyCommand_CanExecuteChanged;
-        this.UpdatePinkCommand.CanExecuteChanged += UpdatePinkCommand_CanExecuteChanged;
+        UpdateCountCommand.CanExecuteChanged += UpdateCountCommand_CanExecuteChanged;
+        UpdateGreyCommand.CanExecuteChanged += UpdateGreyCommand_CanExecuteChanged;
+        UpdatePinkCommand.CanExecuteChanged += UpdatePinkCommand_CanExecuteChanged;
 
-        this.DataContext = this;
-        darkgreybrush = new SolidColorBrush();
-        darkgreybrush.Color = Color.FromArgb(255, 51, 51, 50);
-        pinkbrush = new SolidColorBrush();
-        pinkbrush.Color = Color.FromArgb(255, 233, 95, 91);
+        DataContext = this;
+        darkgreybrush = new SolidColorBrush
+        {
+            Color = Color.FromArgb(255, 51, 51, 50)
+        };
+        pinkbrush = new SolidColorBrush
+        {
+            Color = Color.FromArgb(255, 233, 95, 91)
+        };
     }
 
     private void UpdateCountCommand_CanExecuteChanged(object sender, EventArgs e)

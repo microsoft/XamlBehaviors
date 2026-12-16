@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 using System.ComponentModel;
 using Microsoft.UI.Xaml.Controls;
 
@@ -9,8 +12,8 @@ public sealed partial class CallMethodControl : UserControl, INotifyPropertyChan
 
     public CallMethodControl()
     {
-        this.InitializeComponent();
-        this.DataContext = this;
+        InitializeComponent();
+        DataContext = this;
         Count = 0;
     }
 

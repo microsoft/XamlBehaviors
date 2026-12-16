@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 using System.Collections.Generic;
 using Microsoft.Xaml.Interactivity.Utility;
 #if WinUI
@@ -14,19 +17,18 @@ namespace ManagedUnitTests;
 /// </summary>
 internal class TestVisualTreeHelper : IVisualTreeHelper
 {
-    private Dictionary<DependencyObject, DependencyObject> _parents = new Dictionary<DependencyObject, DependencyObject>();
+    private readonly Dictionary<DependencyObject, DependencyObject> _parents = [];
 
     public void AddChild(DependencyObject parent, DependencyObject child)
     {
-        this._parents[child] = parent;
+        _parents[child] = parent;
     }
 
     #region IVisualTreeHelper implementation
 
     public DependencyObject GetParent(DependencyObject child)
     {
-        DependencyObject parent;
-        this._parents.TryGetValue(child, out parent);
+        _ = _parents.TryGetValue(child, out DependencyObject parent);
         return parent;
     }
 

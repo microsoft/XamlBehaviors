@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 #if NET8_0_OR_GREATER
@@ -20,20 +20,15 @@ public sealed class SkipOnNativeAotAttribute : ConditionBaseAttribute
     public SkipOnNativeAotAttribute(string reason)
         : base(ConditionMode.Exclude)
     {
-        this.IgnoreMessage = "Not supported on Native AOT: " + reason;
+        IgnoreMessage = "Not supported on Native AOT: " + reason;
     }
 
     public override string GroupName => nameof(SkipOnNativeAotAttribute);
 
-    public override bool IsConditionMet
-    {
-        get
-        {
+    public override bool IsConditionMet =>
 #if NET8_0_OR_GREATER
-            return !RuntimeFeature.IsDynamicCodeSupported;
+        !RuntimeFeature.IsDynamicCodeSupported;
 #else
-            return false;
+        false;
 #endif
-        }
-    }
 }

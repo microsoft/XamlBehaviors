@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -23,6 +23,7 @@ using Windows.UI.Xaml.Markup;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class GoToStateActionTest
 {
     private const string StateName = "TestState";
@@ -31,7 +32,7 @@ public class GoToStateActionTest
     public void Execute_ElementInControlNotInLiveTree_False()
     {
         Grid content = CreateStatefulContent(out _);
-        GoToStateAction action = new GoToStateAction { StateName = StateName, UseTransitions = false };
+        GoToStateAction action = new() { StateName = StateName, UseTransitions = false };
 
         Assert.IsFalse((bool)action.Execute(content, null), "The element is not in the live tree, so the state can't be changed.");
         Assert.IsNull(VisualStateManager.GetVisualStateGroups(content)[0].CurrentState, "The state should not have been set.");
@@ -45,7 +46,7 @@ public class GoToStateActionTest
             Grid content = CreateStatefulContent(out UserControl control);
             bool loaded = false;
             control.Loaded += (sender, args) => loaded = true;
-            GoToStateAction action = new GoToStateAction { StateName = StateName, UseTransitions = false };
+            GoToStateAction action = new() { StateName = StateName, UseTransitions = false };
 
             Popup popup = TestUtilities.CreatePopup(control);
 
@@ -72,7 +73,7 @@ public class GoToStateActionTest
             Grid content = CreateStatefulContent(out UserControl control);
             bool loaded = false;
             control.Loaded += (sender, args) => loaded = true;
-            GoToStateAction action = new GoToStateAction { StateName = StateName, UseTransitions = false };
+            GoToStateAction action = new() { StateName = StateName, UseTransitions = false };
 
             Popup popup = TestUtilities.CreatePopup(control);
 
@@ -103,7 +104,7 @@ public class GoToStateActionTest
             bool unloaded = false;
             control.Loaded += (sender, args) => loaded = true;
             control.Unloaded += (sender, args) => unloaded = true;
-            GoToStateAction action = new GoToStateAction { StateName = StateName, UseTransitions = false };
+            GoToStateAction action = new() { StateName = StateName, UseTransitions = false };
 
             Popup popup = TestUtilities.CreatePopup(control);
 

@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.Collections.Generic;
@@ -15,34 +15,35 @@ using Windows.UI.Xaml.Controls;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class EventTriggerTest
 {
     [UITestMethod]
     public void Attach_RegistersTheEventOnce()
     {
-        EventObjectStub source = new EventObjectStub();
-        RecordingEventTrigger trigger = new RecordingEventTrigger();
+        EventObjectStub source = new();
+        RecordingEventTrigger trigger = new();
 
         trigger.Attach(source);
 
-        Assert.AreEqual(1, trigger.Registered.Count);
+        Assert.HasCount(1, trigger.Registered);
         Assert.AreSame(source, trigger.Registered[0]);
-        Assert.AreEqual(0, trigger.Unregistered.Count);
+        Assert.IsEmpty(trigger.Unregistered);
     }
 
     [UITestMethod]
     public void Detach_UnregistersTheEventOnceWithTheSameSource()
     {
-        EventObjectStub source = new EventObjectStub();
-        RecordingEventTrigger trigger = new RecordingEventTrigger();
-        StubAction action = new StubAction();
+        EventObjectStub source = new();
+        RecordingEventTrigger trigger = new();
+        StubAction action = new();
         trigger.Actions.Add(action);
 
         trigger.Attach(source);
         trigger.Detach();
         trigger.Detach();
 
-        Assert.AreEqual(1, trigger.Unregistered.Count);
+        Assert.HasCount(1, trigger.Unregistered);
         Assert.AreSame(source, trigger.Unregistered[0]);
 
         source.FireStubEvent();
@@ -53,25 +54,25 @@ public class EventTriggerTest
     [UITestMethod]
     public void AttachAndDetachAgain_RegistersAndUnregistersEachTime()
     {
-        EventObjectStub first = new EventObjectStub();
-        EventObjectStub second = new EventObjectStub();
-        RecordingEventTrigger trigger = new RecordingEventTrigger();
+        EventObjectStub first = new();
+        EventObjectStub second = new();
+        RecordingEventTrigger trigger = new();
 
         trigger.Attach(first);
         trigger.Detach();
         trigger.Attach(second);
         trigger.Detach();
 
-        CollectionAssert.AreEqual(new[] { first, second }, trigger.Registered);
-        CollectionAssert.AreEqual(new[] { first, second }, trigger.Unregistered);
+        Assert.AreSequenceEqual([first, second], trigger.Registered);
+        Assert.AreSequenceEqual([first, second], trigger.Unregistered);
     }
 
     [UITestMethod]
     public void Event_ExecutesTheActionsWithTheSenderAndTheArguments()
     {
-        EventObjectStub source = new EventObjectStub();
-        RecordingEventTrigger trigger = new RecordingEventTrigger();
-        StubAction action = new StubAction();
+        EventObjectStub source = new();
+        RecordingEventTrigger trigger = new();
+        StubAction action = new();
         trigger.Actions.Add(action);
 
         trigger.Attach(source);
@@ -79,50 +80,50 @@ public class EventTriggerTest
 
         Assert.AreEqual(1, action.ExecuteCount);
         Assert.AreSame(source, action.Sender);
-        Assert.IsInstanceOfType<EventArgs>(action.Parameter);
+        _ = Assert.IsInstanceOfType<EventArgs>(action.Parameter);
     }
 
     [UITestMethod]
     public void Attach_SourceOfAnotherType_ThrowsAndDetachDoesNotUnregister()
     {
-        RecordingEventTrigger trigger = new RecordingEventTrigger();
+        RecordingEventTrigger trigger = new();
 
         TestUtilities.AssertThrowsInvalidOperationException(() => trigger.Attach(new Border()));
 
-        Assert.AreEqual(0, trigger.Registered.Count);
+        Assert.IsEmpty(trigger.Registered);
 
         trigger.Detach();
 
-        Assert.AreEqual(0, trigger.Unregistered.Count);
+        Assert.IsEmpty(trigger.Unregistered);
     }
 
     [UITestMethod]
     public void Attach_RegisterEventThrows_DetachDoesNotUnregister()
     {
-        RecordingEventTrigger trigger = new RecordingEventTrigger { ThrowOnRegister = true };
+        RecordingEventTrigger trigger = new() { ThrowOnRegister = true };
 
         TestUtilities.AssertThrowsInvalidOperationException(() => trigger.Attach(new EventObjectStub()));
 
-        Assert.AreEqual(1, trigger.Registered.Count);
+        Assert.HasCount(1, trigger.Registered);
 
         trigger.Detach();
 
-        Assert.AreEqual(0, trigger.Unregistered.Count);
+        Assert.IsEmpty(trigger.Unregistered);
     }
 
     [UITestMethod]
     public void Detach_DuringRegisterEvent_UnregistersOnce()
     {
-        EventObjectStub source = new EventObjectStub();
-        StubAction action = new StubAction();
-        RecordingEventTrigger trigger = new RecordingEventTrigger { RegisterHook = (t, s) => t.Detach() };
+        EventObjectStub source = new();
+        StubAction action = new();
+        RecordingEventTrigger trigger = new() { RegisterHook = (t, s) => t.Detach() };
         trigger.Actions.Add(action);
 
         trigger.Attach(source);
 
         Assert.IsNull(trigger.AssociatedObject);
-        Assert.AreEqual(1, trigger.Registered.Count);
-        Assert.AreEqual(1, trigger.Unregistered.Count, "The registration made while the trigger was detached should be undone.");
+        Assert.HasCount(1, trigger.Registered);
+        Assert.HasCount(1, trigger.Unregistered, "The registration made while the trigger was detached should be undone.");
 
         source.FireStubEvent();
 
@@ -130,16 +131,16 @@ public class EventTriggerTest
 
         trigger.Detach();
 
-        Assert.AreEqual(1, trigger.Unregistered.Count);
+        Assert.HasCount(1, trigger.Unregistered);
     }
 
     [UITestMethod]
     public void DetachAndAttachAgain_DuringRegisterEvent_KeepsOneRegistration()
     {
-        EventObjectStub source = new EventObjectStub();
-        StubAction action = new StubAction();
+        EventObjectStub source = new();
+        StubAction action = new();
         bool reattached = false;
-        RecordingEventTrigger trigger = new RecordingEventTrigger();
+        RecordingEventTrigger trigger = new();
         trigger.Actions.Add(action);
         trigger.RegisterHook = (t, s) =>
         {
@@ -154,8 +155,8 @@ public class EventTriggerTest
         trigger.Attach(source);
 
         Assert.AreSame(source, trigger.AssociatedObject);
-        Assert.AreEqual(2, trigger.Registered.Count);
-        Assert.AreEqual(1, trigger.Unregistered.Count, "The outer registration was made before the trigger was attached again, so it is undone.");
+        Assert.HasCount(2, trigger.Registered);
+        Assert.HasCount(1, trigger.Unregistered, "The outer registration was made before the trigger was attached again, so it is undone.");
 
         source.FireStubEvent();
 
@@ -164,15 +165,15 @@ public class EventTriggerTest
         trigger.Detach();
         source.FireStubEvent();
 
-        Assert.AreEqual(2, trigger.Unregistered.Count);
+        Assert.HasCount(2, trigger.Unregistered);
         Assert.AreEqual(1, action.ExecuteCount);
     }
 
     public sealed class RecordingEventTrigger : EventTrigger<EventObjectStub>
     {
-        public List<EventObjectStub> Registered { get; } = new List<EventObjectStub>();
+        public List<EventObjectStub> Registered { get; } = [];
 
-        public List<EventObjectStub> Unregistered { get; } = new List<EventObjectStub>();
+        public List<EventObjectStub> Unregistered { get; } = [];
 
         public bool ThrowOnRegister { get; set; }
 
@@ -180,21 +181,21 @@ public class EventTriggerTest
 
         protected override void RegisterEvent(EventObjectStub source)
         {
-            this.Registered.Add(source);
+            Registered.Add(source);
 
-            if (this.ThrowOnRegister)
+            if (ThrowOnRegister)
             {
                 throw new InvalidOperationException("RegisterEvent failed.");
             }
 
-            source.StubEvent += this.OnEvent;
-            this.RegisterHook?.Invoke(this, source);
+            source.StubEvent += OnEvent;
+            RegisterHook?.Invoke(this, source);
         }
 
         protected override void UnregisterEvent(EventObjectStub source)
         {
-            this.Unregistered.Add(source);
-            source.StubEvent -= this.OnEvent;
+            Unregistered.Add(source);
+            source.StubEvent -= OnEvent;
         }
     }
 }

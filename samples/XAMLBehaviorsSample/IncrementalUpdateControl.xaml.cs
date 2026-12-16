@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 using System.Collections.Generic;
 using Microsoft.UI.Xaml.Controls;
 
@@ -8,8 +11,8 @@ public sealed partial class IncrementalUpdateControl : UserControl
     public List<ItemSample> Items;
     public IncrementalUpdateControl()
     {
-        this.InitializeComponent();
-        Items = new List<ItemSample>();
+        InitializeComponent();
+        Items = [];
         gridViewSample.ItemsSource = Items;
         for (int i = 1; i <= 100; i++)
         {

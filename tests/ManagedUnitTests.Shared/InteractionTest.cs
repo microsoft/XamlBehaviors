@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System.Collections.Generic;
 using System.Linq;
@@ -19,20 +19,23 @@ using Windows.UI.Xaml.Controls.Primitives;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class InteractionTest
 {
     [UITestMethod]
     public void SetBehaviors_MultipleBehaviors_AllAttached()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
+        BehaviorCollection behaviorCollection =
+        [
+            new StubBehavior(),
+            new StubBehavior(),
+            new StubBehavior(),
+        ];
 
-        Button button = new Button();
+        Button button = new();
         Interaction.SetBehaviors(button, behaviorCollection);
 
-        foreach (StubBehavior behavior in behaviorCollection)
+        foreach (StubBehavior behavior in behaviorCollection.Cast<StubBehavior>())
         {
             Assert.AreEqual(1, behavior.AttachCount, "Should only have called Attach once.");
             Assert.AreEqual(0, behavior.DetachCount, "Should not have called Detach.");
@@ -43,13 +46,13 @@ public class InteractionTest
     [UITestMethod]
     public void SetBehaviors_MultipleSets_DoesNotReattach()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection() { new StubBehavior() };
+        BehaviorCollection behaviorCollection = [new StubBehavior()];
 
-        Button button = new Button();
+        Button button = new();
         Interaction.SetBehaviors(button, behaviorCollection);
         Interaction.SetBehaviors(button, behaviorCollection);
 
-        foreach (StubBehavior behavior in behaviorCollection)
+        foreach (StubBehavior behavior in behaviorCollection.Cast<StubBehavior>())
         {
             Assert.AreEqual(1, behavior.AttachCount, "Should only have called Attach once.");
         }
@@ -58,13 +61,13 @@ public class InteractionTest
     [UITestMethod]
     public void SetBehaviors_CollectionThenNull_DeatchCollection()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection() { new StubBehavior() };
+        BehaviorCollection behaviorCollection = [new StubBehavior()];
 
-        Button button = new Button();
+        Button button = new();
         Interaction.SetBehaviors(button, behaviorCollection);
         Interaction.SetBehaviors(button, null);
 
-        foreach (StubBehavior behavior in behaviorCollection)
+        foreach (StubBehavior behavior in behaviorCollection.Cast<StubBehavior>())
         {
             Assert.AreEqual(1, behavior.DetachCount, "Should only have called Detach once.");
             Assert.IsNull(behavior.AssociatedObject, "AssociatedObject should be null after Detach.");
@@ -76,7 +79,7 @@ public class InteractionTest
     {
         // As long as this doesn't crash/assert, we're good.
 
-        Button button = new Button();
+        Button button = new();
         Interaction.SetBehaviors(button, null);
         Interaction.SetBehaviors(button, null);
         Interaction.SetBehaviors(button, null);
@@ -86,22 +89,24 @@ public class InteractionTest
 
     public void SetBehaviors_ManualDetachThenNull_DoesNotDoubleDetach()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
+        BehaviorCollection behaviorCollection =
+        [
+            new StubBehavior(),
+            new StubBehavior(),
+            new StubBehavior(),
+        ];
 
-        Button button = new Button();
+        Button button = new();
         Interaction.SetBehaviors(button, behaviorCollection);
 
-        foreach (StubBehavior behavior in behaviorCollection)
+        foreach (StubBehavior behavior in behaviorCollection.Cast<StubBehavior>())
         {
             behavior.Detach();
         }
 
         Interaction.SetBehaviors(button, null);
 
-        foreach (StubBehavior behavior in behaviorCollection)
+        foreach (StubBehavior behavior in behaviorCollection.Cast<StubBehavior>())
         {
             Assert.AreEqual(1, behavior.DetachCount, "Setting BehaviorCollection to null should not call Detach on already Detached Behaviors.");
             Assert.IsNull(behavior.AssociatedObject, "AssociatedObject should be null after Detach.");
@@ -111,9 +116,9 @@ public class InteractionTest
     [UITestMethod]
     public void Unloaded_ElementNotLoaded_DetachedAndAttachedAgainOnLoaded()
     {
-        StubBehavior behavior = new StubBehavior();
-        Button button = new Button();
-        Interaction.SetBehaviors(button, new BehaviorCollection() { behavior });
+        StubBehavior behavior = new();
+        Button button = new();
+        Interaction.SetBehaviors(button, [behavior]);
 
         Interaction.FrameworkElement_Unloaded(button, null);
 
@@ -128,7 +133,7 @@ public class InteractionTest
     [UITestMethod]
     public void LoadedAndUnloaded_NoBehaviorCollection_DoNotCreateOne()
     {
-        Button button = new Button();
+        Button button = new();
 
         Interaction.FrameworkElement_Loaded(button, null);
         Interaction.FrameworkElement_Unloaded(button, null);
@@ -139,10 +144,10 @@ public class InteractionTest
     [UITestMethod]
     public void Unloaded_CollectionAttachedToAnotherElement_NotDetached()
     {
-        StubBehavior behavior = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection() { behavior };
-        Button owner = new Button();
-        Button other = new Button();
+        StubBehavior behavior = new();
+        BehaviorCollection behaviorCollection = [behavior];
+        Button owner = new();
+        Button other = new();
         Interaction.SetBehaviors(owner, behaviorCollection);
 
         // Sharing a collection is not supported, but the failed assignment still leaves it set on the second element
@@ -158,10 +163,10 @@ public class InteractionTest
     [UITestMethod]
     public void Loaded_CollectionAttachedToAnotherElement_DoesNotThrow()
     {
-        StubBehavior behavior = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection() { behavior };
-        Button owner = new Button();
-        Button other = new Button();
+        StubBehavior behavior = new();
+        BehaviorCollection behaviorCollection = [behavior];
+        Button owner = new();
+        Button other = new();
         Interaction.SetBehaviors(owner, behaviorCollection);
 
         TestUtilities.AssertThrowsInvalidOperationException(() => Interaction.SetBehaviors(other, behaviorCollection));
@@ -183,13 +188,13 @@ public class InteractionTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubBehavior replaced = new StubBehavior();
-            StubBehavior current = new StubBehavior();
-            StubBehavior cleared = new StubBehavior();
+            Button button = new();
+            StubBehavior replaced = new();
+            StubBehavior current = new();
+            StubBehavior cleared = new();
 
-            Interaction.SetBehaviors(button, new BehaviorCollection() { replaced });
-            Interaction.SetBehaviors(button, new BehaviorCollection() { current });
+            Interaction.SetBehaviors(button, [replaced]);
+            Interaction.SetBehaviors(button, [current]);
 
             int loadedCount = 0;
             int unloadedCount = 0;
@@ -213,7 +218,7 @@ public class InteractionTest
                 Assert.AreEqual(1, replaced.AttachCount, "A replaced collection should not be attached again.");
 
                 Interaction.SetBehaviors(button, null);
-                Interaction.SetBehaviors(button, new BehaviorCollection() { cleared });
+                Interaction.SetBehaviors(button, [cleared]);
                 Interaction.SetBehaviors(button, null);
 
                 popup.IsOpen = false;
@@ -237,9 +242,9 @@ public class InteractionTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubBehavior behavior = new StubBehavior();
-            Interaction.SetBehaviors(button, new BehaviorCollection() { behavior });
+            Button button = new();
+            StubBehavior behavior = new();
+            Interaction.SetBehaviors(button, [behavior]);
 
             bool loaded = false;
             button.Loaded += (sender, args) => loaded = true;
@@ -276,8 +281,8 @@ public class InteractionTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubBehavior behavior = new StubBehavior();
+            Button button = new();
+            StubBehavior behavior = new();
             Interaction.GetBehaviors(button).Add(behavior);
 
             // This is added after the handler in Interaction, so it runs after it
@@ -319,8 +324,8 @@ public class InteractionTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubBehavior behavior = new StubBehavior();
+            Button button = new();
+            StubBehavior behavior = new();
             Interaction.GetBehaviors(button).Add(behavior);
 
             bool loaded = false;
@@ -353,23 +358,20 @@ public class InteractionTest
         IEnumerable<object> result = Interaction.ExecuteActions(null, null, null);
 
         Assert.IsNotNull(result);
-        Assert.AreEqual(0, result.Count(), "Calling ExecuteActions with a null ActionCollection should return an empty enumerable.");
+        Assert.IsEmpty(result, "Calling ExecuteActions with a null ActionCollection should return an empty enumerable.");
     }
 
     [UITestMethod]
     public void ExecuteActions_MultipleActions_AllActionsExecuted()
     {
-        ActionCollection actions = new ActionCollection();
-        actions.Add(new StubAction());
-        actions.Add(new StubAction());
-        actions.Add(new StubAction());
+        ActionCollection actions = [new StubAction(), new StubAction(), new StubAction()];
 
-        Button sender = new Button();
+        Button sender = new();
         string parameterString = "TestString";
 
-        Interaction.ExecuteActions(sender, actions, parameterString);
+        _ = Interaction.ExecuteActions(sender, actions, parameterString);
 
-        foreach (StubAction action in actions)
+        foreach (StubAction action in actions.Cast<StubAction>())
         {
             Assert.AreEqual(1, action.ExecuteCount, "Each IAction should be executed once.");
             Assert.AreEqual(sender, action.Sender, "Sender is passed to the actions.");
@@ -380,18 +382,18 @@ public class InteractionTest
     [UITestMethod]
     public void ExecuteActions_ActionsWithResults_ResultsInActionOrder()
     {
-        string[] expectedReturnValues = { "A", "B", "C" };
+        string[] expectedReturnValues = ["A", "B", "C"];
 
-        ActionCollection actions = new ActionCollection();
+        ActionCollection actions = [];
 
         foreach (string returnValue in expectedReturnValues)
         {
             actions.Add(new StubAction(returnValue));
         }
 
-        List<object> results = Interaction.ExecuteActions(null, actions, null).ToList();
+        List<object> results = [.. Interaction.ExecuteActions(null, actions, null)];
 
-        Assert.AreEqual(expectedReturnValues.Length, results.Count, "Should have the same number of results as IActions.");
+        Assert.HasCount(expectedReturnValues.Length, results, "Should have the same number of results as IActions.");
 
         for (int resultIndex = 0; resultIndex < results.Count; resultIndex++)
         {

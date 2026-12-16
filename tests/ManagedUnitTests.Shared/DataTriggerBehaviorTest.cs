@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -33,6 +33,7 @@ internal enum TestPermissions
 
 [TestClass]
 [SkipOnNativeAot("DataTriggerBehavior is not trim-safe.")]
+[OSCondition(OperatingSystems.Windows)]
 public class DataTriggerBehaviorTest
 {
     [UITestMethod]
@@ -155,7 +156,7 @@ public class DataTriggerBehaviorTest
 
         trigger.Value = "NotAMember";
 
-        Assert.Throws<ArgumentException>(() => trigger.Binding = TestState.Second);
+        _ = Assert.Throws<ArgumentException>(() => trigger.Binding = TestState.Second);
         Assert.AreEqual(0, action.ExecuteCount);
     }
 
@@ -206,7 +207,7 @@ public class DataTriggerBehaviorTest
 
     private static StubAction CreateTrigger(out DataTriggerBehavior trigger)
     {
-        StubAction action = new StubAction();
+        StubAction action = new();
         trigger = new DataTriggerBehavior();
         trigger.Actions.Add(action);
         Interaction.GetBehaviors(new Border()).Add(trigger);

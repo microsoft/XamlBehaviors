@@ -1,12 +1,15 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 using Microsoft.Xaml.Interactivity;
 using System;
 using Microsoft.UI.Xaml;
 
 namespace XAMLBehaviorsSample;
 
-class ContentDialogPopUp : DependencyObject, IAction
+internal class ContentDialogPopUp : DependencyObject, IAction
 {
-    ContentDialogSample samplecd;
+    private ContentDialogSample samplecd;
 
     public object Execute(object sender, object parameter)
     {
@@ -18,6 +21,6 @@ class ContentDialogPopUp : DependencyObject, IAction
 
     public async void ShowCD()
     {
-        await samplecd.ShowAsync();
+        _ = await samplecd.ShowAsync();
     }
 }

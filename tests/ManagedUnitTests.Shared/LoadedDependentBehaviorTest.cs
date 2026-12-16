@@ -1,14 +1,11 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Microsoft.Xaml.Interactivity;
-#if NET8_0_OR_GREATER
-using WinRT;
-#endif
 #if WinUI
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -48,7 +45,7 @@ public sealed class HookException : Exception
 /// </summary>
 public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
 {
-    public List<HookCall> Calls { get; } = new List<HookCall>();
+    public List<HookCall> Calls { get; } = [];
 
     public Action<RecordingBehavior> LoadedAction { get; set; }
 
@@ -59,18 +56,15 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
     public bool ThrowOnUnloaded { get; set; }
 
     // Whether the recorded hooks leave the behavior loaded, as they are strictly paired
-    public bool ReportedLoaded
-    {
-        get { return this.Calls.Count % 2 == 1; }
-    }
+    public bool ReportedLoaded => Calls.Count % 2 == 1;
 
     protected override void OnAssociatedObjectLoaded()
     {
-        this.Record(HookKind.Loaded);
+        Record(HookKind.Loaded);
 
-        this.LoadedAction?.Invoke(this);
+        LoadedAction?.Invoke(this);
 
-        if (this.ThrowOnLoaded)
+        if (ThrowOnLoaded)
         {
             throw new HookException();
         }
@@ -78,11 +72,11 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
 
     protected override void OnAssociatedObjectUnloaded()
     {
-        this.Record(HookKind.Unloaded);
+        Record(HookKind.Unloaded);
 
-        this.UnloadedAction?.Invoke(this);
+        UnloadedAction?.Invoke(this);
 
-        if (this.ThrowOnUnloaded)
+        if (ThrowOnUnloaded)
         {
             throw new HookException();
         }
@@ -90,11 +84,11 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
 
     private void Record(HookKind kind)
     {
-        this.Calls.Add(new HookCall
+        Calls.Add(new HookCall
         {
             Kind = kind,
             ThreadId = Environment.CurrentManagedThreadId,
-            HasAssociatedObject = this.AssociatedObject != null
+            HasAssociatedObject = AssociatedObject != null
         });
     }
 }
@@ -105,7 +99,7 @@ public sealed class LoadedOnlyBehavior : LoadedDependentBehavior<FrameworkElemen
 
     protected override void OnAssociatedObjectLoaded()
     {
-        this.LoadedCount++;
+        LoadedCount++;
     }
 }
 
@@ -115,7 +109,7 @@ public sealed class UnloadedOnlyBehavior : LoadedDependentBehavior<FrameworkElem
 
     protected override void OnAssociatedObjectUnloaded()
     {
-        this.UnloadedCount++;
+        UnloadedCount++;
     }
 }
 
@@ -125,16 +119,17 @@ public sealed class ButtonOnlyBehavior : LoadedDependentBehavior<Button>
 
     protected override void OnAssociatedObjectLoaded()
     {
-        this.HookCount++;
+        HookCount++;
     }
 
     protected override void OnAssociatedObjectUnloaded()
     {
-        this.HookCount++;
+        HookCount++;
     }
 }
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class LoadedDependentBehaviorTest
 {
     // Long enough for the Loaded and Unloaded events that the platform raises for the next tick, when a test checks that nothing else happens
@@ -155,15 +150,15 @@ public class LoadedDependentBehaviorTest
     {
         public LifetimeTracker(FrameworkElement element)
         {
-            element.Loaded += (sender, args) => this.Loaded++;
+            element.Loaded += (sender, args) => Loaded++;
             element.Unloaded += (sender, args) =>
             {
-                this.Unloaded++;
+                Unloaded++;
 
                 // Raised for an element that is in the tree again
                 if (TestUtilities.IsLoadedSupported && element.IsLoaded)
                 {
-                    this.StaleUnloaded++;
+                    StaleUnloaded++;
                 }
             };
         }
@@ -180,44 +175,44 @@ public class LoadedDependentBehaviorTest
     /// </summary>
     private sealed class Stage
     {
-        private readonly Border _border = new Border();
+        private readonly Border _border = new();
         private readonly Popup _popup;
 
         public Stage()
         {
-            this._popup = TestUtilities.CreatePopup(this._border);
+            _popup = TestUtilities.CreatePopup(_border);
         }
 
         public void Add(UIElement element)
         {
-            this._border.Child = element;
-            this._popup.IsOpen = true;
+            _border.Child = element;
+            _popup.IsOpen = true;
         }
 
         public void RemoveFromParent()
         {
-            this._border.Child = null;
+            _border.Child = null;
         }
 
         public void Close()
         {
-            this._popup.IsOpen = false;
+            _popup.IsOpen = false;
         }
 
         public void Reopen()
         {
-            this._popup.IsOpen = true;
+            _popup.IsOpen = true;
         }
 
         public void Remove(RemoveMode mode)
         {
             if (mode == RemoveMode.RemoveFromParent)
             {
-                this.RemoveFromParent();
+                RemoveFromParent();
             }
             else
             {
-                this.Close();
+                Close();
             }
         }
 
@@ -225,11 +220,11 @@ public class LoadedDependentBehaviorTest
         {
             if (mode == RemoveMode.RemoveFromParent)
             {
-                this.Add(element);
+                Add(element);
             }
             else
             {
-                this.Reopen();
+                Reopen();
             }
         }
     }
@@ -269,10 +264,10 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -283,7 +278,7 @@ public class LoadedDependentBehaviorTest
 
                 AssertCalls(behavior, HookKind.Loaded);
 
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded);
                 Assert.AreEqual(1, tracker.Loaded);
@@ -305,9 +300,9 @@ public class LoadedDependentBehaviorTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -316,7 +311,7 @@ public class LoadedDependentBehaviorTest
 
                 // The behavior is the only one that subscribes to Loaded, so it is the first handler of the element
                 behavior.Attach(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded);
             }
@@ -337,9 +332,9 @@ public class LoadedDependentBehaviorTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -350,9 +345,9 @@ public class LoadedDependentBehaviorTest
                 behavior.Attach(element);
                 behavior.Detach();
                 behavior.Attach(element);
-                await Task.Delay(2 * QuietPeriodMilliseconds);
+                await Task.Delay(2 * QuietPeriodMilliseconds, TestContext.CancellationToken);
 
-                this.TestContext.WriteLine("Hooks: " + string.Join(",", behavior.Calls.ConvertAll(call => call.Kind.ToString())));
+                TestContext.WriteLine("Hooks: " + string.Join(",", behavior.Calls.ConvertAll(call => call.Kind.ToString())));
 
                 AssertWellFormed(behavior);
                 Assert.IsTrue(behavior.ReportedLoaded, "The element is loaded, so the behavior should be.");
@@ -374,10 +369,10 @@ public class LoadedDependentBehaviorTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
-            Stage otherStage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
+            Stage otherStage = new();
 
             try
             {
@@ -390,16 +385,16 @@ public class LoadedDependentBehaviorTest
                 // This checks that the element does not get the event again, which would run the hooks again.
                 for (int i = 0; i < 3; i++)
                 {
-                    Button other = new Button();
+                    Button other = new();
                     int otherLoaded = 0;
                     other.Loaded += (sender, args) => otherLoaded++;
                     otherStage.Add(other);
                     await TestUtilities.WaitUntilAsync(() => otherLoaded == 1, "The other element should be loaded.");
                     otherStage.RemoveFromParent();
-                    await Task.Delay(100);
+                    await Task.Delay(100, TestContext.CancellationToken);
                 }
 
-                this.TestContext.WriteLine("Hooks: " + string.Join(",", behavior.Calls.ConvertAll(call => call.Kind.ToString())));
+                TestContext.WriteLine("Hooks: " + string.Join(",", behavior.Calls.ConvertAll(call => call.Kind.ToString())));
 
                 AssertCalls(behavior, HookKind.Loaded);
             }
@@ -416,9 +411,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -428,7 +423,7 @@ public class LoadedDependentBehaviorTest
 
                 stage.Add(element);
                 await WaitForCallsAsync(behavior, 1);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded);
             }
@@ -449,12 +444,12 @@ public class LoadedDependentBehaviorTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
+            Button element = new();
 
             // The event is only pending for an element that has a handler for it
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -467,7 +462,7 @@ public class LoadedDependentBehaviorTest
                 AssertCalls(behavior);
 
                 await WaitForCallsAsync(behavior, 1);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded);
                 Assert.AreEqual(1, tracker.Loaded);
@@ -484,9 +479,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -495,17 +490,17 @@ public class LoadedDependentBehaviorTest
                 for (int i = 0; i < 3; i++)
                 {
                     stage.Add(element);
-                    await WaitForCallsAsync(behavior, i * 2 + 1);
+                    await WaitForCallsAsync(behavior, (i * 2) + 1);
 
                     Assert.IsTrue(behavior.ReportedLoaded);
 
                     stage.RemoveFromParent();
-                    await WaitForCallsAsync(behavior, i * 2 + 2);
+                    await WaitForCallsAsync(behavior, (i * 2) + 2);
 
                     Assert.IsFalse(behavior.ReportedLoaded);
                 }
 
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded, HookKind.Loaded, HookKind.Unloaded, HookKind.Loaded, HookKind.Unloaded);
                 Assert.AreSame(element, behavior.AssociatedObject, "A behavior that was attached manually should stay attached.");
@@ -526,9 +521,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
             bool attachedInHook = false;
             behavior.UnloadedAction = b => attachedInHook = b.AssociatedObject != null;
 
@@ -547,7 +542,7 @@ public class LoadedDependentBehaviorTest
                 // The element is not observed anymore
                 stage.RemoveFromParent();
                 stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -563,10 +558,10 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -575,7 +570,7 @@ public class LoadedDependentBehaviorTest
 
                 stage.Add(element);
                 await TestUtilities.WaitUntilAsync(() => tracker.Loaded == 1, "The element should be loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior);
             }
@@ -591,9 +586,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -604,7 +599,7 @@ public class LoadedDependentBehaviorTest
                 await WaitForCallsAsync(behavior, 2);
 
                 behavior.Detach();
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -620,10 +615,10 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
+            Button element = new();
+            RecordingBehavior behavior = new();
             Interaction.GetBehaviors(element).Add(behavior);
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
@@ -634,21 +629,21 @@ public class LoadedDependentBehaviorTest
 
                 stage.RemoveFromParent();
                 await WaitForCallsAsync(behavior, 2);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
                 Assert.IsNull(behavior.AssociatedObject, "Interaction should have detached the behavior when the element was unloaded.");
 
                 stage.Add(element);
                 await WaitForCallsAsync(behavior, 3);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded, HookKind.Loaded);
                 Assert.AreSame(element, behavior.AssociatedObject, "Interaction should have attached the behavior again when the element was loaded.");
 
                 stage.RemoveFromParent();
                 await WaitForCallsAsync(behavior, 4);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -664,10 +659,10 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -678,7 +673,7 @@ public class LoadedDependentBehaviorTest
 
                 AssertCalls(behavior, HookKind.Loaded);
 
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded);
             }
@@ -694,9 +689,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            LoadedDependentMarkupPage page = new LoadedDependentMarkupPage();
+            LoadedDependentMarkupPage page = new();
             RecordingBehavior behavior = (RecordingBehavior)page.FindName("Recorder");
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
@@ -705,20 +700,20 @@ public class LoadedDependentBehaviorTest
 
                 stage.Add(page);
                 await WaitForCallsAsync(behavior, 1);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded);
                 Assert.AreSame(page.FindName("Target"), behavior.AssociatedObject);
 
                 stage.RemoveFromParent();
                 await WaitForCallsAsync(behavior, 2);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
 
                 stage.Add(page);
                 await WaitForCallsAsync(behavior, 3);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded, HookKind.Loaded);
             }
@@ -733,10 +728,10 @@ public class LoadedDependentBehaviorTest
     {
         await TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             if (useInteraction)
             {
@@ -808,10 +803,10 @@ public class LoadedDependentBehaviorTest
     {
         await TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
+            Stage stage = new();
 
             if (useInteraction)
             {
@@ -868,9 +863,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Border element = new Border();
-            ButtonOnlyBehavior behavior = new ButtonOnlyBehavior();
-            Stage stage = new Stage();
+            Border element = new();
+            ButtonOnlyBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -881,9 +876,9 @@ public class LoadedDependentBehaviorTest
                 Assert.IsNull(behavior.AssociatedObject);
 
                 stage.Add(element);
-                await Task.Delay(2 * QuietPeriodMilliseconds);
+                await Task.Delay(2 * QuietPeriodMilliseconds, TestContext.CancellationToken);
                 stage.RemoveFromParent();
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(0, behavior.HookCount, "The behavior should not have observed the element.");
             }
@@ -899,17 +894,17 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior { ThrowOnLoaded = true };
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new() { ThrowOnLoaded = true };
+            Stage stage = new();
 
             try
             {
                 stage.Add(element);
                 await TestUtilities.WaitUntilAsync(() => tracker.Loaded == 1, "The element should be loaded.");
 
-                Assert.ThrowsExactly<HookException>(() => behavior.Attach(element));
+                _ = Assert.ThrowsExactly<HookException>(() => behavior.Attach(element));
 
                 // The hook that threw counts as called, so it gets its pair
                 AssertCalls(behavior, HookKind.Loaded);
@@ -933,9 +928,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior { ThrowOnUnloaded = true };
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new() { ThrowOnUnloaded = true };
+            Stage stage = new();
 
             try
             {
@@ -943,7 +938,7 @@ public class LoadedDependentBehaviorTest
                 stage.Add(element);
                 await WaitForCallsAsync(behavior, 1);
 
-                Assert.ThrowsExactly<HookException>(() => behavior.Detach());
+                _ = Assert.ThrowsExactly<HookException>(() => behavior.Detach());
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
                 Assert.IsFalse(behavior.ReportedLoaded);
@@ -951,7 +946,7 @@ public class LoadedDependentBehaviorTest
                 // The behavior is already unsubscribed, so the element doesn't get any other hook
                 stage.RemoveFromParent();
                 stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
 
@@ -973,10 +968,10 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior { LoadedAction = b => b.Detach() };
-            Stage stage = new Stage();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new() { LoadedAction = b => b.Detach() };
+            Stage stage = new();
 
             try
             {
@@ -989,7 +984,7 @@ public class LoadedDependentBehaviorTest
                 Assert.IsNull(behavior.AssociatedObject);
 
                 stage.RemoveFromParent();
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -1005,9 +1000,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
             bool detach = true;
             behavior.LoadedAction = b =>
             {
@@ -1018,7 +1013,7 @@ public class LoadedDependentBehaviorTest
                 }
             };
 
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
@@ -1036,7 +1031,7 @@ public class LoadedDependentBehaviorTest
                 behavior.Attach(element);
                 stage.Add(element);
                 await WaitForCallsAsync(behavior, 3);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded, HookKind.Loaded);
             }
@@ -1052,23 +1047,23 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior { LoadedAction = b => b.Detach() };
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new() { LoadedAction = b => b.Detach() };
+            Stage stage = new();
 
             try
             {
                 behavior.Attach(element);
                 stage.Add(element);
                 await WaitForCallsAsync(behavior, 2);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
                 Assert.IsNull(behavior.AssociatedObject);
 
                 stage.RemoveFromParent();
                 stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -1084,9 +1079,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior { UnloadedAction = b => b.Detach() };
-            Stage stage = new Stage();
+            Button element = new();
+            RecordingBehavior behavior = new() { UnloadedAction = b => b.Detach() };
+            Stage stage = new();
 
             try
             {
@@ -1099,7 +1094,7 @@ public class LoadedDependentBehaviorTest
                 Assert.IsNull(behavior.AssociatedObject);
 
                 stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -1115,16 +1110,18 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
-            behavior.UnloadedAction = b =>
+            Button element = new();
+            RecordingBehavior behavior = new()
             {
-                // The behavior is still attached to the element, so this does nothing
-                b.Attach(element);
-                b.Detach();
+                UnloadedAction = b =>
+                {
+                    // The behavior is still attached to the element, so this does nothing
+                    b.Attach(element);
+                    b.Detach();
+                }
             };
 
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
@@ -1149,8 +1146,8 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
+            Button element = new();
+            RecordingBehavior behavior = new();
             int loaded = 0;
 
             // The Loaded event is raised from a snapshot of the handlers, so the behavior still gets it after this handler detaches it
@@ -1160,14 +1157,14 @@ public class LoadedDependentBehaviorTest
                 behavior.Detach();
             };
 
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
                 behavior.Attach(element);
                 stage.Add(element);
                 await TestUtilities.WaitUntilAsync(() => loaded == 1, "The element should be loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior);
                 Assert.IsFalse(behavior.ReportedLoaded);
@@ -1184,9 +1181,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            Button other = new Button();
-            RecordingBehavior behavior = new RecordingBehavior();
+            Button element = new();
+            Button other = new();
+            RecordingBehavior behavior = new();
             int loaded = 0;
 
             element.Loaded += (sender, args) =>
@@ -1196,14 +1193,14 @@ public class LoadedDependentBehaviorTest
                 behavior.Attach(other);
             };
 
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
                 behavior.Attach(element);
                 stage.Add(element);
                 await TestUtilities.WaitUntilAsync(() => loaded == 1, "The element should be loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 // The other element is not loaded, so the behavior can't be either
                 AssertCalls(behavior);
@@ -1221,16 +1218,16 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            Stage stage = new Stage();
-            RecordingBehavior behavior = new RecordingBehavior { LoadedAction = b => stage.RemoveFromParent() };
+            Button element = new();
+            Stage stage = new();
+            RecordingBehavior behavior = new() { LoadedAction = b => stage.RemoveFromParent() };
 
             try
             {
                 behavior.Attach(element);
                 stage.Add(element);
                 await WaitForCallsAsync(behavior, 2);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -1246,9 +1243,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LifetimeTracker tracker = new LifetimeTracker(element);
-            RecordingBehavior behavior = new RecordingBehavior();
+            Button element = new();
+            LifetimeTracker tracker = new(element);
+            RecordingBehavior behavior = new();
             int reattached = 0;
             behavior.UnloadedAction = b =>
             {
@@ -1261,7 +1258,7 @@ public class LoadedDependentBehaviorTest
                 }
             };
 
-            Stage stage = new Stage();
+            Stage stage = new();
 
             try
             {
@@ -1273,7 +1270,7 @@ public class LoadedDependentBehaviorTest
                 {
                     stage.Close();
                     stage.Reopen();
-                    await Task.Delay(400);
+                    await Task.Delay(400, TestContext.CancellationToken);
 
                     AssertWellFormed(behavior);
                 }
@@ -1297,9 +1294,9 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            LoadedOnlyBehavior behavior = new LoadedOnlyBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            LoadedOnlyBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
@@ -1307,13 +1304,13 @@ public class LoadedDependentBehaviorTest
                 stage.Add(element);
                 await TestUtilities.WaitUntilAsync(() => behavior.LoadedCount == 1, "The loaded hook should run.");
                 stage.RemoveFromParent();
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, behavior.LoadedCount, "The loaded hook should not run when the element is unloaded.");
 
                 stage.Add(element);
                 await TestUtilities.WaitUntilAsync(() => behavior.LoadedCount == 2, "The loaded hook should run again when the element is loaded again.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
                 behavior.Detach();
 
                 Assert.AreEqual(2, behavior.LoadedCount);
@@ -1330,15 +1327,15 @@ public class LoadedDependentBehaviorTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button element = new Button();
-            UnloadedOnlyBehavior behavior = new UnloadedOnlyBehavior();
-            Stage stage = new Stage();
+            Button element = new();
+            UnloadedOnlyBehavior behavior = new();
+            Stage stage = new();
 
             try
             {
                 behavior.Attach(element);
                 stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(0, behavior.UnloadedCount);
 
@@ -1346,7 +1343,7 @@ public class LoadedDependentBehaviorTest
                 await TestUtilities.WaitUntilAsync(() => behavior.UnloadedCount == 1, "The unloaded hook should run.");
 
                 stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
                 behavior.Detach();
 
                 Assert.AreEqual(2, behavior.UnloadedCount, "Detaching while loaded should run the unloaded hook.");

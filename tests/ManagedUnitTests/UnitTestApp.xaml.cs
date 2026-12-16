@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 using System;
 using Windows.ApplicationModel.Activation;
 using Windows.UI.Xaml;
@@ -8,7 +11,7 @@ namespace ManagedUnitTests;
 /// <summary>
 /// The test app. It is the Microsoft.Testing.Platform host, so it runs the tests when it is launched.
 /// </summary>
-sealed partial class App : Application
+public sealed partial class App : Application
 {
     public App()
     {

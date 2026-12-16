@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
 using System;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -8,7 +11,7 @@ namespace XAMLBehaviorsSample;
 /// <summary>
 /// Provides application-specific behavior to supplement the default Application class.
 /// </summary>
-sealed partial class App : Application
+public sealed partial class App : Application
 {
     private Window window;
 
@@ -18,7 +21,7 @@ sealed partial class App : Application
     /// </summary>
     public App()
     {
-        this.InitializeComponent();
+        InitializeComponent();
     }
 
     /// <summary>
@@ -31,7 +34,7 @@ sealed partial class App : Application
 #if DEBUG
         if (System.Diagnostics.Debugger.IsAttached)
         {
-            this.DebugSettings.EnableFrameRateCounter = true;
+            DebugSettings.EnableFrameRateCounter = true;
         }
 #endif
 
@@ -55,7 +58,7 @@ sealed partial class App : Application
     /// </summary>
     /// <param name="sender">The Frame which failed navigation</param>
     /// <param name="e">Details about the navigation failure</param>
-    void OnNavigationFailed(object sender, NavigationFailedEventArgs e)
+    private void OnNavigationFailed(object sender, NavigationFailedEventArgs e)
     {
         throw new Exception("Failed to load Page " + e.SourcePageType.FullName);
     }

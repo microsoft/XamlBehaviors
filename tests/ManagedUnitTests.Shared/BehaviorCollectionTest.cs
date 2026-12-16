@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.Linq;
@@ -17,13 +17,13 @@ using Windows.UI.Xaml.Controls;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class BehaviorCollectionTest
 {
     [UITestMethod]
     public void VectorChanged_NonBehaviorAdded_ExceptionThrown()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        behaviorCollection.Add(new StubBehavior());
+        BehaviorCollection behaviorCollection = [new StubBehavior()];
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection.Add(new TextBlock()));
     }
@@ -31,8 +31,7 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_BehaviorChangedToNonBehavior_ExceptionThrown()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        behaviorCollection.Add(new StubBehavior());
+        BehaviorCollection behaviorCollection = [new StubBehavior()];
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection[0] = new ToggleSwitch());
     }
@@ -40,8 +39,8 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_DuplicateAdd_ExceptionThrown()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        StubBehavior stub = new StubBehavior();
+        BehaviorCollection behaviorCollection = [];
+        StubBehavior stub = new();
         behaviorCollection.Add(stub);
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection.Add(stub));
@@ -51,8 +50,8 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_AddWhileNotAttached_AttachNotCalled()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        StubBehavior stub = new StubBehavior();
+        BehaviorCollection behaviorCollection = [];
+        StubBehavior stub = new();
         behaviorCollection.Add(stub);
 
         TestUtilities.AssertNotAttached(stub);
@@ -61,14 +60,14 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_AddWhileAttached_AllAttached()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
+        BehaviorCollection behaviorCollection = [];
         behaviorCollection.Attach(new Button());
 
         behaviorCollection.Add(new StubBehavior());
         behaviorCollection.Add(new StubBehavior());
         behaviorCollection.Add(new StubBehavior());
 
-        foreach (StubBehavior stub in behaviorCollection)
+        foreach (StubBehavior stub in behaviorCollection.Cast<StubBehavior>())
         {
             TestUtilities.AssertAttached(stub, behaviorCollection.AssociatedObject);
         }
@@ -77,13 +76,13 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ReplaceWhileAttached_OldDetachedNewAttached()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
+        BehaviorCollection behaviorCollection = [];
         behaviorCollection.Attach(new Button());
 
-        StubBehavior first = new StubBehavior();
+        StubBehavior first = new();
         behaviorCollection.Add(first);
 
-        StubBehavior second = new StubBehavior();
+        StubBehavior second = new();
 
         behaviorCollection[0] = second;
 
@@ -96,11 +95,11 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_RemoveWhileNotAttached_DetachNotCalled()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
+        BehaviorCollection behaviorCollection = [];
 
-        StubBehavior behavior = new StubBehavior();
+        StubBehavior behavior = new();
         behaviorCollection.Add(behavior);
-        behaviorCollection.Remove(behavior);
+        _ = behaviorCollection.Remove(behavior);
 
         TestUtilities.AssertNotDetached(behavior);
     }
@@ -108,12 +107,12 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_RemoveWhileAttached_Detached()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
+        BehaviorCollection behaviorCollection = [];
         behaviorCollection.Attach(new ToggleSwitch());
 
-        StubBehavior behavior = new StubBehavior();
+        StubBehavior behavior = new();
         behaviorCollection.Add(behavior);
-        behaviorCollection.Remove(behavior);
+        _ = behaviorCollection.Remove(behavior);
 
         TestUtilities.AssertDetached(behavior);
     }
@@ -121,13 +120,9 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ResetWhileNotAttached_DetachNotCalled()
     {
-        StubBehavior[] behaviorArray = { new StubBehavior(), new StubBehavior(), new StubBehavior() };
+        StubBehavior[] behaviorArray = [new StubBehavior(), new StubBehavior(), new StubBehavior()];
 
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        foreach (StubBehavior behavior in behaviorArray)
-        {
-            behaviorCollection.Add(behavior);
-        }
+        BehaviorCollection behaviorCollection = [.. behaviorArray];
 
         behaviorCollection.Clear();
 
@@ -140,9 +135,9 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ResetWhileAttached_AllDetached()
     {
-        StubBehavior[] behaviorArray = { new StubBehavior(), new StubBehavior(), new StubBehavior() };
+        StubBehavior[] behaviorArray = [new StubBehavior(), new StubBehavior(), new StubBehavior()];
 
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
+        BehaviorCollection behaviorCollection = [];
         behaviorCollection.Attach(new Button());
 
         foreach (StubBehavior behavior in behaviorArray)
@@ -161,17 +156,19 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Attach_MultipleBehaviors_AllAttached()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
+        BehaviorCollection behaviorCollection =
+        [
+            new StubBehavior(),
+            new StubBehavior(),
+            new StubBehavior(),
+        ];
 
-        Button button = new Button();
+        Button button = new();
         behaviorCollection.Attach(button);
 
         Assert.AreEqual(button, behaviorCollection.AssociatedObject, "Attach should set the AssociatedObject to the given parameter.");
 
-        foreach (StubBehavior stub in behaviorCollection)
+        foreach (StubBehavior stub in behaviorCollection.Cast<StubBehavior>())
         {
             TestUtilities.AssertAttached(stub, button);
         }
@@ -180,14 +177,16 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Attach_Null_AttachNotCalledOnItems()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
+        BehaviorCollection behaviorCollection =
+        [
+            new StubBehavior(),
+            new StubBehavior(),
+            new StubBehavior(),
+        ];
 
         behaviorCollection.Attach(null);
 
-        foreach (StubBehavior stub in behaviorCollection)
+        foreach (StubBehavior stub in behaviorCollection.Cast<StubBehavior>())
         {
             TestUtilities.AssertNotAttached(stub);
         }
@@ -196,8 +195,8 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Attach_MultipleObjects_ExceptionThrown()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        StubBehavior stub = new StubBehavior();
+        BehaviorCollection behaviorCollection = [];
+        StubBehavior stub = new();
         behaviorCollection.Attach(new Button());
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection.Attach(new StackPanel()));
@@ -206,8 +205,7 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Attach_NonNullThenNull_ExceptionThrown()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        behaviorCollection.Add(new StubBehavior());
+        BehaviorCollection behaviorCollection = [new StubBehavior()];
 
         behaviorCollection.Attach(new Button());
 
@@ -217,9 +215,9 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Attach_MultipleTimeSameObject_AttachCalledOnce()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection() { new StubBehavior() };
+        BehaviorCollection behaviorCollection = [new StubBehavior()];
 
-        Button button = new Button();
+        Button button = new();
         behaviorCollection.Attach(button);
         behaviorCollection.Attach(button);
 
@@ -230,7 +228,7 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Detach_NotAttached_DetachNotCalledOnItems()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection() { new StubBehavior() };
+        BehaviorCollection behaviorCollection = [new StubBehavior()];
 
         behaviorCollection.Detach();
 
@@ -240,17 +238,19 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Detach_Attached_AllItemsDetached()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
-        behaviorCollection.Add(new StubBehavior());
+        BehaviorCollection behaviorCollection =
+        [
+            new StubBehavior(),
+            new StubBehavior(),
+            new StubBehavior(),
+        ];
 
         behaviorCollection.Attach(new Button());
         behaviorCollection.Detach();
 
         Assert.IsNull(behaviorCollection.AssociatedObject, "The AssociatedObject should be null after Detach.");
 
-        foreach (StubBehavior behavior in behaviorCollection)
+        foreach (StubBehavior behavior in behaviorCollection.Cast<StubBehavior>())
         {
             TestUtilities.AssertDetached(behavior);
         }
@@ -259,16 +259,16 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_RemoveAfterDetachAndAttach_Detached()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        Button button = new Button();
-        StubBehavior behavior = new StubBehavior();
+        BehaviorCollection behaviorCollection = [];
+        Button button = new();
+        StubBehavior behavior = new();
         behaviorCollection.Add(behavior);
 
         behaviorCollection.Attach(button);
         behaviorCollection.Detach();
         behaviorCollection.Attach(button);
 
-        behaviorCollection.Remove(behavior);
+        _ = behaviorCollection.Remove(behavior);
 
         Assert.AreEqual(2, behavior.DetachCount, "The behavior should be detached when the collection is detached and when it's removed.");
         Assert.IsNull(behavior.AssociatedObject, "A detached behavior should have a null AssociatedObject.");
@@ -277,16 +277,16 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ReplaceAfterDetachAndAttach_OldDetachedNewAttached()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        Button button = new Button();
-        StubBehavior first = new StubBehavior();
+        BehaviorCollection behaviorCollection = [];
+        Button button = new();
+        StubBehavior first = new();
         behaviorCollection.Add(first);
 
         behaviorCollection.Attach(button);
         behaviorCollection.Detach();
         behaviorCollection.Attach(button);
 
-        StubBehavior second = new StubBehavior();
+        StubBehavior second = new();
         behaviorCollection[0] = second;
 
         Assert.AreEqual(2, first.DetachCount, "The behavior should be detached when the collection is detached and when it's replaced.");
@@ -297,17 +297,17 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ChangesWhileDetached_AppliedWhenAttachedAgain()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        Button button = new Button();
-        StubBehavior removed = new StubBehavior();
+        BehaviorCollection behaviorCollection = [];
+        Button button = new();
+        StubBehavior removed = new();
         behaviorCollection.Add(removed);
 
         behaviorCollection.Attach(button);
         behaviorCollection.Detach();
 
-        StubBehavior added = new StubBehavior();
+        StubBehavior added = new();
         behaviorCollection.Add(added);
-        behaviorCollection.Remove(removed);
+        _ = behaviorCollection.Remove(removed);
 
         behaviorCollection.Attach(button);
 
@@ -319,14 +319,14 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_AddAfterDetachAndAttach_Attached()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection() { new StubBehavior() };
-        Button button = new Button();
+        BehaviorCollection behaviorCollection = [new StubBehavior()];
+        Button button = new();
 
         behaviorCollection.Attach(button);
         behaviorCollection.Detach();
         behaviorCollection.Attach(button);
 
-        StubBehavior added = new StubBehavior();
+        StubBehavior added = new();
         behaviorCollection.Add(added);
 
         TestUtilities.AssertAttached(added, button);
@@ -335,10 +335,10 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ResetAfterDetachAndAttach_AllDetached()
     {
-        StubBehavior[] behaviorArray = { new StubBehavior(), new StubBehavior() };
+        StubBehavior[] behaviorArray = [new StubBehavior(), new StubBehavior()];
 
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        Button button = new Button();
+        BehaviorCollection behaviorCollection = [];
+        Button button = new();
 
         foreach (StubBehavior behavior in behaviorArray)
         {
@@ -360,9 +360,9 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_DuplicateAddAfterDetachAndAttach_ExceptionThrown()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        Button button = new Button();
-        StubBehavior behavior = new StubBehavior();
+        BehaviorCollection behaviorCollection = [];
+        Button button = new();
+        StubBehavior behavior = new();
         behaviorCollection.Add(behavior);
 
         behaviorCollection.Attach(button);
@@ -375,12 +375,12 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Add_BehaviorRemovesItselfInOnAttached_RemovedAndDetached()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        Button button = new Button();
+        BehaviorCollection behaviorCollection = [];
+        Button button = new();
         behaviorCollection.Attach(button);
 
-        StubBehavior kept = new StubBehavior();
-        HookBehavior remover = new HookBehavior { AttachedHook = behavior => behaviorCollection.Remove(behavior) };
+        StubBehavior kept = new();
+        HookBehavior remover = new() { AttachedHook = behavior => behaviorCollection.Remove(behavior) };
         behaviorCollection.Add(kept);
         behaviorCollection.Add(remover);
 
@@ -395,13 +395,13 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Attach_BehaviorRemovesItselfInOnAttached_OthersStillAttached()
     {
-        StubBehavior first = new StubBehavior();
-        HookBehavior remover = new HookBehavior();
-        StubBehavior last = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first, remover, last };
+        StubBehavior first = new();
+        HookBehavior remover = new();
+        StubBehavior last = new();
+        BehaviorCollection behaviorCollection = [first, remover, last];
         remover.AttachedHook = behavior => behaviorCollection.Remove(behavior);
 
-        Button button = new Button();
+        Button button = new();
         behaviorCollection.Attach(button);
 
         Assert.AreEqual(2, behaviorCollection.Count, "The behavior should have removed itself.");
@@ -415,9 +415,9 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Attach_BehaviorRemovesNotYetAttachedBehavior_RemovedOneNeverAttached()
     {
-        StubBehavior removed = new StubBehavior();
-        HookBehavior remover = new HookBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { remover, removed };
+        StubBehavior removed = new();
+        HookBehavior remover = new();
+        BehaviorCollection behaviorCollection = [remover, removed];
         remover.AttachedHook = behavior => behaviorCollection.Remove(removed);
 
         behaviorCollection.Attach(new Button());
@@ -430,12 +430,12 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Add_BehaviorAddsAnotherInOnAttached_BothAttached()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        Button button = new Button();
+        BehaviorCollection behaviorCollection = [];
+        Button button = new();
         behaviorCollection.Attach(button);
 
-        StubBehavior added = new StubBehavior();
-        HookBehavior adder = new HookBehavior { AttachedHook = behavior => behaviorCollection.Add(added) };
+        StubBehavior added = new();
+        HookBehavior adder = new() { AttachedHook = behavior => behaviorCollection.Add(added) };
         behaviorCollection.Add(adder);
 
         Assert.AreEqual(2, behaviorCollection.Count);
@@ -449,13 +449,13 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Attach_BehaviorAddsAnother_AddedAttachedOnce()
     {
-        StubBehavior added = new StubBehavior();
-        HookBehavior adder = new HookBehavior();
-        StubBehavior other = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { adder, other };
+        StubBehavior added = new();
+        HookBehavior adder = new();
+        StubBehavior other = new();
+        BehaviorCollection behaviorCollection = [adder, other];
         adder.AttachedHook = behavior => behaviorCollection.Add(added);
 
-        Button button = new Button();
+        Button button = new();
         behaviorCollection.Attach(button);
 
         Assert.AreEqual(3, behaviorCollection.Count);
@@ -466,13 +466,13 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Attach_BehaviorRemovesEarlierBehavior_LaterBehaviorStillAttached()
     {
-        StubBehavior removed = new StubBehavior();
-        HookBehavior remover = new HookBehavior();
-        StubBehavior last = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { removed, remover, last };
+        StubBehavior removed = new();
+        HookBehavior remover = new();
+        StubBehavior last = new();
+        BehaviorCollection behaviorCollection = [removed, remover, last];
         remover.AttachedHook = behavior => behaviorCollection.Remove(removed);
 
-        Button button = new Button();
+        Button button = new();
         behaviorCollection.Attach(button);
 
         Assert.AreEqual(2, behaviorCollection.Count);
@@ -483,11 +483,11 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Detach_BehaviorRemovesAnotherBehavior_RemovedOneDetachedOnce()
     {
-        StubBehavior first = new StubBehavior();
-        HookBehavior remover = new HookBehavior();
-        StubBehavior removed = new StubBehavior();
-        StubBehavior last = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first, remover, removed, last };
+        StubBehavior first = new();
+        HookBehavior remover = new();
+        StubBehavior removed = new();
+        StubBehavior last = new();
+        BehaviorCollection behaviorCollection = [first, remover, removed, last];
         remover.DetachingHook = behavior => behaviorCollection.Remove(removed);
 
         behaviorCollection.Attach(new Button());
@@ -504,10 +504,10 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Detach_BehaviorRemovesEarlierBehavior_LaterBehaviorStillDetached()
     {
-        StubBehavior removed = new StubBehavior();
-        HookBehavior remover = new HookBehavior();
-        StubBehavior last = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { removed, remover, last };
+        StubBehavior removed = new();
+        HookBehavior remover = new();
+        StubBehavior last = new();
+        BehaviorCollection behaviorCollection = [removed, remover, last];
         remover.DetachingHook = behavior => behaviorCollection.Remove(removed);
 
         behaviorCollection.Attach(new Button());
@@ -522,10 +522,10 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Detach_BehaviorAddsAnotherBehavior_AddedOneNotAttached()
     {
-        StubBehavior added = new StubBehavior();
-        HookBehavior adder = new HookBehavior();
-        StubBehavior last = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { adder, last };
+        StubBehavior added = new();
+        HookBehavior adder = new();
+        StubBehavior last = new();
+        BehaviorCollection behaviorCollection = [adder, last];
         adder.DetachingHook = behavior => behaviorCollection.Add(added);
 
         behaviorCollection.Attach(new Button());
@@ -539,10 +539,10 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Detach_BehaviorClearsCollection_AllDetached()
     {
-        StubBehavior first = new StubBehavior();
-        HookBehavior clearer = new HookBehavior();
-        StubBehavior last = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first, clearer, last };
+        StubBehavior first = new();
+        HookBehavior clearer = new();
+        StubBehavior last = new();
+        BehaviorCollection behaviorCollection = [first, clearer, last];
         clearer.DetachingHook = behavior => behaviorCollection.Clear();
 
         behaviorCollection.Attach(new Button());
@@ -557,15 +557,15 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void EmptyCollection_AttachClearDetach_StateTrackedAndBehaviorsAddedLaterWork()
     {
-        BehaviorCollection behaviorCollection = new BehaviorCollection();
-        Button button = new Button();
+        BehaviorCollection behaviorCollection = [];
+        Button button = new();
 
         behaviorCollection.Attach(button);
         behaviorCollection.Clear();
 
         Assert.AreSame(button, behaviorCollection.AssociatedObject);
 
-        StubBehavior added = new StubBehavior();
+        StubBehavior added = new();
         behaviorCollection.Add(added);
 
         TestUtilities.AssertAttached(added, button);
@@ -584,10 +584,10 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Detach_BehaviorDetachesCollectionAgain_IgnoredAndDetachedOnce()
     {
-        HookBehavior detacher = new HookBehavior();
-        StubBehavior last = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { detacher, last };
-        Button button = new Button();
+        HookBehavior detacher = new();
+        StubBehavior last = new();
+        BehaviorCollection behaviorCollection = [detacher, last];
+        Button button = new();
 
         // Guarded, so that the pre-fix code fails here instead of overflowing the stack
         detacher.DetachingHook = behavior =>
@@ -611,10 +611,10 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Detach_BehaviorRemovesCollectionFromElement_DetachedOnce()
     {
-        HookBehavior remover = new HookBehavior();
-        StubBehavior last = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { remover, last };
-        Button button = new Button();
+        HookBehavior remover = new();
+        StubBehavior last = new();
+        BehaviorCollection behaviorCollection = [remover, last];
+        Button button = new();
         Interaction.SetBehaviors(button, behaviorCollection);
 
         // Setting the property to null detaches the old collection, which is already being detached
@@ -637,16 +637,16 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Attach_BehaviorRemovesAndAddsAnotherBack_AttachedOnce()
     {
-        StubBehavior stub = new StubBehavior();
-        HookBehavior hook = new HookBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { hook, stub };
+        StubBehavior stub = new();
+        HookBehavior hook = new();
+        BehaviorCollection behaviorCollection = [hook, stub];
         hook.AttachedHook = behavior =>
         {
-            behaviorCollection.Remove(stub);
+            _ = behaviorCollection.Remove(stub);
             behaviorCollection.Add(stub);
         };
 
-        Button button = new Button();
+        Button button = new();
         behaviorCollection.Attach(button);
 
         Assert.AreEqual(2, behaviorCollection.Count);
@@ -656,12 +656,12 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Clear_BehaviorAddsLaterBehaviorBack_StaysAttached()
     {
-        HookBehavior first = new HookBehavior();
-        StubBehavior later = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first, later };
+        HookBehavior first = new();
+        StubBehavior later = new();
+        BehaviorCollection behaviorCollection = [first, later];
         first.DetachingHook = behavior => behaviorCollection.Add(later);
 
-        Button button = new Button();
+        Button button = new();
         behaviorCollection.Attach(button);
         behaviorCollection.Clear();
 
@@ -674,16 +674,16 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Detach_BehaviorMovesAnotherToOtherCollection_StaysAttachedToNewOwner()
     {
-        HookBehavior mover = new HookBehavior();
-        StubBehavior moved = new StubBehavior();
-        BehaviorCollection source = new BehaviorCollection { mover, moved };
-        BehaviorCollection destination = new BehaviorCollection();
-        Button sourceButton = new Button();
-        Button destinationButton = new Button();
+        HookBehavior mover = new();
+        StubBehavior moved = new();
+        BehaviorCollection source = [mover, moved];
+        BehaviorCollection destination = [];
+        Button sourceButton = new();
+        Button destinationButton = new();
         destination.Attach(destinationButton);
         mover.DetachingHook = behavior =>
         {
-            source.Remove(moved);
+            _ = source.Remove(moved);
             destination.Add(moved);
         };
 
@@ -700,21 +700,21 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Detach_BehaviorThrows_ExceptionPropagatesAndCollectionUsable()
     {
-        StubBehavior first = new StubBehavior();
-        HookBehavior thrower = new HookBehavior { DetachingHook = behavior => throw new InvalidOperationException("detaching") };
-        StubBehavior last = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first, thrower, last };
-        Button button = new Button();
+        StubBehavior first = new();
+        HookBehavior thrower = new() { DetachingHook = behavior => throw new InvalidOperationException("detaching") };
+        StubBehavior last = new();
+        BehaviorCollection behaviorCollection = [first, thrower, last];
+        Button button = new();
         behaviorCollection.Attach(button);
 
-        InvalidOperationException exception = Assert.ThrowsExactly<InvalidOperationException>(() => behaviorCollection.Detach());
+        InvalidOperationException exception = Assert.ThrowsExactly<InvalidOperationException>(behaviorCollection.Detach);
 
         Assert.AreEqual("detaching", exception.Message);
         Assert.AreSame(button, behaviorCollection.AssociatedObject, "A detach that threw leaves the collection attached, as it always did.");
         TestUtilities.AssertDetached(first);
 
         // The detaching state doesn't leak, so a behavior added afterwards is attached
-        StubBehavior added = new StubBehavior();
+        StubBehavior added = new();
         behaviorCollection.Add(added);
 
         TestUtilities.AssertAttached(added, button);
@@ -723,10 +723,10 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Detach_Attached_CollectionAssociatedObjectAvailableInOnDetaching()
     {
-        Button button = new Button();
+        Button button = new();
         DependencyObject seen = null;
-        HookBehavior behavior = new HookBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { behavior };
+        HookBehavior behavior = new();
+        BehaviorCollection behaviorCollection = [behavior];
         behavior.DetachingHook = _ => seen = behaviorCollection.AssociatedObject;
         behaviorCollection.Attach(button);
 
@@ -739,11 +739,11 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Attach_BehaviorThrows_ExceptionPropagatesAndCollectionUsable()
     {
-        StubBehavior first = new StubBehavior();
-        HookBehavior thrower = new HookBehavior { AttachedHook = behavior => throw new InvalidOperationException("attaching") };
-        StubBehavior last = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first, thrower, last };
-        Button button = new Button();
+        StubBehavior first = new();
+        HookBehavior thrower = new() { AttachedHook = behavior => throw new InvalidOperationException("attaching") };
+        StubBehavior last = new();
+        BehaviorCollection behaviorCollection = [first, thrower, last];
+        Button button = new();
 
         InvalidOperationException exception = Assert.ThrowsExactly<InvalidOperationException>(() => behaviorCollection.Attach(button));
 
@@ -751,7 +751,7 @@ public class BehaviorCollectionTest
         Assert.AreSame(button, behaviorCollection.AssociatedObject);
         TestUtilities.AssertAttached(first, button);
 
-        StubBehavior added = new StubBehavior();
+        StubBehavior added = new();
         behaviorCollection.Add(added);
 
         TestUtilities.AssertAttached(added, button);
@@ -764,10 +764,10 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Add_BehaviorThrowsInOnAttached_KeptInCollectionAndStateConsistent()
     {
-        StubBehavior first = new StubBehavior();
-        HookBehavior thrower = new HookBehavior { AttachedHook = behavior => throw new InvalidOperationException("attaching") };
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first };
-        Button button = new Button();
+        StubBehavior first = new();
+        HookBehavior thrower = new() { AttachedHook = behavior => throw new InvalidOperationException("attaching") };
+        BehaviorCollection behaviorCollection = [first];
+        Button button = new();
         behaviorCollection.Attach(button);
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection.Add(thrower));
@@ -777,7 +777,7 @@ public class BehaviorCollectionTest
         Assert.AreEqual(2, behaviorCollection.Count);
         Assert.AreSame(thrower, behaviorCollection[1]);
 
-        StubBehavior last = new StubBehavior();
+        StubBehavior last = new();
         behaviorCollection.Add(last);
 
         TestUtilities.AssertAttached(last, button);
@@ -792,14 +792,14 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Clear_BehaviorThrowsInOnDetaching_ExceptionPropagatesAndCollectionUsable()
     {
-        StubBehavior first = new StubBehavior();
-        HookBehavior thrower = new HookBehavior { DetachingHook = behavior => throw new InvalidOperationException("detaching") };
-        StubBehavior last = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first, thrower, last };
-        Button button = new Button();
+        StubBehavior first = new();
+        HookBehavior thrower = new() { DetachingHook = behavior => throw new InvalidOperationException("detaching") };
+        StubBehavior last = new();
+        BehaviorCollection behaviorCollection = [first, thrower, last];
+        Button button = new();
         behaviorCollection.Attach(button);
 
-        TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection.Clear());
+        TestUtilities.AssertThrowsInvalidOperationException(behaviorCollection.Clear);
 
         // The exception came from the hook, not from the validation of an item
         Assert.AreEqual(1, thrower.OnDetachingCount);
@@ -816,11 +816,11 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void Clear_BehaviorAddsAnotherDuringDetach_AddedAttachedOnce()
     {
-        StubBehavior added = new StubBehavior();
-        HookBehavior adder = new HookBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { adder };
+        StubBehavior added = new();
+        HookBehavior adder = new();
+        BehaviorCollection behaviorCollection = [adder];
         adder.DetachingHook = behavior => behaviorCollection.Add(added);
-        Button button = new Button();
+        Button button = new();
         behaviorCollection.Attach(button);
 
         behaviorCollection.Clear();
@@ -833,11 +833,11 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ReplaceWhileOldBehaviorThrowsInOnDetaching_ExceptionPropagatesAndCollectionUsable()
     {
-        HookBehavior thrower = new HookBehavior { DetachingHook = behavior => throw new InvalidOperationException("detaching") };
-        BehaviorCollection behaviorCollection = new BehaviorCollection { thrower };
-        Button button = new Button();
+        HookBehavior thrower = new() { DetachingHook = behavior => throw new InvalidOperationException("detaching") };
+        BehaviorCollection behaviorCollection = [thrower];
+        Button button = new();
         behaviorCollection.Attach(button);
-        StubBehavior replacement = new StubBehavior();
+        StubBehavior replacement = new();
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection[0] = replacement);
 
@@ -855,9 +855,9 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ReplaceWhileOldBehaviorRemovesNewOneInOnDetaching_NewNotAttached()
     {
-        HookBehavior remover = new HookBehavior();
-        StubBehavior replacement = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { remover };
+        HookBehavior remover = new();
+        StubBehavior replacement = new();
+        BehaviorCollection behaviorCollection = [remover];
         remover.DetachingHook = behavior => behaviorCollection.Remove(replacement);
         behaviorCollection.Attach(new Button());
 
@@ -870,16 +870,16 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_NonBehaviorAdded_StaysInCollectionAndLaterChangesMapCorrectly()
     {
-        StubBehavior first = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first };
-        Button button = new Button();
+        StubBehavior first = new();
+        BehaviorCollection behaviorCollection = [first];
+        Button button = new();
         behaviorCollection.Attach(button);
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection.Add(new TextBlock()));
 
         Assert.AreEqual(2, behaviorCollection.Count);
 
-        StubBehavior added = new StubBehavior();
+        StubBehavior added = new();
         behaviorCollection.Add(added);
 
         TestUtilities.AssertAttached(added, button);
@@ -889,9 +889,9 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_NonBehaviorInsertedAtFront_LaterChangesMapCorrectly()
     {
-        StubBehavior first = new StubBehavior();
-        StubBehavior second = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first, second };
+        StubBehavior first = new();
+        StubBehavior second = new();
+        BehaviorCollection behaviorCollection = [first, second];
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection.Insert(0, new TextBlock()));
 
@@ -899,7 +899,7 @@ public class BehaviorCollectionTest
         Assert.AreSame(first, behaviorCollection[1]);
         Assert.AreSame(second, behaviorCollection[2]);
 
-        Button button = new Button();
+        Button button = new();
         behaviorCollection.Attach(button);
 
         TestUtilities.AssertAttached(first, button);
@@ -910,9 +910,9 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_DuplicateAdd_FirstStaysAttachedAndLaterChangesMapCorrectly()
     {
-        StubBehavior first = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first };
-        Button button = new Button();
+        StubBehavior first = new();
+        BehaviorCollection behaviorCollection = [first];
+        Button button = new();
         behaviorCollection.Attach(button);
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection.Add(first));
@@ -921,7 +921,7 @@ public class BehaviorCollectionTest
         TestUtilities.AssertAttached(first, button);
         TestUtilities.AssertNotDetached(first);
 
-        StubBehavior added = new StubBehavior();
+        StubBehavior added = new();
         behaviorCollection.Add(added);
 
         TestUtilities.AssertAttached(added, button);
@@ -942,10 +942,10 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ReplaceWithNonBehavior_OldDetachedAndLaterChangesMapCorrectly()
     {
-        StubBehavior first = new StubBehavior();
-        StubBehavior second = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first, second };
-        Button button = new Button();
+        StubBehavior first = new();
+        StubBehavior second = new();
+        BehaviorCollection behaviorCollection = [first, second];
+        Button button = new();
         behaviorCollection.Attach(button);
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection[0] = new ToggleSwitch());
@@ -967,10 +967,10 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ReplaceWithDuplicate_OldDetachedAndDuplicateStaysAttached()
     {
-        StubBehavior first = new StubBehavior();
-        StubBehavior second = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first, second };
-        Button button = new Button();
+        StubBehavior first = new();
+        StubBehavior second = new();
+        BehaviorCollection behaviorCollection = [first, second];
+        Button button = new();
         behaviorCollection.Attach(button);
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection[0] = second);
@@ -997,9 +997,9 @@ public class BehaviorCollectionTest
     [UITestMethod]
     public void VectorChanged_ReplaceWithSameBehavior_ExceptionThrownAndOldDetached()
     {
-        StubBehavior first = new StubBehavior();
-        BehaviorCollection behaviorCollection = new BehaviorCollection { first };
-        Button button = new Button();
+        StubBehavior first = new();
+        BehaviorCollection behaviorCollection = [first];
+        Button button = new();
         behaviorCollection.Attach(button);
 
         TestUtilities.AssertThrowsInvalidOperationException(() => behaviorCollection[0] = first);
@@ -1007,7 +1007,7 @@ public class BehaviorCollectionTest
         Assert.AreEqual(1, behaviorCollection.Count);
         TestUtilities.AssertDetached(first);
 
-        StubBehavior added = new StubBehavior();
+        StubBehavior added = new();
         behaviorCollection.Add(added);
 
         TestUtilities.AssertAttached(added, button);
@@ -1018,10 +1018,10 @@ public class BehaviorCollectionTest
     {
         while (behaviorCollection.Count > 0)
         {
-            IBehavior removed = behaviorCollection[0] as IBehavior;
+            DependencyObject first = behaviorCollection[0];
             behaviorCollection.RemoveAt(0);
 
-            if (removed != null)
+            if (first is IBehavior removed)
             {
                 Assert.IsNull(removed.AssociatedObject, "The removed behavior should be detached.");
             }

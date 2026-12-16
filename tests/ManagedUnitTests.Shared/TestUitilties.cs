@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.Threading.Tasks;
@@ -14,7 +14,9 @@ using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.VisualStudio.TestTools.UnitTesting.AppContainer;
 #else
 using Windows.ApplicationModel.Core;
+#if !NET8_0_OR_GREATER
 using Windows.Foundation.Metadata;
+#endif
 using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
@@ -74,7 +76,7 @@ public static class TestUtilities
     /// </summary>
     public static Popup CreatePopup(UIElement child)
     {
-        Popup popup = new Popup { Child = child };
+        Popup popup = new() { Child = child };
 
 #if WinUI
         popup.XamlRoot = Window.Content.XamlRoot;
@@ -88,7 +90,7 @@ public static class TestUtilities
     /// </summary>
     public static Task RunOnUIThreadAsync(Func<Task> action)
     {
-        TaskCompletionSource<object> completion = new TaskCompletionSource<object>(TaskCreationOptions.RunContinuationsAsynchronously);
+        TaskCompletionSource<object> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
 #if WinUI
         bool enqueued = UITestMethodAttribute.DispatcherQueue.TryEnqueue(async () =>
@@ -136,12 +138,12 @@ public static class TestUtilities
     /// </summary>
     public static void AssertThrowsInvalidOperationException(Action action)
     {
-        Assert.ThrowsExactly<InvalidOperationException>(action);
+        _ = Assert.ThrowsExactly<InvalidOperationException>(action);
     }
 
     public static void AssertThrowsArgumentException(Action action)
     {
-        Assert.ThrowsExactly<ArgumentException>(action);
+        _ = Assert.ThrowsExactly<ArgumentException>(action);
     }
 
     public static void AssertDetached(StubBehavior behavior)

@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Microsoft.VisualStudio.TestTools.UnitTesting.AppContainer;
@@ -13,6 +13,7 @@ using Windows.UI.Xaml;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class NavigateToPageActionTest
 {
     private static readonly string TestPageName = typeof(BlankPage).FullName;
@@ -21,10 +22,12 @@ public class NavigateToPageActionTest
     public void Execute_SenderImplementsINavigate_NavigatesToSender()
     {
         // Arrange
-        TestVisualTreeHelper visualTreeHelper = new TestVisualTreeHelper();
-        NavigateToPageAction action = new NavigateToPageAction(visualTreeHelper);
-        action.TargetPage = NavigateToPageActionTest.TestPageName;
-        NavigableStub navigateTarget = new NavigableStub();
+        TestVisualTreeHelper visualTreeHelper = new();
+        NavigateToPageAction action = new(visualTreeHelper)
+        {
+            TargetPage = NavigateToPageActionTest.TestPageName
+        };
+        NavigableStub navigateTarget = new();
 
         // Act
         bool success = (bool)action.Execute(navigateTarget, null);
@@ -38,11 +41,13 @@ public class NavigateToPageActionTest
     public void Execute_SenderDoesNotImplementINavigate_NavigatesToAncestor()
     {
         // Arrange
-        TestVisualTreeHelper visualTreeHelper = new TestVisualTreeHelper();
-        NavigateToPageAction action = new NavigateToPageAction(visualTreeHelper);
-        action.TargetPage = NavigateToPageActionTest.TestPageName;
+        TestVisualTreeHelper visualTreeHelper = new();
+        NavigateToPageAction action = new(visualTreeHelper)
+        {
+            TargetPage = NavigateToPageActionTest.TestPageName
+        };
         DependencyObject sender = new SimpleDependencyObject();
-        NavigableStub navigateTarget = new NavigableStub();
+        NavigableStub navigateTarget = new();
         visualTreeHelper.AddChild(navigateTarget, sender);
 
         // Act
@@ -57,9 +62,11 @@ public class NavigateToPageActionTest
     public void Execute_NoAncestorImplementsINavigate_Fails()
     {
         // Arrange
-        TestVisualTreeHelper visualTreeHelper = new TestVisualTreeHelper();
-        NavigateToPageAction action = new NavigateToPageAction(visualTreeHelper);
-        action.TargetPage = NavigateToPageActionTest.TestPageName;
+        TestVisualTreeHelper visualTreeHelper = new();
+        NavigateToPageAction action = new(visualTreeHelper)
+        {
+            TargetPage = NavigateToPageActionTest.TestPageName
+        };
         DependencyObject sender = new SimpleDependencyObject();
         DependencyObject parent = new SimpleDependencyObject();
         visualTreeHelper.AddChild(parent, sender);

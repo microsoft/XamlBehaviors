@@ -71,3 +71,8 @@ dotnet_diagnostic.IDE0045.severity = none
 # Note: the legacy uap10.0 project compiles the same code and has no 'ArgumentNullException.ThrowIfNull' or 'ArgumentOutOfRangeException.ThrowIfNegative' (they come from the newer BCL), so those suggestions can't be applied. Revisit if the legacy target is ever dropped.
 dotnet_diagnostic.CA1510.severity = none
 dotnet_diagnostic.CA1512.severity = none
+
+# Sample XAML event handlers (unused parameters).
+# Note: the handlers that the XAML of the sample wires up (`Click="..."`, in MainPage.xaml.cs and ContentDialogSample.xaml.cs) have the signature of the event, so their `sender`/`e` parameters can't be removed. The strict compiler build doesn't report them, only `dotnet format` does (it doesn't see the event wiring that the XAML compiler generates).
+[samples/XAMLBehaviorsSample/{MainPage,ContentDialogSample}.xaml.cs]
+dotnet_diagnostic.IDE0060.severity = none

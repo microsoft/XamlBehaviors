@@ -1,5 +1,5 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
 
 using System;
 using System.Collections.ObjectModel;
@@ -32,19 +32,22 @@ using Windows.UI.Xaml.Media;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class EventTriggerBehaviorsTest
 {
     // Long enough for the Loaded and Unloaded events that the platform raises on the next tick to arrive, when a test checks that nothing else happens
     private const int QuietPeriodMilliseconds = 300;
 
+    public TestContext TestContext { get; set; }
+
     [UITestMethod]
     public void Checked_And_Unchecked_ExecuteTheActionsWhenTheStateChanges()
     {
-        ToggleButton button = new ToggleButton();
-        StubAction checkedAction = new StubAction();
-        StubAction uncheckedAction = new StubAction();
-        CheckedTriggerBehavior checkedTrigger = new CheckedTriggerBehavior();
-        UncheckedTriggerBehavior uncheckedTrigger = new UncheckedTriggerBehavior();
+        ToggleButton button = new();
+        StubAction checkedAction = new();
+        StubAction uncheckedAction = new();
+        CheckedTriggerBehavior checkedTrigger = new();
+        UncheckedTriggerBehavior uncheckedTrigger = new();
         checkedTrigger.Actions.Add(checkedAction);
         uncheckedTrigger.Actions.Add(uncheckedAction);
         Interaction.GetBehaviors(button).Add(checkedTrigger);
@@ -74,12 +77,12 @@ public class EventTriggerBehaviorsTest
     [UITestMethod]
     public void SelectionChanged_ExecutesTheActionsWhenTheSelectionChanges()
     {
-        ListBox list = new ListBox();
+        ListBox list = new();
         list.Items.Add("first");
         list.Items.Add("second");
 
-        StubAction action = new StubAction();
-        SelectionChangedTriggerBehavior trigger = new SelectionChangedTriggerBehavior();
+        StubAction action = new();
+        SelectionChangedTriggerBehavior trigger = new();
         trigger.Actions.Add(action);
         Interaction.GetBehaviors(list).Add(trigger);
 
@@ -106,13 +109,13 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            ListView list = new ListView { IsItemClickEnabled = true };
+            ListView list = new() { IsItemClickEnabled = true };
             list.Items.Add("first");
             list.Items.Add("second");
 
-            StubAction action = new StubAction();
-            StubCommand command = new StubCommand();
-            ItemClickTriggerBehavior trigger = new ItemClickTriggerBehavior { UseClickedItem = useClickedItem };
+            StubAction action = new();
+            StubCommand command = new();
+            ItemClickTriggerBehavior trigger = new() { UseClickedItem = useClickedItem };
             trigger.Actions.Add(action);
             trigger.Actions.Add(new InvokeCommandAction { Command = command });
             Interaction.GetBehaviors(list).Add(trigger);
@@ -227,12 +230,14 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            AutoSuggestBox box = new AutoSuggestBox();
-            box.ItemsSource = new ObservableCollection<string> { "first", "second" };
+            AutoSuggestBox box = new()
+            {
+                ItemsSource = new ObservableCollection<string> { "first", "second" }
+            };
 
-            StubAction action = new StubAction();
-            StubCommand command = new StubCommand();
-            SuggestionChosenTriggerBehavior trigger = new SuggestionChosenTriggerBehavior { UseSelectedItem = useSelectedItem };
+            StubAction action = new();
+            StubCommand command = new();
+            SuggestionChosenTriggerBehavior trigger = new() { UseSelectedItem = useSelectedItem };
             trigger.Actions.Add(action);
             trigger.Actions.Add(new InvokeCommandAction { Command = command });
             Interaction.GetBehaviors(box).Add(trigger);
@@ -291,9 +296,9 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            AutoSuggestBox box = new AutoSuggestBox { Text = "query", QueryIcon = new SymbolIcon(Symbol.Find) };
-            StubAction action = new StubAction();
-            QuerySubmittedTriggerBehavior trigger = new QuerySubmittedTriggerBehavior();
+            AutoSuggestBox box = new() { Text = "query", QueryIcon = new SymbolIcon(Symbol.Find) };
+            StubAction action = new();
+            QuerySubmittedTriggerBehavior trigger = new();
             trigger.Actions.Add(action);
             Interaction.GetBehaviors(box).Add(trigger);
 
@@ -342,19 +347,19 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubAction action = new StubAction();
-            ClickTriggerBehavior trigger = new ClickTriggerBehavior();
+            Button button = new();
+            StubAction action = new();
+            ClickTriggerBehavior trigger = new();
             trigger.Actions.Add(action);
             Interaction.GetBehaviors(button).Add(trigger);
 
-            ButtonAutomationPeer peer = new ButtonAutomationPeer(button);
+            ButtonAutomationPeer peer = new(button);
             IInvokeProvider provider = (IInvokeProvider)peer.GetPattern(PatternInterface.Invoke);
 
             provider.Invoke();
 
             await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the button is clicked.");
-            await Task.Delay(QuietPeriodMilliseconds);
+            await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
             Assert.AreEqual(1, action.ExecuteCount);
             Assert.AreSame(button, action.Sender);
@@ -366,23 +371,23 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Border border = new Border { Width = 10, Height = 10 };
-            StubAction action = new StubAction();
+            Border border = new() { Width = 10, Height = 10 };
+            StubAction action = new();
             Popup popup = TestUtilities.CreatePopup(border);
 
             try
             {
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => border.ActualWidth == 10, "The element should be laid out.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
-                SizeChangedTriggerBehavior trigger = new SizeChangedTriggerBehavior();
+                SizeChangedTriggerBehavior trigger = new();
                 trigger.Actions.Add(action);
                 Interaction.GetBehaviors(border).Add(trigger);
 
                 border.Width = 20;
                 await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the size changes.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount);
                 Assert.AreSame(border, action.Sender);
@@ -400,24 +405,24 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            StackPanel parent = new StackPanel();
-            Button button = new Button();
+            StackPanel parent = new();
+            Button button = new();
             parent.Children.Add(button);
 
-            StubAction action = new StubAction();
+            StubAction action = new();
             Interaction.GetBehaviors(button).Add(CreateLoadedTrigger(action));
 
             Popup popup = TestUtilities.CreatePopup(parent);
 
             try
             {
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(0, action.ExecuteCount, "The action should not be executed while the element is not in the live tree.");
 
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the element is loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once.");
                 Assert.AreSame(button, action.Sender);
@@ -435,12 +440,12 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             Interaction.GetBehaviors(button).Add(CreateLoadedTrigger(action));
 
             // These are added after the handlers of Interaction and the trigger, so they run after them
-            LoadTracker tracker = new LoadTracker(button);
+            LoadTracker tracker = new(button);
 
             Popup popup = TestUtilities.CreatePopup(button);
 
@@ -448,7 +453,7 @@ public class EventTriggerBehaviorsTest
             {
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 1, "The element should be loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once when the element is loaded.");
 
@@ -457,7 +462,7 @@ public class EventTriggerBehaviorsTest
 
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 2, "The element should be loaded again.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(2, action.ExecuteCount, "The action should be executed once more when the element is loaded again.");
             }
@@ -478,9 +483,9 @@ public class EventTriggerBehaviorsTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            LoadTracker tracker = new LoadTracker(button);
-            StubAction action = new StubAction();
+            Button button = new();
+            LoadTracker tracker = new(button);
+            StubAction action = new();
             Popup popup = TestUtilities.CreatePopup(button);
 
             try
@@ -493,7 +498,7 @@ public class EventTriggerBehaviorsTest
                 Interaction.GetBehaviors(button).Add(CreateLoadedTrigger(action));
 
                 await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the pending Loaded event is raised.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once.");
                 Assert.AreEqual(1, tracker.LoadedCount, "The Loaded event should only be raised once.");
@@ -529,8 +534,8 @@ public class EventTriggerBehaviorsTest
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
             // Nothing detaches the trigger when the element is unloaded, so it has to stay subscribed even though the element was loaded when it was attached
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             LoadedTriggerBehavior trigger = CreateLoadedTrigger(action);
             Popup popup = TestUtilities.CreatePopup(button);
 
@@ -547,7 +552,7 @@ public class EventTriggerBehaviorsTest
                 await TestUtilities.WaitUntilAsync(() => !button.IsLoaded, "The element should be unloaded.");
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 1, "The action should be executed when the element is loaded again.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(2, action.ExecuteCount);
             }
@@ -569,9 +574,9 @@ public class EventTriggerBehaviorsTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            ThrowingAction action = new ThrowingAction();
-            LoadedTriggerBehavior trigger = new LoadedTriggerBehavior();
+            Button button = new();
+            ThrowingAction action = new();
+            LoadedTriggerBehavior trigger = new();
             trigger.Actions.Add(action);
             Popup popup = TestUtilities.CreatePopup(button);
 
@@ -589,7 +594,7 @@ public class EventTriggerBehaviorsTest
                 await TestUtilities.WaitUntilAsync(() => !button.IsLoaded, "The element should be unloaded.");
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => button.IsLoaded, "The element should be loaded again.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The detached trigger should not execute its actions.");
             }
@@ -605,24 +610,24 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             UnloadedTriggerBehavior trigger = CreateUnloadedTrigger(action);
             Interaction.GetBehaviors(button).Add(trigger);
-            LoadTracker tracker = new LoadTracker(button);
+            LoadTracker tracker = new(button);
             Popup popup = TestUtilities.CreatePopup(button);
 
             try
             {
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 1, "The element should be loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(0, action.ExecuteCount, "The action should not be executed when the element is loaded.");
 
                 popup.IsOpen = false;
                 await TestUtilities.WaitUntilAsync(() => tracker.UnloadedCount == 1, "The element should be unloaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once.");
                 Assert.AreSame(button, action.Sender, "The element should be passed even though the trigger was already detached.");
@@ -641,10 +646,10 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             Interaction.GetBehaviors(button).Add(CreateUnloadedTrigger(action));
-            LoadTracker tracker = new LoadTracker(button);
+            LoadTracker tracker = new(button);
             Popup popup = TestUtilities.CreatePopup(button);
 
             try
@@ -654,19 +659,19 @@ public class EventTriggerBehaviorsTest
 
                 popup.IsOpen = false;
                 await TestUtilities.WaitUntilAsync(() => tracker.UnloadedCount == 1, "The element should be unloaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount);
 
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 2, "The element should be loaded again.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The action should not be executed when the element is loaded again.");
 
                 popup.IsOpen = false;
                 await TestUtilities.WaitUntilAsync(() => tracker.UnloadedCount == 2, "The element should be unloaded again.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(2, action.ExecuteCount, "The action should be executed again after the element is unloaded again.");
             }
@@ -687,10 +692,10 @@ public class EventTriggerBehaviorsTest
 
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             Interaction.GetBehaviors(button).Add(CreateUnloadedTrigger(action));
-            LoadTracker tracker = new LoadTracker(button);
+            LoadTracker tracker = new(button);
             Popup popup = TestUtilities.CreatePopup(button);
 
             try
@@ -705,7 +710,7 @@ public class EventTriggerBehaviorsTest
                     popup.IsOpen = false;
                     popup.IsOpen = true;
 
-                    await Task.Delay(QuietPeriodMilliseconds);
+                    await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
                 }
 
                 if (tracker.StaleUnloadedCount == 0)
@@ -727,14 +732,14 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             Interaction.GetBehaviors(button).Add(CreateUnloadedTrigger(action));
 
-            Border parent = new Border { Child = button };
+            Border parent = new() { Child = button };
             parent.Child = null;
 
-            await Task.Delay(QuietPeriodMilliseconds);
+            await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
             Assert.AreEqual(0, action.ExecuteCount);
         });
@@ -757,10 +762,10 @@ public class EventTriggerBehaviorsTest
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
-            ItemsView view = new ItemsView { IsItemInvokedEnabled = true, ItemsSource = new ObservableCollection<string> { "first", "second" } };
-            StubAction action = new StubAction();
-            StubCommand command = new StubCommand();
-            ItemInvokedTriggerBehavior trigger = new ItemInvokedTriggerBehavior { UseInvokedItem = useInvokedItem };
+            ItemsView view = new() { IsItemInvokedEnabled = true, ItemsSource = new ObservableCollection<string> { "first", "second" } };
+            StubAction action = new();
+            StubCommand command = new();
+            ItemInvokedTriggerBehavior trigger = new() { UseInvokedItem = useInvokedItem };
             trigger.Actions.Add(action);
             trigger.Actions.Add(new InvokeCommandAction { Command = command });
             Interaction.GetBehaviors(view).Add(trigger);
@@ -840,7 +845,7 @@ public class EventTriggerBehaviorsTest
 #endif
     public void Markup_ItemInvokedTrigger_IsCreatedAndAttachedToItsHost()
     {
-        ItemsViewTriggerMarkupPage page = new ItemsViewTriggerMarkupPage();
+        ItemsViewTriggerMarkupPage page = new();
 
         AssertAttached<ItemInvokedTriggerBehavior>((DependencyObject)page.FindName("ItemsViewHost"));
         Assert.IsTrue(GetTrigger<ItemInvokedTriggerBehavior>((DependencyObject)page.FindName("ItemsViewHost")).UseInvokedItem, "The property should be set from markup.");
@@ -853,7 +858,7 @@ public class EventTriggerBehaviorsTest
 #endif
     public void Markup_EveryTrigger_IsCreatedAndAttachedToItsHost()
     {
-        TriggerMarkupPage page = new TriggerMarkupPage();
+        TriggerMarkupPage page = new();
 
         DependencyObject frameworkElementHost = (DependencyObject)page.FindName("FrameworkElementHost");
         AssertAttached<LoadedTriggerBehavior>(frameworkElementHost);
@@ -929,7 +934,7 @@ public class EventTriggerBehaviorsTest
     [UITestMethod]
     public void Trigger_AttachedToAnElementOfAnotherType_Throws()
     {
-        ClickTriggerBehavior trigger = new ClickTriggerBehavior();
+        ClickTriggerBehavior trigger = new();
 
         TestUtilities.AssertThrowsInvalidOperationException(() => trigger.Attach(new Border()));
 
@@ -946,8 +951,8 @@ public class EventTriggerBehaviorsTest
         return TestUtilities.RunOnUIThreadAsync(async () =>
         {
             // The element has no handler for Loaded, so the trigger registers the first one
-            Button button = new Button();
-            StubAction action = new StubAction();
+            Button button = new();
+            StubAction action = new();
             LoadedTriggerBehavior trigger = CreateLoadedTrigger(action);
             Popup popup = TestUtilities.CreatePopup(button);
 
@@ -977,7 +982,7 @@ public class EventTriggerBehaviorsTest
 
     private static LoadedTriggerBehavior CreateLoadedTrigger(StubAction action)
     {
-        LoadedTriggerBehavior trigger = new LoadedTriggerBehavior();
+        LoadedTriggerBehavior trigger = new();
         trigger.Actions.Add(action);
 
         return trigger;
@@ -985,7 +990,7 @@ public class EventTriggerBehaviorsTest
 
     private static UnloadedTriggerBehavior CreateUnloadedTrigger(StubAction action)
     {
-        UnloadedTriggerBehavior trigger = new UnloadedTriggerBehavior();
+        UnloadedTriggerBehavior trigger = new();
         trigger.Actions.Add(action);
 
         return trigger;
@@ -1038,19 +1043,19 @@ public class EventTriggerBehaviorsTest
     {
         public LoadTracker(FrameworkElement element)
         {
-            element.Loaded += (sender, args) => this.LoadedCount++;
+            element.Loaded += (sender, args) => LoadedCount++;
             element.Unloaded += (sender, args) =>
             {
-                this.UnloadedCount++;
+                UnloadedCount++;
 
                 // IsLoaded is still true for a stale Unloaded event, the element is already back in the tree
                 if (TestUtilities.IsLoadedSupported && element.IsLoaded)
                 {
-                    this.StaleUnloadedCount++;
+                    StaleUnloadedCount++;
                 }
                 else
                 {
-                    this.RealUnloadedCount++;
+                    RealUnloadedCount++;
                 }
             };
         }
@@ -1070,10 +1075,10 @@ public class EventTriggerBehaviorsTest
 
         public object Execute(object sender, object parameter)
         {
-            this.ExecuteCount++;
+            ExecuteCount++;
 
             // Only the first call throws, so a trigger that is left subscribed fails the test instead of crashing the app
-            if (this.ExecuteCount == 1)
+            if (ExecuteCount == 1)
             {
                 throw new InvalidOperationException("The action failed.");
             }
