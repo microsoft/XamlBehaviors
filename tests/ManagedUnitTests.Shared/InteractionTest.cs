@@ -19,6 +19,7 @@ using Windows.UI.Xaml.Controls.Primitives;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class InteractionTest
 {
     [UITestMethod]

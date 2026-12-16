@@ -23,6 +23,7 @@ using Windows.UI.Xaml.Markup;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class GoToStateActionTest
 {
     private const string StateName = "TestState";

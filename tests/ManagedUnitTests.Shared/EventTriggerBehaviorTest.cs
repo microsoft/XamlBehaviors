@@ -19,6 +19,7 @@ namespace ManagedUnitTests;
 
 [TestClass]
 [SkipOnNativeAot("EventTriggerBehavior is not trim-safe.")]
+[OSCondition(OperatingSystems.Windows)]
 public class EventTriggerBehaviorTest
 {
     // Long enough for the Loaded events that the platform queues for the next tick to be raised, when a test checks that nothing happens

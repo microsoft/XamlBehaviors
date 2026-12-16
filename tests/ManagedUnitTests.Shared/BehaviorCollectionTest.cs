@@ -17,6 +17,7 @@ using Windows.UI.Xaml.Controls;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class BehaviorCollectionTest
 {
     [UITestMethod]

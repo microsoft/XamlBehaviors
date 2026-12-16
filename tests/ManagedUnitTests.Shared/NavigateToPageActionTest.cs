@@ -13,6 +13,7 @@ using Windows.UI.Xaml;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class NavigateToPageActionTest
 {
     private static readonly string TestPageName = typeof(BlankPage).FullName;

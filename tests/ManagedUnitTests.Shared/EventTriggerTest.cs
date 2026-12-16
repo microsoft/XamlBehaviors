@@ -15,6 +15,7 @@ using Windows.UI.Xaml.Controls;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class EventTriggerTest
 {
     [UITestMethod]

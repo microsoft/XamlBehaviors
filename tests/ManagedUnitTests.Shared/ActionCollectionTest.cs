@@ -8,6 +8,7 @@ using Microsoft.Xaml.Interactivity;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class ActionCollectionTest
 {
     [UITestMethod]

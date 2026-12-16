@@ -18,6 +18,7 @@ using Windows.UI.Xaml.Media;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class ElementLoadStateTest
 {
     [UITestMethod]

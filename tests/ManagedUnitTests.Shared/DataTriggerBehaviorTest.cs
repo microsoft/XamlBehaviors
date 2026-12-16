@@ -33,6 +33,7 @@ internal enum TestPermissions
 
 [TestClass]
 [SkipOnNativeAot("DataTriggerBehavior is not trim-safe.")]
+[OSCondition(OperatingSystems.Windows)]
 public class DataTriggerBehaviorTest
 {
     [UITestMethod]

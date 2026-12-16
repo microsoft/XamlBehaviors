@@ -129,6 +129,7 @@ public sealed class ButtonOnlyBehavior : LoadedDependentBehavior<Button>
 }
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class LoadedDependentBehaviorTest
 {
     // Long enough for the Loaded and Unloaded events that the platform raises for the next tick, when a test checks that nothing else happens

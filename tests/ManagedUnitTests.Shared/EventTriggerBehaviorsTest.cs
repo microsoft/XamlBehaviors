@@ -32,6 +32,7 @@ using Windows.UI.Xaml.Media;
 namespace ManagedUnitTests;
 
 [TestClass]
+[OSCondition(OperatingSystems.Windows)]
 public class EventTriggerBehaviorsTest
 {
     // Long enough for the Loaded and Unloaded events that the platform raises on the next tick to arrive, when a test checks that nothing else happens
