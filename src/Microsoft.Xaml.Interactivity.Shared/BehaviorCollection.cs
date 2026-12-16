@@ -24,13 +24,13 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     // modify the collection, so that attaching and detaching doesn't allocate on every call.
     // It is thread static as the behaviors are on the UI thread (there is one per window).
     [ThreadStatic]
-    private static List<DependencyObject> s_snapshotCache;
+    private static List<DependencyObject?>? s_snapshotCache;
 
     // After a VectorChanged event we need to compare the current state of the collection
     // with the old collection so that we can call Detach on all removed items. This mirror is
     // always updated before any behavior hook runs, as a hook can modify the collection. An item
     // that was rejected (and so is never attached) is a null entry, to keep the indices aligned.
-    private readonly List<DependencyObject> _oldCollection = [];
+    private readonly List<DependencyObject?> _oldCollection = [];
 
     // Set while detaching, so that a behavior added by a hook isn't attached to an object the collection is leaving,
     // and so that a hook detaching the collection again is ignored
@@ -45,9 +45,9 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     }
 
     /// <summary>
-    /// Gets the <see cref="DependencyObject"/> to which the <see cref="BehaviorCollection"/> is attached.
+    /// Gets the <see cref="DependencyObject"/> to which the <see cref="BehaviorCollection"/> is attached, or <see langword="null"/> while it is detached.
     /// </summary>
-    public DependencyObject AssociatedObject
+    public DependencyObject? AssociatedObject
     {
         get;
         private set;
@@ -95,22 +95,22 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
         // A single behavior is the common case, and a hook can't invalidate any other item, so skip the snapshot
         if (_oldCollection.Count == 1)
         {
-            if (_oldCollection[0] != null)
+            if (_oldCollection[0] is { } singleItem)
             {
-                AttachBehavior(_oldCollection[0]);
+                AttachBehavior(singleItem);
             }
 
             return;
         }
 
         // The behaviors can modify the collection from their hooks, so iterate over a snapshot
-        List<DependencyObject> snapshot = RentSnapshot();
+        List<DependencyObject?> snapshot = RentSnapshot();
 
         try
         {
             for (int i = 0; i < snapshot.Count; i++)
             {
-                DependencyObject item = snapshot[i];
+                DependencyObject? item = snapshot[i];
 
                 // Skip the nulls of rejected items, and the behaviors a hook removed before they were attached
                 if (item != null && _oldCollection.Contains(item))
@@ -149,9 +149,9 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
             // Same shortcuts as in Attach
             if (_oldCollection.Count == 1)
             {
-                if (_oldCollection[0] != null)
+                if (_oldCollection[0] is { } singleItem)
                 {
-                    DetachBehavior((IBehavior)_oldCollection[0]);
+                    DetachBehavior((IBehavior)singleItem);
                 }
             }
             else if (_oldCollection.Count > 1)
@@ -172,16 +172,16 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     /// </summary>
     private void DetachSnapshot()
     {
-        List<DependencyObject> snapshot = RentSnapshot();
+        List<DependencyObject?> snapshot = RentSnapshot();
 
         try
         {
             for (int i = 0; i < snapshot.Count; i++)
             {
                 // Skip the nulls of rejected items, and the behaviors a hook removed (which detached them)
-                if (snapshot[i] != null && _oldCollection.Contains(snapshot[i]))
+                if (snapshot[i] is { } item && _oldCollection.Contains(item))
                 {
-                    DetachBehavior((IBehavior)snapshot[i]);
+                    DetachBehavior((IBehavior)item);
                 }
             }
         }
@@ -210,7 +210,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
             case CollectionChange.ItemInserted:
                 int insertedIndex = (int)eventArgs.Index;
                 DependencyObject insertedItem = this[insertedIndex];
-                InvalidOperationException insertError = GetValidationException(insertedItem, _oldCollection);
+                InvalidOperationException? insertError = GetValidationException(insertedItem, _oldCollection);
 
                 // A null placeholder for a rejected item keeps the mirror indices aligned with the collection
                 _oldCollection.Insert(insertedIndex, insertError == null ? insertedItem : null);
@@ -227,8 +227,8 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
             case CollectionChange.ItemChanged:
                 int changeIndex = (int)eventArgs.Index;
                 DependencyObject newItem = this[changeIndex];
-                DependencyObject oldItem = _oldCollection[changeIndex];
-                InvalidOperationException changeError = GetValidationException(newItem, _oldCollection);
+                DependencyObject? oldItem = _oldCollection[changeIndex];
+                InvalidOperationException? changeError = GetValidationException(newItem, _oldCollection);
 
                 _oldCollection[changeIndex] = changeError == null ? newItem : null;
 
@@ -254,7 +254,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
             // A removed item: look it up in the mirror (the collection no longer has it), drop it and detach it
             case CollectionChange.ItemRemoved:
                 int removedIndex = (int)eventArgs.Index;
-                DependencyObject removedItem = _oldCollection[removedIndex];
+                DependencyObject? removedItem = _oldCollection[removedIndex];
                 _oldCollection.RemoveAt(removedIndex);
 
                 if (removedItem != null)
@@ -286,8 +286,8 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
         }
 
         // The old behaviors, to detach after the mirror has been rebuilt
-        List<DependencyObject> oldItems = RentSnapshot();
-        InvalidOperationException error = null;
+        List<DependencyObject?> oldItems = RentSnapshot();
+        InvalidOperationException? error = null;
 
         try
         {
@@ -297,7 +297,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
             for (int i = 0; i < items.Count; i++)
             {
                 DependencyObject item = items[i];
-                InvalidOperationException itemError = GetValidationException(item, _oldCollection);
+                InvalidOperationException? itemError = GetValidationException(item, _oldCollection);
 
                 // Rejected items get a null placeholder, and the first error is thrown at the end
                 _oldCollection.Add(itemError == null ? item : null);
@@ -307,15 +307,15 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
             // Taken before the hooks run, so that the behaviors they add are not attached twice. A Clear has
             // nothing to attach, unless a hook adds items, which are attached by the insert itself. This is a plain
             // allocation, as a reset that keeps items is rare (only IVector.ReplaceAll can do it) and not worth a second cache.
-            List<DependencyObject> newItems = _oldCollection.Count > 0 ? [.. _oldCollection] : null;
+            List<DependencyObject?>? newItems = _oldCollection.Count > 0 ? [.. _oldCollection] : null;
 
             // Detach the old behaviors, skipping the nulls of rejected items and the ones that are still in the
             // collection (kept by the reset, or added again by a hook, so they are still attached)
             for (int i = 0; i < oldItems.Count; i++)
             {
-                if (oldItems[i] != null && !_oldCollection.Contains(oldItems[i]))
+                if (oldItems[i] is { } oldItem && !_oldCollection.Contains(oldItem))
                 {
-                    DetachBehavior((IBehavior)oldItems[i]);
+                    DetachBehavior((IBehavior)oldItem);
                 }
             }
 
@@ -324,9 +324,9 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
                 // Attach the new behaviors, unless a detach hook removed them
                 for (int i = 0; i < newItems.Count; i++)
                 {
-                    if (newItems[i] != null && _oldCollection.Contains(newItems[i]))
+                    if (newItems[i] is { } newItem && _oldCollection.Contains(newItem))
                     {
-                        AttachBehavior(newItems[i]);
+                        AttachBehavior(newItem);
                     }
                 }
             }
@@ -350,9 +350,9 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     /// The snapshots are reused to not allocate on every attach and detach. A thread static list is enough as
     /// the behaviors are on the UI thread, and a nested call allocates its own list.
     /// </remarks>
-    private List<DependencyObject> RentSnapshot()
+    private List<DependencyObject?> RentSnapshot()
     {
-        List<DependencyObject> snapshot = s_snapshotCache ?? [];
+        List<DependencyObject?> snapshot = s_snapshotCache ?? [];
 
         s_snapshotCache = null;
         snapshot.AddRange(_oldCollection);
@@ -364,7 +364,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     /// Clears a snapshot and makes it available for reuse.
     /// </summary>
     /// <param name="snapshot">The snapshot to give back.</param>
-    private static void ReturnSnapshot(List<DependencyObject> snapshot)
+    private static void ReturnSnapshot(List<DependencyObject?> snapshot)
     {
         snapshot.Clear();
         s_snapshotCache = snapshot;
@@ -405,7 +405,7 @@ public sealed partial class BehaviorCollection : DependencyObjectCollection
     /// <param name="item">The item to validate.</param>
     /// <param name="existingItems">The items already in the collection, to detect duplicates.</param>
     /// <returns>The exception to throw if the item is not valid, or <see langword="null"/> otherwise.</returns>
-    private static InvalidOperationException GetValidationException(DependencyObject item, List<DependencyObject> existingItems)
+    private static InvalidOperationException? GetValidationException(DependencyObject item, List<DependencyObject?> existingItems)
     {
         if (item is not IBehavior)
         {

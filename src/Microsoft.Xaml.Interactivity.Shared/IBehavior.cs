@@ -15,9 +15,9 @@ namespace Microsoft.Xaml.Interactivity;
 public interface IBehavior
 {
     /// <summary>
-    /// Gets the <see cref="DependencyObject"/> to which the <seealso cref="IBehavior"/> is attached.
+    /// Gets the <see cref="DependencyObject"/> to which the <seealso cref="IBehavior"/> is attached, or <see langword="null"/> while it is detached.
     /// </summary>
-    DependencyObject AssociatedObject
+    DependencyObject? AssociatedObject
     {
         get;
     }

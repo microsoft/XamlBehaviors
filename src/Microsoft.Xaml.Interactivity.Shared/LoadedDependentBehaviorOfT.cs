@@ -117,7 +117,7 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
         try
         {
             // This is null if the type of the object was invalid, in which case nothing was subscribed or reported
-            T element = AssociatedObject;
+            T? element = AssociatedObject;
 
             if (element != null)
             {
@@ -168,14 +168,14 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
         // Besides the stale events (see above), this ignores the events that have no matching Loaded: the Unloaded event of an element is raised
         // after the behavior was detached by Interaction in the same event (the hook was already called), and for an element that was added to a
         // Popup and removed in the same tick (it was never reported as loaded).
-        if (!_isLoaded || !ReferenceEquals(sender, AssociatedObject))
+        if (!_isLoaded || AssociatedObject is not { } element || !ReferenceEquals(sender, element))
         {
             return;
         }
 
         // The event is raised asynchronously, so the element can be in the tree again by now (and, unless the platform can't tell,
         // that is the actual state: see ElementLoadState)
-        if (ElementLoadState.IsConfirmedLoaded(AssociatedObject))
+        if (ElementLoadState.IsConfirmedLoaded(element))
         {
             return;
         }

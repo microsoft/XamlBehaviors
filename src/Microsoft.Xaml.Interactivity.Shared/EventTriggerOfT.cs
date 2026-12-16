@@ -30,7 +30,7 @@ namespace Microsoft.Xaml.Interactivity;
 public abstract class EventTrigger<TSource> : Trigger<TSource> where TSource : DependencyObject
 {
     // The object RegisterEvent succeeded for, which UnregisterEvent has to be called with exactly once
-    private TSource _registeredSource;
+    private TSource? _registeredSource;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="EventTrigger{TSource}"/> class.
@@ -64,7 +64,7 @@ public abstract class EventTrigger<TSource> : Trigger<TSource> where TSource : D
     /// <inheritdoc/>
     protected sealed override void OnDetaching()
     {
-        TSource source = _registeredSource;
+        TSource? source = _registeredSource;
 
         if (source != null)
         {
@@ -97,7 +97,7 @@ public abstract class EventTrigger<TSource> : Trigger<TSource> where TSource : D
     /// The sender of the event is used and not <see cref="Behavior.AssociatedObject"/>, as the latter is <see langword="null"/> by the time
     /// a trigger is detached because the element it is attached to was unloaded.
     /// </remarks>
-    protected void OnEvent(object sender, object args)
+    protected void OnEvent(object? sender, object? args)
     {
         _ = Interaction.ExecuteActions(sender, Actions, args);
     }

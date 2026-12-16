@@ -33,7 +33,7 @@ public abstract class Trigger : Behavior, ITrigger
     {
         get
         {
-            ActionCollection actionCollection = (ActionCollection)GetValue(Trigger.ActionsProperty);
+            ActionCollection? actionCollection = (ActionCollection?)GetValue(Trigger.ActionsProperty);
             if (actionCollection == null)
             {
                 actionCollection = [];

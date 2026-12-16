@@ -20,6 +20,7 @@
     </NuGetPackageImportStamp>
     <TargetFrameworkProfile />
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <Nullable>annotations</Nullable>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
