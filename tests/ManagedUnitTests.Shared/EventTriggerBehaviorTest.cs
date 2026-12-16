@@ -25,6 +25,8 @@ public class EventTriggerBehaviorTest
     // Long enough for the Loaded events that the platform queues for the next tick to be raised, when a test checks that nothing happens
     private const int QuietPeriodMilliseconds = 300;
 
+    public TestContext TestContext { get; set; }
+
     [TestMethod]
     public Task Loaded_ChildOfElementNotInLiveTree_FiresOnceWhenAddedToLiveTree()
     {
@@ -41,13 +43,13 @@ public class EventTriggerBehaviorTest
 
             try
             {
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(0, action.ExecuteCount, "The action should not be executed while the element is not in the live tree.");
 
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the element is loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once.");
                 Assert.AreSame(button, action.Sender);
@@ -88,7 +90,7 @@ public class EventTriggerBehaviorTest
                 Interaction.GetBehaviors(button).Add(CreateTrigger(action));
 
                 await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the pending Loaded event is raised.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once.");
                 Assert.AreEqual(1, loadedCount, "The Loaded event should only be raised once.");
@@ -118,7 +120,7 @@ public class EventTriggerBehaviorTest
                 await TestUtilities.WaitUntilAsync(() => loadedCount == 1, "The element should be loaded.");
 
                 Interaction.GetBehaviors(button).Add(CreateTrigger(action));
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(0, action.ExecuteCount, "The Loaded event was already raised for the element, so the action should not be executed.");
                 Assert.AreEqual(1, loadedCount, "The Loaded event should not be raised again.");
@@ -152,7 +154,7 @@ public class EventTriggerBehaviorTest
             {
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => loadedCount == 1, "The element should be loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The action should be executed when the element is loaded.");
 
@@ -161,7 +163,7 @@ public class EventTriggerBehaviorTest
 
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => loadedCount == 2, "The element should be loaded again.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(2, loadedCount, "The Loaded event should be raised once each time the element is loaded.");
 

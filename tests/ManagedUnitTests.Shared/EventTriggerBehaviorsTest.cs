@@ -38,6 +38,8 @@ public class EventTriggerBehaviorsTest
     // Long enough for the Loaded and Unloaded events that the platform raises on the next tick to arrive, when a test checks that nothing else happens
     private const int QuietPeriodMilliseconds = 300;
 
+    public TestContext TestContext { get; set; }
+
     [UITestMethod]
     public void Checked_And_Unchecked_ExecuteTheActionsWhenTheStateChanges()
     {
@@ -357,7 +359,7 @@ public class EventTriggerBehaviorsTest
             provider.Invoke();
 
             await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the button is clicked.");
-            await Task.Delay(QuietPeriodMilliseconds);
+            await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
             Assert.AreEqual(1, action.ExecuteCount);
             Assert.AreSame(button, action.Sender);
@@ -377,7 +379,7 @@ public class EventTriggerBehaviorsTest
             {
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => border.ActualWidth == 10, "The element should be laid out.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 SizeChangedTriggerBehavior trigger = new();
                 trigger.Actions.Add(action);
@@ -385,7 +387,7 @@ public class EventTriggerBehaviorsTest
 
                 border.Width = 20;
                 await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the size changes.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount);
                 Assert.AreSame(border, action.Sender);
@@ -414,13 +416,13 @@ public class EventTriggerBehaviorsTest
 
             try
             {
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(0, action.ExecuteCount, "The action should not be executed while the element is not in the live tree.");
 
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the element is loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once.");
                 Assert.AreSame(button, action.Sender);
@@ -451,7 +453,7 @@ public class EventTriggerBehaviorsTest
             {
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 1, "The element should be loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once when the element is loaded.");
 
@@ -460,7 +462,7 @@ public class EventTriggerBehaviorsTest
 
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 2, "The element should be loaded again.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(2, action.ExecuteCount, "The action should be executed once more when the element is loaded again.");
             }
@@ -496,7 +498,7 @@ public class EventTriggerBehaviorsTest
                 Interaction.GetBehaviors(button).Add(CreateLoadedTrigger(action));
 
                 await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 0, "The action should be executed when the pending Loaded event is raised.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once.");
                 Assert.AreEqual(1, tracker.LoadedCount, "The Loaded event should only be raised once.");
@@ -550,7 +552,7 @@ public class EventTriggerBehaviorsTest
                 await TestUtilities.WaitUntilAsync(() => !button.IsLoaded, "The element should be unloaded.");
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => action.ExecuteCount > 1, "The action should be executed when the element is loaded again.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(2, action.ExecuteCount);
             }
@@ -592,7 +594,7 @@ public class EventTriggerBehaviorsTest
                 await TestUtilities.WaitUntilAsync(() => !button.IsLoaded, "The element should be unloaded.");
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => button.IsLoaded, "The element should be loaded again.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The detached trigger should not execute its actions.");
             }
@@ -619,13 +621,13 @@ public class EventTriggerBehaviorsTest
             {
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 1, "The element should be loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(0, action.ExecuteCount, "The action should not be executed when the element is loaded.");
 
                 popup.IsOpen = false;
                 await TestUtilities.WaitUntilAsync(() => tracker.UnloadedCount == 1, "The element should be unloaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The action should be executed once.");
                 Assert.AreSame(button, action.Sender, "The element should be passed even though the trigger was already detached.");
@@ -657,19 +659,19 @@ public class EventTriggerBehaviorsTest
 
                 popup.IsOpen = false;
                 await TestUtilities.WaitUntilAsync(() => tracker.UnloadedCount == 1, "The element should be unloaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount);
 
                 popup.IsOpen = true;
                 await TestUtilities.WaitUntilAsync(() => tracker.LoadedCount == 2, "The element should be loaded again.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, action.ExecuteCount, "The action should not be executed when the element is loaded again.");
 
                 popup.IsOpen = false;
                 await TestUtilities.WaitUntilAsync(() => tracker.UnloadedCount == 2, "The element should be unloaded again.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(2, action.ExecuteCount, "The action should be executed again after the element is unloaded again.");
             }
@@ -708,7 +710,7 @@ public class EventTriggerBehaviorsTest
                     popup.IsOpen = false;
                     popup.IsOpen = true;
 
-                    await Task.Delay(QuietPeriodMilliseconds);
+                    await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
                 }
 
                 if (tracker.StaleUnloadedCount == 0)
@@ -737,7 +739,7 @@ public class EventTriggerBehaviorsTest
             Border parent = new() { Child = button };
             parent.Child = null;
 
-            await Task.Delay(QuietPeriodMilliseconds);
+            await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
             Assert.AreEqual(0, action.ExecuteCount);
         });

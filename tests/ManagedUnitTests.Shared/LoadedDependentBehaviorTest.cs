@@ -278,7 +278,7 @@ public class LoadedDependentBehaviorTest
 
                 AssertCalls(behavior, HookKind.Loaded);
 
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded);
                 Assert.AreEqual(1, tracker.Loaded);
@@ -311,7 +311,7 @@ public class LoadedDependentBehaviorTest
 
                 // The behavior is the only one that subscribes to Loaded, so it is the first handler of the element
                 behavior.Attach(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded);
             }
@@ -345,7 +345,7 @@ public class LoadedDependentBehaviorTest
                 behavior.Attach(element);
                 behavior.Detach();
                 behavior.Attach(element);
-                await Task.Delay(2 * QuietPeriodMilliseconds);
+                await Task.Delay(2 * QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 TestContext.WriteLine("Hooks: " + string.Join(",", behavior.Calls.ConvertAll(call => call.Kind.ToString())));
 
@@ -391,7 +391,7 @@ public class LoadedDependentBehaviorTest
                     otherStage.Add(other);
                     await TestUtilities.WaitUntilAsync(() => otherLoaded == 1, "The other element should be loaded.");
                     otherStage.RemoveFromParent();
-                    await Task.Delay(100);
+                    await Task.Delay(100, TestContext.CancellationToken);
                 }
 
                 TestContext.WriteLine("Hooks: " + string.Join(",", behavior.Calls.ConvertAll(call => call.Kind.ToString())));
@@ -423,7 +423,7 @@ public class LoadedDependentBehaviorTest
 
                 stage.Add(element);
                 await WaitForCallsAsync(behavior, 1);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded);
             }
@@ -462,7 +462,7 @@ public class LoadedDependentBehaviorTest
                 AssertCalls(behavior);
 
                 await WaitForCallsAsync(behavior, 1);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded);
                 Assert.AreEqual(1, tracker.Loaded);
@@ -500,7 +500,7 @@ public class LoadedDependentBehaviorTest
                     Assert.IsFalse(behavior.ReportedLoaded);
                 }
 
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded, HookKind.Loaded, HookKind.Unloaded, HookKind.Loaded, HookKind.Unloaded);
                 Assert.AreSame(element, behavior.AssociatedObject, "A behavior that was attached manually should stay attached.");
@@ -542,7 +542,7 @@ public class LoadedDependentBehaviorTest
                 // The element is not observed anymore
                 stage.RemoveFromParent();
                 stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -570,7 +570,7 @@ public class LoadedDependentBehaviorTest
 
                 stage.Add(element);
                 await TestUtilities.WaitUntilAsync(() => tracker.Loaded == 1, "The element should be loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior);
             }
@@ -599,7 +599,7 @@ public class LoadedDependentBehaviorTest
                 await WaitForCallsAsync(behavior, 2);
 
                 behavior.Detach();
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -629,21 +629,21 @@ public class LoadedDependentBehaviorTest
 
                 stage.RemoveFromParent();
                 await WaitForCallsAsync(behavior, 2);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
                 Assert.IsNull(behavior.AssociatedObject, "Interaction should have detached the behavior when the element was unloaded.");
 
                 stage.Add(element);
                 await WaitForCallsAsync(behavior, 3);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded, HookKind.Loaded);
                 Assert.AreSame(element, behavior.AssociatedObject, "Interaction should have attached the behavior again when the element was loaded.");
 
                 stage.RemoveFromParent();
                 await WaitForCallsAsync(behavior, 4);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -673,7 +673,7 @@ public class LoadedDependentBehaviorTest
 
                 AssertCalls(behavior, HookKind.Loaded);
 
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded);
             }
@@ -700,20 +700,20 @@ public class LoadedDependentBehaviorTest
 
                 stage.Add(page);
                 await WaitForCallsAsync(behavior, 1);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded);
                 Assert.AreSame(page.FindName("Target"), behavior.AssociatedObject);
 
                 stage.RemoveFromParent();
                 await WaitForCallsAsync(behavior, 2);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
 
                 stage.Add(page);
                 await WaitForCallsAsync(behavior, 3);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded, HookKind.Loaded);
             }
@@ -876,9 +876,9 @@ public class LoadedDependentBehaviorTest
                 Assert.IsNull(behavior.AssociatedObject);
 
                 stage.Add(element);
-                await Task.Delay(2 * QuietPeriodMilliseconds);
+                await Task.Delay(2 * QuietPeriodMilliseconds, TestContext.CancellationToken);
                 stage.RemoveFromParent();
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(0, behavior.HookCount, "The behavior should not have observed the element.");
             }
@@ -946,7 +946,7 @@ public class LoadedDependentBehaviorTest
                 // The behavior is already unsubscribed, so the element doesn't get any other hook
                 stage.RemoveFromParent();
                 stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
 
@@ -984,7 +984,7 @@ public class LoadedDependentBehaviorTest
                 Assert.IsNull(behavior.AssociatedObject);
 
                 stage.RemoveFromParent();
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -1031,7 +1031,7 @@ public class LoadedDependentBehaviorTest
                 behavior.Attach(element);
                 stage.Add(element);
                 await WaitForCallsAsync(behavior, 3);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded, HookKind.Loaded);
             }
@@ -1056,14 +1056,14 @@ public class LoadedDependentBehaviorTest
                 behavior.Attach(element);
                 stage.Add(element);
                 await WaitForCallsAsync(behavior, 2);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
                 Assert.IsNull(behavior.AssociatedObject);
 
                 stage.RemoveFromParent();
                 stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -1094,7 +1094,7 @@ public class LoadedDependentBehaviorTest
                 Assert.IsNull(behavior.AssociatedObject);
 
                 stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -1164,7 +1164,7 @@ public class LoadedDependentBehaviorTest
                 behavior.Attach(element);
                 stage.Add(element);
                 await TestUtilities.WaitUntilAsync(() => loaded == 1, "The element should be loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior);
                 Assert.IsFalse(behavior.ReportedLoaded);
@@ -1200,7 +1200,7 @@ public class LoadedDependentBehaviorTest
                 behavior.Attach(element);
                 stage.Add(element);
                 await TestUtilities.WaitUntilAsync(() => loaded == 1, "The element should be loaded.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 // The other element is not loaded, so the behavior can't be either
                 AssertCalls(behavior);
@@ -1227,7 +1227,7 @@ public class LoadedDependentBehaviorTest
                 behavior.Attach(element);
                 stage.Add(element);
                 await WaitForCallsAsync(behavior, 2);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
             }
@@ -1270,7 +1270,7 @@ public class LoadedDependentBehaviorTest
                 {
                     stage.Close();
                     stage.Reopen();
-                    await Task.Delay(400);
+                    await Task.Delay(400, TestContext.CancellationToken);
 
                     AssertWellFormed(behavior);
                 }
@@ -1304,13 +1304,13 @@ public class LoadedDependentBehaviorTest
                 stage.Add(element);
                 await TestUtilities.WaitUntilAsync(() => behavior.LoadedCount == 1, "The loaded hook should run.");
                 stage.RemoveFromParent();
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(1, behavior.LoadedCount, "The loaded hook should not run when the element is unloaded.");
 
                 stage.Add(element);
                 await TestUtilities.WaitUntilAsync(() => behavior.LoadedCount == 2, "The loaded hook should run again when the element is loaded again.");
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
                 behavior.Detach();
 
                 Assert.AreEqual(2, behavior.LoadedCount);
@@ -1335,7 +1335,7 @@ public class LoadedDependentBehaviorTest
             {
                 behavior.Attach(element);
                 stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
 
                 Assert.AreEqual(0, behavior.UnloadedCount);
 
@@ -1343,7 +1343,7 @@ public class LoadedDependentBehaviorTest
                 await TestUtilities.WaitUntilAsync(() => behavior.UnloadedCount == 1, "The unloaded hook should run.");
 
                 stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds);
+                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
                 behavior.Detach();
 
                 Assert.AreEqual(2, behavior.UnloadedCount, "Detaching while loaded should run the unloaded hook.");
