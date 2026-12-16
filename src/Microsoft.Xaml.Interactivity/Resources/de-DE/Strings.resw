@@ -24,7 +24,7 @@
     <comment>{0} is the PropertyName property value specified by the user. {1} is the Type we are trying to find a property on.</comment>
   </data>
   <data name="ChangePropertyActionCannotSetValueExceptionMessage" xml:space="preserve">
-    <value>Kann keinen Wert vom Typ {0} zu einer Eigenschaft {1} vom Typ {2} zuweisen. Die Eigenschaft {1} kann nur Werten vom Typ {2} zugewiesen werden.</value>
+    <value>Ein Wert vom Typ {0} kann der Eigenschaft {1} vom Typ {2} nicht zugewiesen werden. Der Eigenschaft {1} können nur Werte vom Typ {2} zugewiesen werden.</value>
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">

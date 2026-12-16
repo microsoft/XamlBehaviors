@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="CallMethodActionValidMethodNotFoundExceptionMessage" xml:space="preserve">
-    <value>Неможливо знайти метод з ім'ям {0} в об'єкті типу {1}, який відповідав би очікуваному підпису.</value>
+    <value>Неможливо знайти метод з ім'ям {0} в об'єкті типу {1}, який відповідав би очікуваній сигнатурі.</value>
     <comment>{0} is the name of the method that could not be found. {1} is the name of the type that was searched for the method.</comment>
   </data>
   <data name="CannotAttachBehaviorMultipleTimesExceptionMessage" xml:space="preserve">
@@ -28,7 +28,7 @@
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
-    <value>Властивість {0}, яке визначається типом {1}, не надає заданий метод і, отже, не може бути змінено.</value>
+    <value>Властивість {0}, яка визначається типом {1}, не надає метод set і, отже, не може бути змінена.</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
   </data>
   <data name="GoToStateActionTargetHasNoStateGroups" xml:space="preserve">
@@ -51,9 +51,9 @@
     <value>Неможливо додати екземпляр поведінки в колекцію BehaviorCollection більше одного разу.</value>
   </data>
   <data name="NonActionAddedToActionCollectionExceptionMessage" xml:space="preserve">
-    <value>В колекції ActionCollection підтримуються тільки типи Action.</value>
+    <value>У колекції ActionCollection підтримуються тільки типи IAction.</value>
   </data>
   <data name="NonBehaviorAddedToBehaviorCollectionExceptionMessage" xml:space="preserve">
-    <value>В колекції BehaviorCollection підтримуються тільки типи Behavior.</value>
+    <value>У колекції BehaviorCollection підтримуються тільки типи IBehavior.</value>
   </data>
 </root>

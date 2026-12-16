@@ -28,7 +28,7 @@
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
-    <value>La propiedad {0} definida por el tipo {1} no expone un método establecido y, por lo tanto, no se puede modificar.</value>
+    <value>La propiedad {0} definida por el tipo {1} no expone un método set y, por lo tanto, no se puede modificar.</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
   </data>
   <data name="GoToStateActionTargetHasNoStateGroups" xml:space="preserve">

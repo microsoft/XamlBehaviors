@@ -20,15 +20,15 @@
     <value>ビヘイビアーのインスタンスは、1 度に複数のオブジェクトに追加することはできません。</value>
   </data>
   <data name="ChangePropertyActionCannotFindPropertyNameExceptionMessage" xml:space="preserve">
-    <value>名前が {0} (型 {1}) のプロパティが見つかりません。</value>
+    <value>型 {1} に {0} という名前のプロパティが見つかりません。</value>
     <comment>{0} is the PropertyName property value specified by the user. {1} is the Type we are trying to find a property on.</comment>
   </data>
   <data name="ChangePropertyActionCannotSetValueExceptionMessage" xml:space="preserve">
-    <value>型 {0} の値をプロパティ {1} (型 {2}) に割り当てることができません。{1} プロパティは、型 {2} の値にのみ割り当てることができます。</value>
+    <value>型 {0} の値をプロパティ {1} (型 {2}) に割り当てることができません。{1} プロパティには、型 {2} の値のみを割り当てることができます。</value>
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
-    <value>プロパティ {0} (型 {1} で定義) は、set メソッドを提示していないため、修正できません。</value>
+    <value>プロパティ {0} (型 {1} で定義) は、set メソッドを公開していないため、変更できません。</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
   </data>
   <data name="GoToStateActionTargetHasNoStateGroups" xml:space="preserve">

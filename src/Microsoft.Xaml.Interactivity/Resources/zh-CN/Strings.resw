@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="CallMethodActionValidMethodNotFoundExceptionMessage" xml:space="preserve">
-    <value>在 {1} 类型的对象上找不到符合正确签名的名为 {0} 的方法。</value>
+    <value>在 {1} 类型的对象上找不到符合预期签名的名为 {0} 的方法。</value>
     <comment>{0} is the name of the method that could not be found. {1} is the name of the type that was searched for the method.</comment>
   </data>
   <data name="CannotAttachBehaviorMultipleTimesExceptionMessage" xml:space="preserve">
@@ -28,7 +28,7 @@
     <comment>{0} is the type name of the illegal value, or "null" if value is null. {1} is the name of the property. {2} is the type of the property.</comment>
   </data>
   <data name="ChangePropertyActionPropertyIsReadOnlyExceptionMessage" xml:space="preserve">
-    <value>类型 {1} 定义的属性 {0} 不 揭示 set 方法，因此不可修改。</value>
+    <value>类型 {1} 定义的属性 {0} 未公开 set 方法，因此不可修改。</value>
     <comment>{0} is the name of the property. {1} is the name of the type that defines the property.</comment>
   </data>
   <data name="GoToStateActionTargetHasNoStateGroups" xml:space="preserve">
