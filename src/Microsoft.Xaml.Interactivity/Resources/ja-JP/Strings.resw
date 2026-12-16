@@ -53,7 +53,7 @@
   </data>
   <data name="InvalidRightOperand" xml:space="preserve">
     <value>型 {0} の Value プロパティは、演算子 {1} と共に使用できません。</value>
-    <comment>{1} is the type of the DataTriggerBehavior.Value property specified by the user. {1} is one of the ComparisonConditionType enum values.</comment>
+    <comment>{0} is the type of the DataTriggerBehavior.Value property specified by the user. {1} is one of the ComparisonConditionType enum values.</comment>
   </data>
   <data name="DuplicateBehaviorInCollectionExceptionMessage" xml:space="preserve">
     <value>ビヘイビアーのインスタンスを BehaviorCollection に複数回追加することはできません。</value>

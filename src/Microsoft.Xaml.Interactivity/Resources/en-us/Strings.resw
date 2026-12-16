@@ -174,6 +174,6 @@
   </data>
   <data name="InvalidRightOperand" xml:space="preserve">
     <value>Value property of type {0} cannot be used with operator {1}.</value>
-    <comment>{1} is the type of the DataTriggerBehavior.Value property specified by the user. {1} is one of the ComparisonConditionType enum values.</comment>
+    <comment>{0} is the type of the DataTriggerBehavior.Value property specified by the user. {1} is one of the ComparisonConditionType enum values.</comment>
   </data>
 </root>
