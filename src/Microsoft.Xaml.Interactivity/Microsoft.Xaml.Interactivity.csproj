@@ -22,7 +22,11 @@
     <Nullable>enable</Nullable>
 
     <!-- The nullable attributes that the shared source uses and the uap10.0 BCL lacks. Only these are generated, as internal types (see PolySharp) -->
-    <PolySharpIncludeGeneratedTypes>System.Diagnostics.CodeAnalysis.MemberNotNullAttribute;System.Diagnostics.CodeAnalysis.NotNullAttribute;System.Diagnostics.CodeAnalysis.NotNullWhenAttribute</PolySharpIncludeGeneratedTypes>
+    <PolySharpIncludeGeneratedTypes>
+      System.Diagnostics.CodeAnalysis.MemberNotNullAttribute;
+      System.Diagnostics.CodeAnalysis.NotNullAttribute;
+      System.Diagnostics.CodeAnalysis.NotNullWhenAttribute
+    </PolySharpIncludeGeneratedTypes>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
