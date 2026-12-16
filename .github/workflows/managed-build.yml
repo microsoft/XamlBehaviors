@@ -17,10 +17,8 @@ jobs:
     - name: Checkout XamlBehaviors.git 
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-    - name: Install the .NET 10.0.x SDK
+    - name: Install the .NET SDK from global.json
       uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-      with:
-        dotnet-version: 10.0.x
 
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
@@ -82,10 +80,8 @@ jobs:
     - name: Checkout XamlBehaviors.git 
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-    - name: Install the .NET 10.0.x SDK
+    - name: Install the .NET SDK from global.json
       uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-      with:
-        dotnet-version: 10.0.x
 
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
@@ -119,3 +115,34 @@ jobs:
         name: test_results_aot_Release_x64
         path: TestResults\**\*.trx
         if-no-files-found: warn
+
+  # Enforces all the diagnostics ('dotnet format' without '--diagnostics'), including the ones that the build doesn't report (like IDE0003).
+  # It only covers the SDK-style projects, so the last step also checks the whitespace of every file.
+  managed-format:
+    runs-on: windows-2025-vs2026
+    steps:
+    - name: Checkout XamlBehaviors.git
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+    - name: Install the .NET SDK from global.json
+      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+
+    - name: Verify the format of Microsoft.Xaml.Interactivity.Uwp
+      if: ${{ !cancelled() }}
+      run: dotnet format src\Microsoft.Xaml.Interactivity.Uwp\Microsoft.Xaml.Interactivity.Uwp.csproj --verify-no-changes
+
+    - name: Verify the format of Microsoft.Xaml.Interactivity.WinUI
+      if: ${{ !cancelled() }}
+      run: dotnet format src\Microsoft.Xaml.Interactivity.WinUI\Microsoft.Xaml.Interactivity.WinUI.csproj --verify-no-changes
+
+    - name: Verify the format of ManagedUnitTests.WinUI
+      if: ${{ !cancelled() }}
+      run: dotnet format tests\ManagedUnitTests.WinUI\ManagedUnitTests.WinUI.csproj --verify-no-changes
+
+    - name: Verify the format of XAMLBehaviorsSample
+      if: ${{ !cancelled() }}
+      run: dotnet format samples\XAMLBehaviorsSample\XAMLBehaviorsSample.csproj --verify-no-changes
+
+    - name: Verify the whitespace of all the files
+      if: ${{ !cancelled() }}
+      run: dotnet format whitespace --folder . --verify-no-changes
