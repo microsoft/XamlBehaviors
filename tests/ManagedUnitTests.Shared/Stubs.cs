@@ -8,13 +8,9 @@ using Microsoft.Xaml.Interactivity;
 #if WinUI
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Navigation;
 #else
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Data;
-using Windows.UI.Xaml.Navigation;
 #endif
 
 namespace ManagedUnitTests;
@@ -152,12 +148,7 @@ public class EventObjectStub : DependencyObject
 {
     public string Name;
 
-    public delegate void IntEventHandler(int i);
-
     public event EventHandler StubEvent;
-    public event EventHandler StubEvent2;
-    public event IntEventHandler IntEvent;
-    public event EventHandler Click;
 
     public EventObjectStub(string name = null)
     {
@@ -168,174 +159,6 @@ public class EventObjectStub : DependencyObject
     {
         StubEvent?.Invoke(this, new EventArgs());
     }
-
-    public void FireClickEvent()
-    {
-        Click?.Invoke(this, new EventArgs());
-    }
-
-    public void FireStubEvent2()
-    {
-        StubEvent2?.Invoke(this, new EventArgs());
-    }
-
-    public void FireIntEvent()
-    {
-        IntEvent?.Invoke(0);
-    }
-}
-
-public class ClrEventClassStub
-{
-    public event EventHandler Event;
-    public static readonly string EventName = "Event";
-
-    public void Fire()
-    {
-        Event?.Invoke(this, EventArgs.Empty);
-    }
-}
-
-public class ChangePropertyActionTargetStub
-{
-    public const string DoublePropertyName = "DoubleProperty";
-    public const string StringPropertyName = "StringProperty";
-    public const string ObjectPropertyName = "ObjectProperty";
-    public const string AdditivePropertyName = "AdditiveProperty";
-    public const string WriteOnlyPropertyName = "WriteOnlyProperty";
-
-    public double DoubleProperty
-    {
-        get;
-        set;
-    }
-
-    public string StringProperty
-    {
-        get;
-        set;
-    }
-
-    public object ObjectProperty
-    {
-        get;
-        set;
-    }
-
-    public object WriteOnlyProperty
-    {
-        set
-        {
-        }
-    }
-}
-
-public partial class NavigateToPageActionTargetStub : Frame
-{
-    public bool HasNavigated
-    {
-        get;
-        private set;
-    }
-
-    public object LastParameter
-    {
-        get;
-        private set;
-    }
-
-    public new bool Navigate(Type sourcePageType)
-    {
-        HasNavigated = true;
-        return true;
-    }
-
-    public new bool Navigate(Type sourcePageType, object parameter)
-    {
-        HasNavigated = true;
-        LastParameter = parameter;
-
-        return true;
-    }
-}
-
-public class MethodObjectStub : DependencyObject
-{
-    public string LastMethodCalled
-    {
-        get;
-        private set;
-    }
-
-    public MethodObjectStub()
-    {
-        LastMethodCalled = "None";
-    }
-
-    public void UniqueMethodWithNoParameters()
-    {
-        LastMethodCalled = "UniqueMethodWithNoParameters";
-    }
-
-    public void DuplicatedMethod()
-    {
-        LastMethodCalled = "DuplicatedMethodWithNoParameters";
-    }
-
-    public void DuplicatedMethod(object sender, EventArgs args)
-    {
-        LastMethodCalled = "DuplicatedMethodWithEventHandlerSignature";
-    }
-
-    public void DuplicatedMethod(object sender, StubEventArgs args)
-    {
-        LastMethodCalled = "DuplicatedMethodWithStubEventArgsSignature";
-    }
-
-    private void AnotherDuplicateMethod()
-    {
-        LastMethodCalled = "HiddenAnotherDuplicateMethod";
-    }
-
-    public void AnotherDuplicateMethod(object sender, object args)
-    {
-        LastMethodCalled = "AnotherDuplicateMethod";
-    }
-
-    public void AnotherDuplicateMethod(object sender, int args)
-    {
-        LastMethodCalled = "AnotherDuplicateMethodWithValueType";
-    }
-
-    public void IndistinguishableWithNullMethod(object sender, Nullable<bool> args)
-    {
-        LastMethodCalled = "NullableIndistinguishableWithNullMethod";
-    }
-
-    public void IndistinguishableWithNullMethod(object sender, Button args)
-    {
-        LastMethodCalled = "ButtonIndistinguishableWithNullMethod";
-    }
-
-    public void IndistinguishableWithNullMethod(object sender, bool args)
-    {
-        LastMethodCalled = "BoolIndistinguishableWithNullMethod";
-    }
-
-    public int IncompatibleReturnType()
-    {
-        LastMethodCalled = "IncompatibleReturnType";
-        return 0;
-    }
-
-    public void IncompatibleParameters(double d)
-    {
-        LastMethodCalled = "IncompatibleParameters";
-    }
-}
-
-public class StubEventArgs : EventArgs
-{
 }
 
 public partial class StubCommand : ICommand
@@ -371,57 +194,6 @@ public partial class StubCommand : ICommand
     }
 }
 
-public partial class BoolToTestParameterConverter : IValueConverter
-{
-    public object Convert(object value, Type targetType, object parameter, string language)
-    {
-        if (value == null ||
-            !bool.TryParse(value.ToString(), out bool boolValue) ||
-            !bool.TryParse(parameter.ToString(), out bool boolParameter))
-        {
-            return null;
-        }
-
-        string convertedValue = boolValue && boolParameter ? "TrueParameter" : "FalseParameter";
-        return convertedValue + language;
-    }
-
-    public object ConvertBack(object value, Type targetType, object parameter, string language)
-    {
-        throw new NotImplementedException();
-    }
-}
-
-public partial class StubFrame : Frame
-{
-    public bool NavigatedTo
-    {
-        get;
-        private set;
-    }
-
-    public object Parameter
-    {
-        get;
-        private set;
-    }
-
-    public StubFrame()
-    {
-        Navigated += OnNavigated;
-    }
-
-    private void OnNavigated(object sender, NavigationEventArgs e)
-    {
-        NavigatedTo = true;
-        Parameter = e.Parameter;
-    }
-}
-
-public partial class StubPage : Page
-{
-}
-
 public partial class NavigableStub : DependencyObject, INavigate
 {
     public string NavigatedTypeFullName
@@ -434,17 +206,5 @@ public partial class NavigableStub : DependencyObject, INavigate
     {
         NavigatedTypeFullName = sourcePageType.FullName;
         return true;
-    }
-}
-
-public static class BehaviorTestHelper
-{
-    public static T CreateNamedElement<T>(string name) where T : FrameworkElement, new()
-    {
-        T frameworkElement = new()
-        {
-            Name = name
-        };
-        return frameworkElement;
     }
 }
