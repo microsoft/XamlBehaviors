@@ -42,7 +42,8 @@
                         TextWrapping="WrapWholeWords">
                         <TextBlock.Text>
                             Implementing a Custom Behavior for DragPositionBehavior allows controls to be moved around the canvas.
-                            In this example, the shapes are able to be dragged around the page using a mouse drag.
+                            In this example, the shapes are able to be dragged around the page using the mouse, touch or a pen.
+                            The blue square is rotated and scaled by its own RenderTransform, which the behavior keeps while it moves the square.
                         </TextBlock.Text>
                     </TextBlock>
                     <RichTextBlock
@@ -54,7 +55,7 @@
                         TextWrapping="WrapWholeWords">
 					<Paragraph>&lt;Rectangle>
     &lt;Interactivity:Interaction.Behaviors>
-        &lt;Behaviors:DragPositionBehavior/>
+        &lt;local:DragPositionBehavior/>
     &lt;/Interactivity:Interaction.Behaviors>
 &lt;/Rectangle></Paragraph>
 				</RichTextBlock>
@@ -89,6 +90,26 @@
                     Fill="{StaticResource PinkBrush}"
                     Stroke="Black"
                     StrokeThickness="0">
+                    <Interactivity:Interaction.Behaviors>
+                        <local:DragPositionBehavior />
+                    </Interactivity:Interaction.Behaviors>
+                </Rectangle>
+                <Rectangle
+                    Width="100"
+                    Height="100"
+                    Margin="40"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Bottom"
+                    Fill="{StaticResource RoyalBlueBrush}"
+                    RenderTransformOrigin="0.5,0.5"
+                    Stroke="Black"
+                    StrokeThickness="0">
+                    <Rectangle.RenderTransform>
+                        <CompositeTransform
+                            Rotation="30"
+                            ScaleX="1.25"
+                            ScaleY="1.25" />
+                    </Rectangle.RenderTransform>
                     <Interactivity:Interaction.Behaviors>
                         <local:DragPositionBehavior />
                     </Interactivity:Interaction.Behaviors>
