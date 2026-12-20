@@ -56,10 +56,10 @@
     &lt;Interactivity:Interaction.Behaviors>
         &lt;Interactivity:DataTriggerBehavior Binding="{Binding IsChecked, ElementName=checkBox}" Value="True">
             &lt;Interactivity:GoToStateAction StateName="Disabled" TargetObject="{Binding ElementName=sampleStateButton}"/>
-        &lt;/Interactions:DataTriggerBehavior>
+        &lt;/Interactivity:DataTriggerBehavior>
         &lt;Interactivity:DataTriggerBehavior Binding="{Binding IsChecked, ElementName=checkBox}" Value="False">
             &lt;Interactivity:GoToStateAction StateName="Normal" TargetObject="{Binding ElementName=sampleStateButton}"/>
-        &lt;/Interactions:DataTriggerBehavior>
+        &lt;/Interactivity:DataTriggerBehavior>
     &lt;/Interactivity:Interaction.Behaviors>
 &lt;/CheckBox></Paragraph>
                 </RichTextBlock>

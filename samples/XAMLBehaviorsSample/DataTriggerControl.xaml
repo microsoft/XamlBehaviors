@@ -57,10 +57,10 @@
     &lt;Interactivity:Interaction.Behaviors&gt;
         &lt;Interactivity:DataTriggerBehavior Binding="{Binding Value, ElementName=slider}" ComparisonCondition="GreaterThan" Value="50"&gt;
             &lt;Interactivity:ChangePropertyAction TargetObject="{Binding ElementName=DataTriggerRectangle}" PropertyName="Fill" Value="{StaticResource PaleYellowBrush}"/&gt;
-        &lt;/Interactions:DataTriggerBehavior&gt;
+        &lt;/Interactivity:DataTriggerBehavior&gt;
         &lt;Interactivity:DataTriggerBehavior Binding="{Binding Value, ElementName=slider}" ComparisonCondition="LessThanOrEqual" Value="50"&gt;
             &lt;Interactivity:ChangePropertyAction TargetObject="{Binding ElementName=DataTriggerRectangle}" PropertyName="Fill" Value="{StaticResource RoyalBlueBrush}"/&gt;
-        &lt;/Interactions:DataTriggerBehavior&gt;
+        &lt;/Interactivity:DataTriggerBehavior&gt;
     &lt;/Interactivity:Interaction.Behaviors&gt;
 &lt;/Rectangle&gt;</Paragraph>
                 </RichTextBlock>

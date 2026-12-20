@@ -56,8 +56,8 @@
     &lt;Interactivity:Interaction.Behaviors>
         &lt;Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button1}">
             &lt;Interactivity:ChangePropertyAction TargetObject="{Binding ElementName=DataTriggerRectangle}" PropertyName="Fill" Value="{StaticResource PaleYellowBrush}"/>
-        &lt;/Interactions:EventTriggerBehavior>
-        &lt;/Interactivity:Interaction.Behaviors>
+        &lt;/Interactivity:EventTriggerBehavior>
+    &lt;/Interactivity:Interaction.Behaviors>
 &lt;/Button></Paragraph>
                 </RichTextBlock>
                 </StackPanel>
