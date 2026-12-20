@@ -94,7 +94,7 @@ public sealed class DataTriggerBehavior : Trigger
             }
             else
             {
-                rightOperand = TypeConverterHelper.Convert(rightOperand.ToString() ?? string.Empty, leftType.FullName);
+                rightOperand = TypeConverterHelper.Convert(rightOperand, leftType);
             }
         }
 
