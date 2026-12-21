@@ -51,7 +51,10 @@ internal static class TypeConverterHelper
                 ? formattable.ToString(null, CultureInfo.InvariantCulture)
                 : source.ToString() ?? string.Empty;
 
-            return System.Convert.ChangeType(number, destinationType, CultureInfo.InvariantCulture);
+            // Unlike Convert.ToDecimal, also accept the exponent notation that markup and float/double values can use.
+            return destinationType == typeof(decimal)
+                ? decimal.Parse(number, NumberStyles.Number | NumberStyles.AllowExponent, CultureInfo.InvariantCulture)
+                : System.Convert.ChangeType(number, destinationType, CultureInfo.InvariantCulture);
         }
 
         string value = source.ToString() ?? string.Empty;

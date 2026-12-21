@@ -46,6 +46,17 @@ public class TypeConverterHelperTest
         });
     }
 
+    [TestMethod]
+    public void Convert_ExponentNotation_ParsesDecimal()
+    {
+        WithCommaDecimalCulture(() =>
+        {
+            Assert.AreEqual(1000m, TypeConverterHelper.Convert("1e3", typeof(decimal)));
+            Assert.AreEqual(0.0000000001m, TypeConverterHelper.Convert(1e-10, typeof(decimal)));
+            Assert.AreEqual(0.00001m, TypeConverterHelper.Convert(1e-5f, typeof(decimal)));
+        });
+    }
+
     [UITestMethod]
 #if NET8_0_OR_GREATER
     [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "This test is not run on Native AOT.")]
