@@ -39,6 +39,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)TriggerMarkupPage.xaml.cs">
       <DependentUpon>TriggerMarkupPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)TypeConverterHelperTest.cs" />
   </ItemGroup>
   <ItemGroup>
     <Page Include="$(MSBuildThisFileDirectory)ActionMarkupPage.xaml">

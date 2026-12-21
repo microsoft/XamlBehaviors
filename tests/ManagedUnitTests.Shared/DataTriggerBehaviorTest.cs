@@ -198,6 +198,25 @@ public class DataTriggerBehaviorTest
     }
 
     [UITestMethod]
+    public void NumericBinding_GreaterThanStringValue_ExecutesActions()
+    {
+        object[] zeroes = [(sbyte)0, (short)0, 0, 0L, 0f, 0d, 0m];
+
+        foreach (object zero in zeroes)
+        {
+            StubAction action = CreateTrigger(out DataTriggerBehavior trigger);
+
+            trigger.Value = "-1";
+            trigger.Binding = zero;
+            Assert.AreEqual(0, action.ExecuteCount);
+
+            trigger.ComparisonCondition = ComparisonConditionType.GreaterThan;
+
+            Assert.AreEqual(1, action.ExecuteCount, $"Expected {zero.GetType().Name} zero to be greater than -1.");
+        }
+    }
+
+    [UITestMethod]
     public void StringBinding_StringValueMatches_ExecutesActions()
     {
         StubAction action = CreateTrigger(out DataTriggerBehavior trigger);
