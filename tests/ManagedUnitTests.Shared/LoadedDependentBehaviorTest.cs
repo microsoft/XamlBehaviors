@@ -104,26 +104,6 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
     }
 }
 
-public sealed class LoadedOnlyBehavior : LoadedDependentBehavior<FrameworkElement>
-{
-    public int LoadedCount { get; private set; }
-
-    protected override void OnAssociatedObjectLoaded(FrameworkElement associatedObject)
-    {
-        LoadedCount++;
-    }
-}
-
-public sealed class UnloadedOnlyBehavior : LoadedDependentBehavior<FrameworkElement>
-{
-    public int UnloadedCount { get; private set; }
-
-    protected override void OnAssociatedObjectUnloaded(FrameworkElement associatedObject)
-    {
-        UnloadedCount++;
-    }
-}
-
 public sealed class ButtonOnlyBehavior : LoadedDependentBehavior<Button>
 {
     public int HookCount { get; private set; }
@@ -1386,72 +1366,6 @@ public class LoadedDependentBehaviorTest
                 {
                     Assert.Inconclusive("The platform did not raise an unloaded hook while the element was loaded.");
                 }
-            }
-            finally
-            {
-                stage.Close();
-            }
-        });
-    }
-
-    [TestMethod]
-    public Task OnlyLoadedHookOverridden_Works()
-    {
-        return TestUtilities.RunOnUIThreadAsync(async () =>
-        {
-            Button element = new();
-            LoadedOnlyBehavior behavior = new();
-            Stage stage = new();
-
-            try
-            {
-                behavior.Attach(element);
-                stage.Add(element);
-                await TestUtilities.WaitUntilAsync(() => behavior.LoadedCount == 1, "The loaded hook should run.");
-                stage.RemoveFromParent();
-                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
-
-                Assert.AreEqual(1, behavior.LoadedCount, "The loaded hook should not run when the element is unloaded.");
-
-                stage.Add(element);
-                await TestUtilities.WaitUntilAsync(() => behavior.LoadedCount == 2, "The loaded hook should run again when the element is loaded again.");
-                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
-                behavior.Detach();
-
-                Assert.AreEqual(2, behavior.LoadedCount);
-            }
-            finally
-            {
-                stage.Close();
-            }
-        });
-    }
-
-    [TestMethod]
-    public Task OnlyUnloadedHookOverridden_Works()
-    {
-        return TestUtilities.RunOnUIThreadAsync(async () =>
-        {
-            Button element = new();
-            UnloadedOnlyBehavior behavior = new();
-            Stage stage = new();
-
-            try
-            {
-                behavior.Attach(element);
-                stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
-
-                Assert.AreEqual(0, behavior.UnloadedCount);
-
-                stage.RemoveFromParent();
-                await TestUtilities.WaitUntilAsync(() => behavior.UnloadedCount == 1, "The unloaded hook should run.");
-
-                stage.Add(element);
-                await Task.Delay(QuietPeriodMilliseconds, TestContext.CancellationToken);
-                behavior.Detach();
-
-                Assert.AreEqual(2, behavior.UnloadedCount, "Detaching while loaded should run the unloaded hook.");
             }
             finally
             {

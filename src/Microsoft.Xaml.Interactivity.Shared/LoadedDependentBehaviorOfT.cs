@@ -11,7 +11,7 @@ namespace Microsoft.Xaml.Interactivity;
 
 /// <summary>
 /// A base class for behaviors that can only do their work while their <see cref="Behavior{T}.AssociatedObject"/> is loaded, because they
-/// need its ancestors, its composition visuals or its size. Override <see cref="OnAssociatedObjectLoaded"/> to get them ready and
+/// need its ancestors, its composition visuals or its size. Implement <see cref="OnAssociatedObjectLoaded"/> to get them ready and
 /// <see cref="OnAssociatedObjectUnloaded"/> to release them.
 /// </summary>
 /// <typeparam name="T">The type of the object to attach to.</typeparam>
@@ -91,9 +91,7 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
     /// the behavior gets <see cref="OnAssociatedObjectUnloaded"/> called by that call to <see cref="Behavior.Detach"/> (the behavior can't be attached
     /// again from <see cref="OnAssociatedObjectUnloaded"/> while it is detaching, see there).
     /// </remarks>
-    protected virtual void OnAssociatedObjectLoaded(T associatedObject)
-    {
-    }
+    protected abstract void OnAssociatedObjectLoaded(T associatedObject);
 
     /// <summary>
     /// Called when the <see cref="Behavior{T}.AssociatedObject"/> is unloaded, or when the behavior is detached while it was
@@ -109,9 +107,7 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
     /// <see cref="OnAssociatedObjectLoaded"/> is not called). If this method throws, the exception propagates from <see cref="Behavior.Detach"/>
     /// with <see cref="Behavior{T}.AssociatedObject"/> still set but the behavior already unsubscribed from the element.
     /// </remarks>
-    protected virtual void OnAssociatedObjectUnloaded(T associatedObject)
-    {
-    }
+    protected abstract void OnAssociatedObjectUnloaded(T associatedObject);
 
     /// <summary>
     /// Called after the behavior is attached to the <see cref="Behavior{T}.AssociatedObject"/>. Not overridable: use
