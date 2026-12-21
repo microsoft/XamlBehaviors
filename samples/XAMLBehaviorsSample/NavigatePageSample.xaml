@@ -52,9 +52,9 @@
                 Foreground="{StaticResource PaleGreyBrush}"
                 Style="{StaticResource ActionsButton}">
                 <Interactivity:Interaction.Behaviors>
-                    <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button}">
+                    <Interactivity:ClickTriggerBehavior>
                         <Interactivity:NavigateToPageAction TargetPage="XAMLBehaviorsSample.MainPage" />
-                    </Interactivity:EventTriggerBehavior>
+                    </Interactivity:ClickTriggerBehavior>
                 </Interactivity:Interaction.Behaviors>
             </Button>
         </Grid>

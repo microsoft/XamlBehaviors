@@ -43,6 +43,7 @@
                         <TextBlock.Text>
                             EventTriggerBehavior listens for a specific event on its source and executes an action when the event is fired.
                             In this example, the EventTriggerBehavior listens for the "Click" event on the button. When it is fired, it triggers the changing of the rectangle's color.
+                            The event is found by its name at run time, so this behavior is not trim-safe. The other samples use ClickTriggerBehavior instead, one of the event-specific triggers that are trim-safe.
                         </TextBlock.Text>
                     </TextBlock>
                     <RichTextBlock
