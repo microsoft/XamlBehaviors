@@ -35,6 +35,18 @@ public class TypeConverterHelperTest
     }
 
     [UITestMethod]
+    public void Convert_NumericMarkup_PreservesPrecisionInCommaDecimalCulture()
+    {
+        WithCommaDecimalCulture(() =>
+        {
+            Assert.AreEqual(1.5f, TypeConverterHelper.Convert("1.5", typeof(float)));
+            Assert.AreEqual(1234567890123456.78m, TypeConverterHelper.Convert("1234567890123456.78", typeof(decimal)));
+            Assert.AreEqual(long.MaxValue, TypeConverterHelper.Convert("9223372036854775807", typeof(long)));
+            Assert.AreEqual(ulong.MaxValue, TypeConverterHelper.Convert("18446744073709551615", typeof(ulong)));
+        });
+    }
+
+    [UITestMethod]
 #if NET8_0_OR_GREATER
     [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "This test is not run on Native AOT.")]
 #endif

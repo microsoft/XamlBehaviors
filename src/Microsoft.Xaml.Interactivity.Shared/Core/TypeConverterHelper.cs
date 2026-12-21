@@ -43,18 +43,19 @@ internal static class TypeConverterHelper
             return source;
         }
 
-        // Handle built-in types directly due to a bug in the XAML compiler.
-        if (destinationType == typeof(double))
+        // XamlReader can't resolve CLR numeric types. Parse directly into the destination type to preserve precision.
+        if (Type.GetTypeCode(destinationType) is >= TypeCode.SByte and <= TypeCode.Decimal)
         {
-            // A localized decimal comma would be parsed as a group separator by the invariant double parser.
+            // A localized decimal comma would be parsed as a group separator by the invariant parser.
             string number = source is IFormattable formattable
                 ? formattable.ToString(null, CultureInfo.InvariantCulture)
                 : source.ToString() ?? string.Empty;
 
-            return double.Parse(number, CultureInfo.InvariantCulture);
+            return System.Convert.ChangeType(number, destinationType, CultureInfo.InvariantCulture);
         }
 
         string value = source.ToString() ?? string.Empty;
+
         if (destinationType == typeof(string))
         {
             return value;
@@ -62,10 +63,6 @@ internal static class TypeConverterHelper
         else if (destinationType == typeof(bool))
         {
             return bool.Parse(value);
-        }
-        else if (destinationType == typeof(int))
-        {
-            return int.Parse(value, CultureInfo.InvariantCulture);
         }
 
         // Both callers supply closed runtime types with a full name.

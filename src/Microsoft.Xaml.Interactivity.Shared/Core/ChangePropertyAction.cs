@@ -128,6 +128,7 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
             Type propertyType = propertyInfo.PropertyType;
             TypeInfo propertyTypeInfo = propertyType.GetTypeInfo();
             object? value = Value;
+
             if (value == null)
             {
                 // The result can be null if the type is generic (nullable), or the default value of the type in question
