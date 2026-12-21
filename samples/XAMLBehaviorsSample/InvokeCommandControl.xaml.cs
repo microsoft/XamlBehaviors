@@ -4,7 +4,7 @@
 using System;
 using System.ComponentModel;
 using System.Windows.Input;
-using Windows.UI;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
@@ -12,70 +12,69 @@ namespace XAMLBehaviorsSample;
 
 public sealed partial class InvokeCommandControl : UserControl, INotifyPropertyChanged
 {
-    public int Count { get; set; }
-    public event PropertyChangedEventHandler? PropertyChanged;
-    public SolidColorBrush darkgreybrush;
-    public SolidColorBrush pinkbrush;
-
-    public partial class SampleCommand : ICommand
-    {
-        public event EventHandler? CanExecuteChanged;
-
-        public bool CanExecute(object? parameter)
-        {
-            return true;
-        }
-
-        public void Execute(object? parameter)
-        {
-            CanExecuteChanged?.Invoke(this, EventArgs.Empty);
-        }
-    }
-
-    public ICommand UpdateCountCommand { get; set; }
-    public ICommand UpdateGreyCommand { get; set; }
-    public ICommand UpdatePinkCommand { get; set; }
-
     public InvokeCommandControl()
     {
         InitializeComponent();
-        UpdateCountCommand = new SampleCommand();
-        UpdateGreyCommand = new SampleCommand();
-        UpdatePinkCommand = new SampleCommand();
 
-        UpdateCountCommand.CanExecuteChanged += UpdateCountCommand_CanExecuteChanged;
-        UpdateGreyCommand.CanExecuteChanged += UpdateGreyCommand_CanExecuteChanged;
-        UpdatePinkCommand.CanExecuteChanged += UpdatePinkCommand_CanExecuteChanged;
+        UpdateCountCommand = new SampleCommand(IncrementCount);
+        UpdateGreyCommand = new SampleCommand(() => SetBorderBackground("DarkGreyBrush"));
+        UpdatePinkCommand = new SampleCommand(() => SetBorderBackground("PinkBrush"));
 
         DataContext = this;
-        darkgreybrush = new SolidColorBrush
-        {
-            Color = Color.FromArgb(255, 51, 51, 50)
-        };
-        pinkbrush = new SolidColorBrush
-        {
-            Color = Color.FromArgb(255, 233, 95, 91)
-        };
     }
 
-    private void UpdateCountCommand_CanExecuteChanged(object? sender, EventArgs e)
+    /// <inheritdoc/>
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public int Count { get; private set; }
+
+    public ICommand UpdateCountCommand { get; }
+    public ICommand UpdateGreyCommand { get; }
+    public ICommand UpdatePinkCommand { get; }
+
+    private void IncrementCount()
     {
         Count++;
         OnPropertyChanged(nameof(Count));
     }
 
-    private void UpdateGreyCommand_CanExecuteChanged(object? sender, EventArgs e)
+    private void SetBorderBackground(string brushKey)
     {
-        border.Background = darkgreybrush;
-    }
-
-    private void UpdatePinkCommand_CanExecuteChanged(object? sender, EventArgs e)
-    {
-        border.Background = pinkbrush;
+        border.Background = (Brush)Application.Current.Resources[brushKey];
     }
 
     private void OnPropertyChanged(string propertyName)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+
+    private sealed class SampleCommand : ICommand
+    {
+        private readonly Action _execute;
+
+        public SampleCommand(Action execute)
+        {
+            _execute = execute;
+        }
+
+        /// <inheritdoc/>
+        public event EventHandler? CanExecuteChanged
+        {
+            // CanExecute always returns true, so the event is never raised
+            add { }
+            remove { }
+        }
+
+        /// <inheritdoc/>
+        public bool CanExecute(object? parameter)
+        {
+            return true;
+        }
+
+        /// <inheritdoc/>
+        public void Execute(object? parameter)
+        {
+            _execute();
+        }
     }
 }
