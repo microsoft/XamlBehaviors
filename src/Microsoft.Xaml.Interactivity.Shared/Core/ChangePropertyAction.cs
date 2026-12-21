@@ -151,6 +151,10 @@ public sealed class ChangePropertyAction : DependencyObject, IAction
         {
             innerException = e;
         }
+        catch (OverflowException e)
+        {
+            innerException = e;
+        }
         catch (ArgumentException e)
         {
             innerException = e;

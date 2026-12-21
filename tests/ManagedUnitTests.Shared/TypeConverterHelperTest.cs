@@ -95,6 +95,20 @@ public class TypeConverterHelperTest
         });
     }
 
+    [UITestMethod]
+#if NET8_0_OR_GREATER
+    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "This test is not run on Native AOT.")]
+#endif
+    public void ChangePropertyAction_OutOfRangeValue_ThrowsArgumentException()
+    {
+        TextBox target = new();
+        ChangePropertyAction action = new() { PropertyName = new PropertyPath(nameof(TextBox.MaxLength)), Value = "3000000000" };
+
+        ArgumentException exception = Assert.ThrowsExactly<ArgumentException>(() => action.Execute(target, null));
+
+        _ = Assert.IsInstanceOfType<OverflowException>(exception.InnerException);
+    }
+
     private static void WithCommaDecimalCulture(Action test)
     {
         CultureInfo originalCulture = CultureInfo.CurrentCulture;
