@@ -43,6 +43,7 @@
                         <TextBlock.Text>
                             ChangePropertyAction represents an action that will change a specified property to a specified value when invoked.
                             In this example, clicking the button triggers the ChangePropertyAction that changes the color property of the rectangle.
+                            The property is found by its name at run time, so this action is not trim-safe. ChangeDependencyPropertyAction is the trim-safe alternative: it takes the dependency property itself, and its value is not converted. The other samples use it.
                         </TextBlock.Text>
                     </TextBlock>
                     <RichTextBlock
