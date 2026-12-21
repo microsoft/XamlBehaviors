@@ -43,6 +43,7 @@
                         <TextBlock.Text>
                             ChangePropertyAction represents an action that will change a specified property to a specified value when invoked.
                             In this example, clicking the button triggers the ChangePropertyAction that changes the color property of the rectangle.
+                            The property is found by its name at run time, so this action is not trim-safe. ChangeDependencyPropertyAction is the trim-safe alternative: it takes the dependency property itself, and its value is not converted. The other samples use it.
                         </TextBlock.Text>
                     </TextBlock>
                     <RichTextBlock
@@ -52,12 +53,12 @@
                         Foreground="{StaticResource PinkBrush}"
                         IsTextSelectionEnabled="True"
                         TextWrapping="WrapWholeWords">
-                    <Paragraph>&lt;Button x:Name="button1" Content="Yellow">
+                    <Paragraph>&lt;Button Content="Yellow">
     &lt;Interactivity:Interaction.Behaviors>
-        &lt;Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button1}">
+        &lt;Interactivity:ClickTriggerBehavior>
             &lt;Interactivity:ChangePropertyAction TargetObject="{Binding ElementName=DataTriggerRectangle}" PropertyName="Fill" Value="{StaticResource PaleYellowBrush}"/>
-        &lt;/Interactions:EventTriggerBehavior>
-        &lt;/Interactivity:Interaction.Behaviors>
+        &lt;/Interactivity:ClickTriggerBehavior>
+    &lt;/Interactivity:Interaction.Behaviors>
 &lt;/Button></Paragraph>
                 </RichTextBlock>
                 </StackPanel>
@@ -92,12 +93,12 @@
                         Style="{StaticResource ActionsButton}"
                         d:LayoutOverrides="Width, Height">
                         <Interactivity:Interaction.Behaviors>
-                            <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button1}">
+                            <Interactivity:ClickTriggerBehavior>
                                 <Interactivity:ChangePropertyAction
                                     PropertyName="Fill"
                                     TargetObject="{Binding ElementName=DataTriggerRectangle}"
                                     Value="{StaticResource PaleYellowBrush}" />
-                            </Interactivity:EventTriggerBehavior>
+                            </Interactivity:ClickTriggerBehavior>
                         </Interactivity:Interaction.Behaviors>
                     </Button>
                     <Button
@@ -112,12 +113,12 @@
                         Style="{StaticResource ActionsButton}"
                         d:LayoutOverrides="Width, Height">
                         <Interactivity:Interaction.Behaviors>
-                            <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button2}">
+                            <Interactivity:ClickTriggerBehavior>
                                 <Interactivity:ChangePropertyAction
                                     PropertyName="Fill"
                                     TargetObject="{Binding ElementName=DataTriggerRectangle}"
                                     Value="{StaticResource PinkBrush}" />
-                            </Interactivity:EventTriggerBehavior>
+                            </Interactivity:ClickTriggerBehavior>
                         </Interactivity:Interaction.Behaviors>
                     </Button>
                 </Grid>

@@ -51,11 +51,11 @@
                         Foreground="{StaticResource PinkBrush}"
                         IsTextSelectionEnabled="True"
                         TextWrapping="WrapWholeWords">
-                    <Paragraph>&lt;Button x:Name="button1">
+                    <Paragraph>&lt;Button>
     &lt;Interactivity:Interaction.Behaviors>
-        &lt;Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button1}">
+        &lt;Interactivity:ClickTriggerBehavior>
             &lt;Interactivity:PlaySoundAction Source="Assets/Ding.mp3" Volume="1"/>
-        &lt;/Interactions:EventTriggerBehavior>
+        &lt;/Interactivity:ClickTriggerBehavior>
     &lt;/Interactivity:Interaction.Behaviors>
 &lt;/Button></Paragraph>
                 </RichTextBlock>
@@ -82,9 +82,9 @@
                     Style="{StaticResource ActionsButton}"
                     d:LayoutOverrides="Width, Height">
                     <Interactivity:Interaction.Behaviors>
-                        <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button1}">
+                        <Interactivity:ClickTriggerBehavior>
                             <Interactivity:PlaySoundAction Source="Assets/Ding.mp3" Volume="1" />
-                        </Interactivity:EventTriggerBehavior>
+                        </Interactivity:ClickTriggerBehavior>
                     </Interactivity:Interaction.Behaviors>
                 </Button>
                 <Button
@@ -101,9 +101,9 @@
                     Style="{StaticResource ActionsButton}"
                     d:LayoutOverrides="Width, Height">
                     <Interactivity:Interaction.Behaviors>
-                        <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button2}">
+                        <Interactivity:ClickTriggerBehavior>
                             <Interactivity:PlaySoundAction Source="Assets/Cheer.mp3" Volume="1" />
-                        </Interactivity:EventTriggerBehavior>
+                        </Interactivity:ClickTriggerBehavior>
                     </Interactivity:Interaction.Behaviors>
                 </Button>
                 <Button
@@ -120,9 +120,9 @@
                     Style="{StaticResource ActionsButton}"
                     d:LayoutOverrides="Width, Height">
                     <Interactivity:Interaction.Behaviors>
-                        <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button3}">
+                        <Interactivity:ClickTriggerBehavior>
                             <Interactivity:PlaySoundAction Source="Assets/Whistle.mp3" Volume="1" />
-                        </Interactivity:EventTriggerBehavior>
+                        </Interactivity:ClickTriggerBehavior>
                     </Interactivity:Interaction.Behaviors>
                 </Button>
             </Grid>

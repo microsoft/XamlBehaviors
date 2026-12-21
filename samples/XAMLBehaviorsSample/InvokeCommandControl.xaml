@@ -53,11 +53,11 @@
                         Foreground="{StaticResource PinkBrush}"
                         IsTextSelectionEnabled="True"
                         TextWrapping="WrapWholeWords">
-					<Paragraph>&lt;Button x:Name="button1">
+					<Paragraph>&lt;Button>
     &lt;Interactivity:Interaction.Behaviors>
-        &lt;Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button1}">
+        &lt;Interactivity:ClickTriggerBehavior>
             &lt;Interactivity:InvokeCommandAction Command="{Binding UpdateCountCommand}"/>
-        &lt;/Interactions:EventTriggerBehavior>
+        &lt;/Interactivity:ClickTriggerBehavior>
     &lt;/Interactivity:Interaction.Behaviors>
 &lt;/Button></Paragraph>
 				</RichTextBlock>
@@ -102,9 +102,9 @@
                         Style="{StaticResource ActionsButton}"
                         d:LayoutOverrides="Width, Height">
                         <Interactivity:Interaction.Behaviors>
-                            <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button1}">
+                            <Interactivity:ClickTriggerBehavior>
                                 <Interactivity:InvokeCommandAction Command="{Binding UpdateCountCommand}" />
-                            </Interactivity:EventTriggerBehavior>
+                            </Interactivity:ClickTriggerBehavior>
                         </Interactivity:Interaction.Behaviors>
                     </Button>
 
@@ -120,9 +120,9 @@
                         Style="{StaticResource ActionsButton}"
                         d:LayoutOverrides="Width, Height">
                         <Interactivity:Interaction.Behaviors>
-                            <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button2}">
+                            <Interactivity:ClickTriggerBehavior>
                                 <Interactivity:InvokeCommandAction Command="{Binding UpdateGreyCommand}" />
-                            </Interactivity:EventTriggerBehavior>
+                            </Interactivity:ClickTriggerBehavior>
                         </Interactivity:Interaction.Behaviors>
                     </Button>
 
@@ -138,9 +138,9 @@
                         Style="{StaticResource ActionsButton}"
                         d:LayoutOverrides="Width, Height">
                         <Interactivity:Interaction.Behaviors>
-                            <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button3}">
+                            <Interactivity:ClickTriggerBehavior>
                                 <Interactivity:InvokeCommandAction Command="{Binding UpdatePinkCommand}" />
-                            </Interactivity:EventTriggerBehavior>
+                            </Interactivity:ClickTriggerBehavior>
                         </Interactivity:Interaction.Behaviors>
                     </Button>
                 </Grid>

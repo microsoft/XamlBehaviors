@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:XAMLBehaviorsSample"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     d:DesignHeight="600"
     d:DesignWidth="800"
     mc:Ignorable="d">
@@ -56,11 +57,11 @@
                     <Paragraph>&lt;Rectangle x:Name="DataTriggerRectangle"&gt;
     &lt;Interactivity:Interaction.Behaviors&gt;
         &lt;Interactivity:DataTriggerBehavior Binding="{Binding Value, ElementName=slider}" ComparisonCondition="GreaterThan" Value="50"&gt;
-            &lt;Interactivity:ChangePropertyAction TargetObject="{Binding ElementName=DataTriggerRectangle}" PropertyName="Fill" Value="{StaticResource PaleYellowBrush}"/&gt;
-        &lt;/Interactions:DataTriggerBehavior&gt;
+            &lt;Interactivity:ChangeDependencyPropertyAction DependencyProperty="{x:Bind ui:Shape.FillProperty}" TargetObject="{Binding ElementName=DataTriggerRectangle}" Value="{StaticResource PaleYellowBrush}"/&gt;
+        &lt;/Interactivity:DataTriggerBehavior&gt;
         &lt;Interactivity:DataTriggerBehavior Binding="{Binding Value, ElementName=slider}" ComparisonCondition="LessThanOrEqual" Value="50"&gt;
-            &lt;Interactivity:ChangePropertyAction TargetObject="{Binding ElementName=DataTriggerRectangle}" PropertyName="Fill" Value="{StaticResource RoyalBlueBrush}"/&gt;
-        &lt;/Interactions:DataTriggerBehavior&gt;
+            &lt;Interactivity:ChangeDependencyPropertyAction DependencyProperty="{x:Bind ui:Shape.FillProperty}" TargetObject="{Binding ElementName=DataTriggerRectangle}" Value="{StaticResource RoyalBlueBrush}"/&gt;
+        &lt;/Interactivity:DataTriggerBehavior&gt;
     &lt;/Interactivity:Interaction.Behaviors&gt;
 &lt;/Rectangle&gt;</Paragraph>
                 </RichTextBlock>
@@ -83,8 +84,8 @@
                             Binding="{Binding Value, ElementName=slider}"
                             ComparisonCondition="GreaterThan"
                             Value="50">
-                            <Interactivity:ChangePropertyAction
-                                PropertyName="Fill"
+                            <Interactivity:ChangeDependencyPropertyAction
+                                DependencyProperty="{x:Bind ui:Shape.FillProperty}"
                                 TargetObject="{Binding ElementName=DataTriggerRectangle}"
                                 Value="{StaticResource PaleYellowBrush}" />
                         </Interactivity:DataTriggerBehavior>
@@ -92,8 +93,8 @@
                             Binding="{Binding Value, ElementName=slider}"
                             ComparisonCondition="LessThanOrEqual"
                             Value="50">
-                            <Interactivity:ChangePropertyAction
-                                PropertyName="Fill"
+                            <Interactivity:ChangeDependencyPropertyAction
+                                DependencyProperty="{x:Bind ui:Shape.FillProperty}"
                                 TargetObject="{Binding ElementName=DataTriggerRectangle}"
                                 Value="{StaticResource RoyalBlueBrush}" />
                         </Interactivity:DataTriggerBehavior>
@@ -134,14 +135,14 @@
                         Fill="{StaticResource RoyalBlueBrush}">
                         <Interactivity:Interaction.Behaviors>
                             <Interactivity:DataTriggerBehavior Binding="{Binding SelectedItem, ElementName=stateSelector}" Value="Idle">
-                                <Interactivity:ChangePropertyAction
-                                    PropertyName="Fill"
+                                <Interactivity:ChangeDependencyPropertyAction
+                                    DependencyProperty="{x:Bind ui:Shape.FillProperty}"
                                     TargetObject="{Binding ElementName=StateEllipse}"
                                     Value="{StaticResource RoyalBlueBrush}" />
                             </Interactivity:DataTriggerBehavior>
                             <Interactivity:DataTriggerBehavior Binding="{Binding SelectedItem, ElementName=stateSelector}" Value="Busy">
-                                <Interactivity:ChangePropertyAction
-                                    PropertyName="Fill"
+                                <Interactivity:ChangeDependencyPropertyAction
+                                    DependencyProperty="{x:Bind ui:Shape.FillProperty}"
                                     TargetObject="{Binding ElementName=StateEllipse}"
                                     Value="{StaticResource PaleYellowBrush}" />
                             </Interactivity:DataTriggerBehavior>

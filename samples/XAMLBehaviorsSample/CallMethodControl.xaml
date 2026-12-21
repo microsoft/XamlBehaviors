@@ -52,11 +52,11 @@
                         Foreground="{StaticResource PinkBrush}"
                         IsTextSelectionEnabled="True"
                         TextWrapping="WrapWholeWords">
-                    <Paragraph>&lt;Button x:Name="button">
+                    <Paragraph>&lt;Button>
     &lt;Interactivity:Interaction.Behaviors>
-        &lt;Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button}">
+        &lt;Interactivity:ClickTriggerBehavior>
             &lt;Interactivity:CallMethodAction TargetObject="{Binding}" MethodName="IncrementCount"/>
-        &lt;/Interactions:EventTriggerBehavior>
+        &lt;/Interactivity:ClickTriggerBehavior>
     &lt;/Interactivity:Interaction.Behaviors>
 &lt;/Button></Paragraph>
                 </RichTextBlock>
@@ -93,9 +93,9 @@
                     Style="{StaticResource ActionsButton}"
                     d:LayoutOverrides="Width, Height">
                     <Interactivity:Interaction.Behaviors>
-                        <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button}">
+                        <Interactivity:ClickTriggerBehavior>
                             <Interactivity:CallMethodAction MethodName="IncrementCount" TargetObject="{Binding}" />
-                        </Interactivity:EventTriggerBehavior>
+                        </Interactivity:ClickTriggerBehavior>
                     </Interactivity:Interaction.Behaviors>
                 </Button>
             </Grid>

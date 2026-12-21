@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:XAMLBehaviorsSample"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     d:DesignHeight="600"
     d:DesignWidth="800"
     mc:Ignorable="d">
@@ -43,6 +44,7 @@
                         <TextBlock.Text>
                             EventTriggerBehavior listens for a specific event on its source and executes an action when the event is fired.
                             In this example, the EventTriggerBehavior listens for the "Click" event on the button. When it is fired, it triggers the changing of the rectangle's color.
+                            The event is found by its name at run time, so this behavior is not trim-safe. The other samples use ClickTriggerBehavior instead, one of the event-specific triggers that are trim-safe.
                         </TextBlock.Text>
                     </TextBlock>
                     <RichTextBlock
@@ -55,8 +57,8 @@
                     <Paragraph>&lt;Button x:Name="button"&gt;
     &lt;Interactivity:Interaction.Behaviors&gt;
         &lt;Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button}"&gt;
-            &lt;Interactivity:ChangePropertyAction TargetObject="{Binding ElementName=DataTriggerRectangle}" PropertyName="Fill" Value="{StaticResource PaleYellowBrush}"/&gt;
-        &lt;/Interactions:EventTriggerBehavior&gt;
+            &lt;Interactivity:ChangeDependencyPropertyAction DependencyProperty="{x:Bind ui:Shape.FillProperty}" TargetObject="{Binding ElementName=DataTriggerRectangle}" Value="{StaticResource PaleYellowBrush}"/&gt;
+        &lt;/Interactivity:EventTriggerBehavior&gt;
     &lt;/Interactivity:Interaction.Behaviors&gt;
 &lt;/Button&gt;</Paragraph>
                 </RichTextBlock>
@@ -89,8 +91,8 @@
                     d:LayoutOverrides="Width, Height">
                     <Interactivity:Interaction.Behaviors>
                         <Interactivity:EventTriggerBehavior EventName="Click" SourceObject="{Binding ElementName=button}">
-                            <Interactivity:ChangePropertyAction
-                                PropertyName="Fill"
+                            <Interactivity:ChangeDependencyPropertyAction
+                                DependencyProperty="{x:Bind ui:Shape.FillProperty}"
                                 TargetObject="{Binding ElementName=DataTriggerRectangle}"
                                 Value="{StaticResource PaleYellowBrush}" />
                         </Interactivity:EventTriggerBehavior>
