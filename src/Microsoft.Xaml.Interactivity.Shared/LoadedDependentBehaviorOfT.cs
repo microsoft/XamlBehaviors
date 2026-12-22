@@ -52,6 +52,9 @@ namespace Microsoft.Xaml.Interactivity;
 /// </remarks>
 public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : FrameworkElement
 {
+    // Whether OnDetaching is running OnAssociatedObjectUnloaded (see OnAttached)
+    private bool _isDetaching;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="LoadedDependentBehavior{T}"/> class.
     /// </summary>
@@ -86,7 +89,7 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
     /// <remarks>
     /// <see cref="OnAssociatedObjectUnloaded"/> is always called before this method is called again. A hook that detaches
     /// the behavior gets <see cref="OnAssociatedObjectUnloaded"/> called by that call to <see cref="Behavior.Detach"/> (the behavior can't be attached
-    /// again from <see cref="OnAssociatedObjectUnloaded"/> while it is detaching).
+    /// again from <see cref="OnAssociatedObjectUnloaded"/> while it is detaching, see there).
     /// </remarks>
     protected virtual void OnAssociatedObjectLoaded(T associatedObject)
     {
@@ -101,7 +104,9 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
     /// <see cref="Behavior{T}.AssociatedObject"/>, also when the behavior is detaching (<see cref="Behavior.Detach"/> clears it afterwards).
     /// </param>
     /// <remarks>
-    /// When called because the behavior is detaching, if this method throws the exception propagates from <see cref="Behavior.Detach"/>
+    /// When called because the behavior is detaching, the behavior is detached when <see cref="Behavior.Detach"/> returns, whatever this method does:
+    /// if it calls <see cref="Behavior.Detach"/> and then <see cref="Behavior.Attach"/>, that attach does nothing (no events are subscribed and
+    /// <see cref="OnAssociatedObjectLoaded"/> is not called). If this method throws, the exception propagates from <see cref="Behavior.Detach"/>
     /// with <see cref="Behavior{T}.AssociatedObject"/> still set but the behavior already unsubscribed from the element.
     /// </remarks>
     protected virtual void OnAssociatedObjectUnloaded(T associatedObject)
@@ -116,6 +121,13 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
     {
         // This validates the type of the associated object. If it throws, the events are not subscribed, so nothing has to be undone
         base.OnAttached();
+
+        // An attach from OnAssociatedObjectUnloaded while the behavior is detaching does nothing, as the outer Detach clears AssociatedObject
+        // when the hook returns (whatever this subscribed or reported would be left on a detached behavior)
+        if (_isDetaching)
+        {
+            return;
+        }
 
         T element = AssociatedObject;
 
@@ -150,7 +162,16 @@ public abstract class LoadedDependentBehavior<T> : Behavior<T> where T : Framewo
                 if (IsAssociatedObjectLoaded)
                 {
                     IsAssociatedObjectLoaded = false;
-                    OnAssociatedObjectUnloaded(element);
+                    _isDetaching = true;
+
+                    try
+                    {
+                        OnAssociatedObjectUnloaded(element);
+                    }
+                    finally
+                    {
+                        _isDetaching = false;
+                    }
                 }
             }
         }

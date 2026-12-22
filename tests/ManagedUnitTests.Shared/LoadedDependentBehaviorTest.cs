@@ -1204,6 +1204,49 @@ public class LoadedDependentBehaviorTest
     }
 
     [TestMethod]
+    public Task Reentrancy_UnloadedHookMovesTheBehaviorToAnotherElementWhileDetaching_StaysDetached()
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            Button element = new();
+            Button other = new();
+            LifetimeTracker otherTracker = new(other);
+            RecordingBehavior behavior = new()
+            {
+                UnloadedAction = b =>
+                {
+                    // The detach that is running clears the AssociatedObject when this returns, so this attach does nothing
+                    b.Detach();
+                    b.Attach(other);
+                }
+            };
+
+            Stage stage = new();
+            Stage otherStage = new();
+
+            try
+            {
+                otherStage.Add(other);
+                await TestUtilities.WaitUntilAsync(() => otherTracker.Loaded == 1, "The other element should be loaded.");
+
+                behavior.Attach(element);
+                stage.Add(element);
+                await WaitForCallsAsync(behavior, 1);
+
+                behavior.Detach();
+
+                AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded);
+                Assert.IsNull(behavior.AssociatedObject);
+            }
+            finally
+            {
+                stage.Close();
+                otherStage.Close();
+            }
+        });
+    }
+
+    [TestMethod]
     public Task Reentrancy_EarlierLoadedHandlerDetachesTheBehavior_NoHook()
     {
         return TestUtilities.RunOnUIThreadAsync(async () =>
