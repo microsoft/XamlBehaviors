@@ -72,6 +72,12 @@ public sealed class DataTriggerBehavior : Trigger
     /// <summary>
     /// Gets or sets the value to be compared with the value of <see cref="DataTriggerBehavior.Binding"/>. This is a dependency property.
     /// </summary>
+    /// <remarks>
+    /// The condition is only evaluated when a property of this behavior changes. A binding that initially resolves to <see langword="null"/>
+    /// doesn't change <see cref="DataTriggerBehavior.Binding"/>, so <c>Value="{x:Null}"</c> doesn't match until the bound value changes to
+    /// <see langword="null"/> from another value. To also match the initial value, bind to a <see cref="bool"/> property that indicates
+    /// whether the value is <see langword="null"/> (and raises change notifications), and compare it with <c>Value="True"</c>.
+    /// </remarks>
     public object? Value
     {
         get => GetValue(DataTriggerBehavior.ValueProperty);
