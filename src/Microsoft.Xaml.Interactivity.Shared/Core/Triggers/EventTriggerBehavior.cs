@@ -149,14 +149,14 @@ public sealed class EventTriggerBehavior : Trigger
         if (eventName != "Loaded")
         {
             Type sourceObjectType = source.GetType();
-            EventInfo? info = sourceObjectType.GetRuntimeEvent(eventName);
+            EventInfo? info = sourceObjectType.GetEvent(eventName);
             if (info == null)
             {
                 return;
             }
 
             // OnEvent is declared in this type
-            MethodInfo methodInfo = typeof(EventTriggerBehavior).GetTypeInfo().GetDeclaredMethod("OnEvent")!;
+            MethodInfo methodInfo = typeof(EventTriggerBehavior).GetMethod(nameof(OnEvent), BindingFlags.Instance | BindingFlags.NonPublic)!;
 
             // The handler type of an event is never null, the property is just declared as nullable
             _eventHandler = methodInfo.CreateDelegate(info.EventHandlerType!, this);
@@ -207,7 +207,7 @@ public sealed class EventTriggerBehavior : Trigger
             }
 
             // The handler is only set when the event was found, and the name hasn't changed since
-            EventInfo info = source.GetType().GetRuntimeEvent(eventName)!;
+            EventInfo info = source.GetType().GetEvent(eventName)!;
 #if NET8_0_OR_GREATER
             info.RemoveEventHandler(source, _eventHandler);
 #else
