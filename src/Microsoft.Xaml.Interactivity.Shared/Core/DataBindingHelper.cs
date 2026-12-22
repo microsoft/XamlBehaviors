@@ -66,9 +66,9 @@ internal static class DataBindingHelper
 
         while (type != null && type != typeof(DependencyObject))
         {
-            foreach (FieldInfo fieldInfo in type.GetRuntimeFields())
+            foreach (FieldInfo fieldInfo in type.GetFields())
             {
-                if (fieldInfo.IsPublic && fieldInfo.FieldType == typeof(DependencyProperty))
+                if (fieldInfo.FieldType == typeof(DependencyProperty))
                 {
                     if (fieldInfo.GetValue(null) is DependencyProperty property)
                     {
@@ -77,7 +77,7 @@ internal static class DataBindingHelper
                 }
             }
 
-            type = type.GetTypeInfo().BaseType;
+            type = type.BaseType;
         }
 
         return propertyList;

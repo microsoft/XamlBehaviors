@@ -131,9 +131,9 @@ public sealed class CallMethodAction : DependencyObject, IAction
 
     private MethodDescriptor? FindBestMethod(object? parameter)
     {
-        TypeInfo? parameterTypeInfo = parameter?.GetType().GetTypeInfo();
+        Type? parameterType = parameter?.GetType();
 
-        if (parameterTypeInfo == null)
+        if (parameterType == null)
         {
             return _cachedMethodDescriptor;
         }
@@ -143,11 +143,11 @@ public sealed class CallMethodAction : DependencyObject, IAction
         // Loop over the methods looking for the one whose type is closest to the type of the given parameter.
         foreach (MethodDescriptor currentMethod in _methodDescriptors)
         {
-            TypeInfo currentTypeInfo = currentMethod.SecondParameterTypeInfo;
+            Type currentType = currentMethod.SecondParameterType;
 
-            if (currentTypeInfo.IsAssignableFrom(parameterTypeInfo))
+            if (currentType.IsAssignableFrom(parameterType))
             {
-                if (mostDerivedMethod == null || !currentTypeInfo.IsAssignableFrom(mostDerivedMethod.SecondParameterTypeInfo))
+                if (mostDerivedMethod == null || !currentType.IsAssignableFrom(mostDerivedMethod.SecondParameterType))
                 {
                     mostDerivedMethod = currentMethod;
                 }
@@ -181,11 +181,10 @@ public sealed class CallMethodAction : DependencyObject, IAction
 
         // Find all public methods that match the given name  and have either no parameters,
         // or two parameters where the first is of type Object.
-        foreach (MethodInfo method in _targetObjectType.GetRuntimeMethods())
+        foreach (MethodInfo method in _targetObjectType.GetMethods())
         {
             if (string.Equals(method.Name, MethodName, StringComparison.Ordinal)
-                && method.ReturnType == typeof(void)
-                && method.IsPublic)
+                && method.ReturnType == typeof(void))
             {
                 ParameterInfo[] parameters = method.GetParameters();
                 if (parameters.Length == 0)
@@ -207,8 +206,8 @@ public sealed class CallMethodAction : DependencyObject, IAction
         {
             foreach (MethodDescriptor method in _methodDescriptors)
             {
-                TypeInfo typeInfo = method.SecondParameterTypeInfo;
-                if (!typeInfo.IsValueType || (typeInfo.IsGenericType && typeInfo.GetGenericTypeDefinition() == typeof(Nullable<>)))
+                Type type = method.SecondParameterType;
+                if (!type.IsValueType || (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>)))
                 {
                     if (_cachedMethodDescriptor != null)
                     {
@@ -260,6 +259,6 @@ public sealed class CallMethodAction : DependencyObject, IAction
         }
 
         // Only the descriptors of the methods with two parameters are asked for this
-        public TypeInfo SecondParameterTypeInfo => Parameters[1].ParameterType.GetTypeInfo();
+        public Type SecondParameterType => Parameters[1].ParameterType;
     }
 }

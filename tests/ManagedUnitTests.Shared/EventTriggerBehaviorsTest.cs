@@ -3,7 +3,6 @@
 
 using System;
 using System.Collections.ObjectModel;
-using System.Reflection;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Microsoft.VisualStudio.TestTools.UnitTesting.AppContainer;
@@ -1045,7 +1044,7 @@ public class EventTriggerBehaviorsTest
         where TTrigger : EventTrigger<THost>, new()
         where THost : DependencyObject
     {
-        TypeInfo type = typeof(TTrigger).GetTypeInfo();
+        Type type = typeof(TTrigger);
 
         Assert.IsTrue(type.IsPublic, typeof(TTrigger).Name + " should be public.");
         Assert.IsTrue(type.IsSealed, typeof(TTrigger).Name + " should be sealed.");
