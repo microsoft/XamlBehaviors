@@ -34,6 +34,12 @@ public sealed class HookCall
     public int ThreadId { get; set; }
 
     public bool HasAssociatedObject { get; set; }
+
+    public bool IsAssociatedObjectLoaded { get; set; }
+
+    public FrameworkElement? Element { get; set; }
+
+    public bool ReceivedAssociatedObject { get; set; }
 }
 
 public sealed class HookException : Exception
@@ -58,9 +64,11 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
     // Whether the recorded hooks leave the behavior loaded, as they are strictly paired
     public bool ReportedLoaded => Calls.Count % 2 == 1;
 
-    protected override void OnAssociatedObjectLoaded()
+    public bool IsLoaded => IsAssociatedObjectLoaded;
+
+    protected override void OnAssociatedObjectLoaded(FrameworkElement associatedObject)
     {
-        Record(HookKind.Loaded);
+        Record(HookKind.Loaded, associatedObject);
 
         LoadedAction?.Invoke(this);
 
@@ -70,9 +78,9 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
         }
     }
 
-    protected override void OnAssociatedObjectUnloaded()
+    protected override void OnAssociatedObjectUnloaded(FrameworkElement associatedObject)
     {
-        Record(HookKind.Unloaded);
+        Record(HookKind.Unloaded, associatedObject);
 
         UnloadedAction?.Invoke(this);
 
@@ -82,13 +90,16 @@ public class RecordingBehavior : LoadedDependentBehavior<FrameworkElement>
         }
     }
 
-    private void Record(HookKind kind)
+    private void Record(HookKind kind, FrameworkElement associatedObject)
     {
         Calls.Add(new HookCall
         {
             Kind = kind,
             ThreadId = Environment.CurrentManagedThreadId,
-            HasAssociatedObject = AssociatedObject != null
+            HasAssociatedObject = AssociatedObject != null,
+            IsAssociatedObjectLoaded = IsAssociatedObjectLoaded,
+            Element = associatedObject,
+            ReceivedAssociatedObject = ReferenceEquals(associatedObject, AssociatedObject)
         });
     }
 }
@@ -97,7 +108,7 @@ public sealed class LoadedOnlyBehavior : LoadedDependentBehavior<FrameworkElemen
 {
     public int LoadedCount { get; private set; }
 
-    protected override void OnAssociatedObjectLoaded()
+    protected override void OnAssociatedObjectLoaded(FrameworkElement associatedObject)
     {
         LoadedCount++;
     }
@@ -107,7 +118,7 @@ public sealed class UnloadedOnlyBehavior : LoadedDependentBehavior<FrameworkElem
 {
     public int UnloadedCount { get; private set; }
 
-    protected override void OnAssociatedObjectUnloaded()
+    protected override void OnAssociatedObjectUnloaded(FrameworkElement associatedObject)
     {
         UnloadedCount++;
     }
@@ -117,12 +128,12 @@ public sealed class ButtonOnlyBehavior : LoadedDependentBehavior<Button>
 {
     public int HookCount { get; private set; }
 
-    protected override void OnAssociatedObjectLoaded()
+    protected override void OnAssociatedObjectLoaded(Button associatedObject)
     {
         HookCount++;
     }
 
-    protected override void OnAssociatedObjectUnloaded()
+    protected override void OnAssociatedObjectUnloaded(Button associatedObject)
     {
         HookCount++;
     }
@@ -241,7 +252,16 @@ public class LoadedDependentBehaviorTest
             Assert.AreEqual(expected, call.Kind, "The hooks should strictly alternate, starting with Loaded (call " + i + ").");
             Assert.AreEqual(threadId, call.ThreadId, "The hooks should run on the UI thread (call " + i + ").");
             Assert.IsTrue(call.HasAssociatedObject, "The AssociatedObject should be set in the hooks (call " + i + ").");
+            Assert.IsTrue(call.ReceivedAssociatedObject, "The hooks should be passed the AssociatedObject (call " + i + ").");
+            Assert.AreEqual(call.Kind == HookKind.Loaded, call.IsAssociatedObjectLoaded, "IsAssociatedObjectLoaded should be set before the loaded hook and cleared before the unloaded one (call " + i + ").");
+
+            if (call.Kind == HookKind.Unloaded)
+            {
+                Assert.AreSame(behavior.Calls[i - 1].Element, call.Element, "The unloaded hook should be passed the element of the loaded hook it matches (call " + i + ").");
+            }
         }
+
+        Assert.AreEqual(behavior.ReportedLoaded, behavior.IsLoaded, "IsAssociatedObjectLoaded should match the last hook that was called.");
     }
 
     private static void AssertCalls(RecordingBehavior behavior, params HookKind[] expected)
@@ -606,6 +626,48 @@ public class LoadedDependentBehaviorTest
             finally
             {
                 stage.Close();
+            }
+        });
+    }
+
+    [TestMethod]
+    public Task Reattach_ToAnotherElement_HooksArePassedEachElement()
+    {
+        return TestUtilities.RunOnUIThreadAsync(async () =>
+        {
+            Button first = new();
+            Button second = new();
+            LifetimeTracker firstTracker = new(first);
+            LifetimeTracker secondTracker = new(second);
+            RecordingBehavior behavior = new();
+            Stage firstStage = new();
+            Stage secondStage = new();
+
+            try
+            {
+                firstStage.Add(first);
+                secondStage.Add(second);
+                await TestUtilities.WaitUntilAsync(() => firstTracker.Loaded == 1 && secondTracker.Loaded == 1, "The elements should be loaded.");
+
+                behavior.Attach(first);
+                behavior.Detach();
+                behavior.Attach(second);
+
+                Assert.IsTrue(behavior.IsLoaded);
+
+                behavior.Detach();
+
+                Assert.IsFalse(behavior.IsLoaded);
+                AssertCalls(behavior, HookKind.Loaded, HookKind.Unloaded, HookKind.Loaded, HookKind.Unloaded);
+                CollectionAssert.AreEqual(
+                    new FrameworkElement[] { first, first, second, second },
+                    behavior.Calls.ConvertAll(call => call.Element),
+                    "Each hook should be passed the element the behavior was attached to.");
+            }
+            finally
+            {
+                firstStage.Close();
+                secondStage.Close();
             }
         });
     }
