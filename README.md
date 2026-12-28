@@ -1,19 +1,19 @@
 # XAML Behaviors
 
-XAML Behaviors is an easy-to-use means of adding common and reusable interactivity to your Windows UWP applications with minimal code. Use of XAML Behaviors is governed by the MIT License
+XAML Behaviors is an easy-to-use means of adding common and reusable interactivity to your Windows applications with minimal code. Use of XAML Behaviors is governed by the MIT License.
 
-## Build Status
+## Build status
 
 | Platform | Status |
 | -------- | ------ |
 | Managed | ![Build Managed](https://github.com/microsoft/XamlBehaviors/workflows/Build%20Managed/badge.svg) |
 
-## Getting Started
+## Getting started
 
 ### Where to get it
 
-- NuGet package for [Managed](https://www.nuget.org/packages/Microsoft.Xaml.Behaviors.Uwp.Managed/)
-- [Source Code](https://github.com/Microsoft/XamlBehaviors)
+- Managed [NuGet package](https://www.nuget.org/packages/Microsoft.Xaml.Behaviors.Uwp.Managed/)
+- [Source code](https://github.com/Microsoft/XamlBehaviors)
 
 ### Resources
 
@@ -22,17 +22,17 @@ XAML Behaviors is an easy-to-use means of adding common and reusable interactivi
 - [Changelog](https://github.com/Microsoft/XamlBehaviors/wiki/Changelog)
 - [![Join the chat at https://gitter.im/Microsoft/XamlBehaviors](https://badges.gitter.im/Microsoft/XamlBehaviors.svg)](https://gitter.im/Microsoft/XamlBehaviors?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
-### More Info
+### More info
 
 - [Report a bug or ask a question](https://github.com/Microsoft/XamlBehaviors/issues)
 - [Contribute](https://github.com/Microsoft/XamlBehaviors/wiki/Contribute-to-XAML-Behaviors)
 - [License](http://opensource.org/licenses/MIT)
 
-### Code Example
+### Code example
 
-For an example of using Behaviors in an application, here is a snippet of XAML:
+For an example of using behaviors in an application, here is a snippet of XAML:
 
-```xml
+```xaml
 <Button
     xmlns:Interactivity="using:Microsoft.Xaml.Interactivity"
     xmlns:ui="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
@@ -46,11 +46,11 @@ For an example of using Behaviors in an application, here is a snippet of XAML:
 </Button>
 ```
 
-There is a trigger for each of the most common events (`Loaded`, `Unloaded`, `Tapped`, `Click`, `Checked`, `SelectionChanged`, ...). To support another event, derive from `EventTrigger<TSource>`. The `x:Bind` to the dependency property needs the XAML to be in a page or a user control.
+There is a trigger for each of the most common events (`Loaded`, `Unloaded`, `Tapped`, `Click`, `Checked`, `SelectionChanged`, ...). To support another event, derive from `EventTrigger<TSource>`. The `x:Bind` expression for the dependency property must be in a page or a user control.
 
-Event triggers pass the event arguments to their actions. The triggers for events that carry an item (`ItemClickTriggerBehavior`, `SuggestionChosenTriggerBehavior` and, in WinUI, `ItemInvokedTriggerBehavior`) can pass just that item instead, when their `UseClickedItem`, `UseSelectedItem` or `UseInvokedItem` property is set, so an `InvokeCommandAction` gives it to its command without a converter:
+Event triggers pass the event arguments to their actions. The triggers for events that carry an item (`ItemClickTriggerBehavior`, `SuggestionChosenTriggerBehavior`, and, in WinUI, `ItemInvokedTriggerBehavior`) can pass just that item instead when their `UseClickedItem`, `UseSelectedItem`, or `UseInvokedItem` property is set. This lets an `InvokeCommandAction` pass the item to its command without a converter:
 
-```xml
+```xaml
 <ListView IsItemClickEnabled="True"
           xmlns:Interactivity="using:Microsoft.Xaml.Interactivity">
     <Interactivity:Interaction.Behaviors>
@@ -61,35 +61,36 @@ Event triggers pass the event arguments to their actions. The triggers for event
 </ListView>
 ```
 
-### Using Behaviors SDK
+### Using XAML Behaviors SDK
 
 The [documentation](https://github.com/Microsoft/XamlBehaviors/wiki) explains how to install Visual Studio, add the XAML Behaviors NuGet package to your project, and get started using the API.
 
-### Building Behaviors from Source
+### Building XAML Behaviors from source
 
-#### What You Need
+What you need:
 
-- [Visual Studio 2026 w/ Universal Windows Tools](https://visualstudio.microsoft.com/vs/features/universal-windows-platform/)
+- [Visual Studio 2026 with Universal Windows Tools](https://visualstudio.microsoft.com/vs/features/universal-windows-platform/)
 
-#### Clone the Repository
+Clone the repository.
 
-- Go to 'View' -> 'Team Explorer' -> 'Local Git Repositories' -> 'Clone'
-- Add the XAML Behaviors repository URL (https://github.com/Microsoft/XamlBehaviors) and hit 'Clone'
+- Go to **View** > **Team Explorer** > **Local Git Repositories** > **Clone**.
+- Add the XAML Behaviors repository URL (<https://github.com/Microsoft/XamlBehaviors>) and select **Clone**.
 
-#### Build and Create Managed XAML Behaviors NuGet
+Build and create the managed XAML Behaviors NuGet package.
 
 - If you're using Visual Studio
   - Open the "XamlBehaviors.slnx" solution in Visual Studio
-  - Change Build Configuration to Release
-  - Build solution with right click > Build, or by clicking F6
-- If you're building from CLI (Visual Studio Developer Command prompt):
+  - Change build configuration to **Release**
+  - Build the solution with right-click > **Build**, or select F6
+- If you're building from the CLI (Visual Studio Developer Command Prompt):
   - Run `msbuild -restore XamlBehaviors.slnx /p:Configuration=Release`
 
 For UWP:
-- Run `msbuild /t:pack src\Microsoft.Xaml.Interactivity.Uwp\Microsoft.Xaml.Interactivity.Uwp.csproj  /p:Configuration=Release`
-  - *(Optional)* Add `/p:TimestampPackage=true` to include the timestamp in the NuGet package version
+
+- Run `msbuild /t:pack src\Microsoft.Xaml.Interactivity.Uwp\Microsoft.Xaml.Interactivity.Uwp.csproj /p:Configuration=Release`
+  - _(Optional)_ Add `/p:TimestampPackage=true` to include the timestamp in the NuGet package version
 
 For WinUI:
 
 - Run `msbuild /t:Pack src\Microsoft.Xaml.Interactivity.WinUI\Microsoft.Xaml.Interactivity.WinUI.csproj /p:Configuration=Release`
-  - *(Optional)* Add `/p:TimestampPackage=true` to include the timestamp in the NuGet package version
+  - _(Optional)_ Add `/p:TimestampPackage=true` to include the timestamp in the NuGet package version
